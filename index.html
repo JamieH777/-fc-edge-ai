@@ -31,13 +31,13 @@ button{background:var(--panel2);color:white;border:1px solid var(--line);padding
 .state{font-size:11px;color:var(--amber)}
 .live{color:var(--red)}
 .odds{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
-.odd{background:var(--panel2);border-radius:9px;padding:9px;text-align:center}
+.odd{background:var(--panel2);border-radius:9px;padding:9px;text-align:center;min-width:0}
 .odd small{display:block;color:var(--muted);font-size:11px}
 .odd b{display:block;font-size:17px}
 .odd em{font-size:10px;color:var(--green);font-style:normal}
 .player{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .player strong{display:block}
-.player small{color:var(--muted);font-size:11px}
+.player small{display:block;color:var(--muted);font-size:11px}
 .rating{text-align:right;white-space:nowrap}
 .rating b{font-size:19px;color:var(--green)}
 .notice,.empty{padding:13px;background:#211b10;border:1px solid #6b5425;color:var(--amber);border-radius:11px;font-size:12px;margin:12px 0}
@@ -76,10 +76,11 @@ footer{font-size:11px;color:var(--muted);margin-top:25px}
 <div id="h2h"><div class="empty">Loading historical matchups…</div></div>
 
 <h2>Prediction tracker</h2>
+<div class="muted" style="font-size:12px;margin-bottom:10px">Three-way probabilities · Settled results · Historical model performance</div>
 <div id="predictions"><div class="empty">Loading prediction records…</div></div>
 
 <div class="notice">
-<strong>Important:</strong> Elo ratings measure relative historical strength. They are not guaranteed winning probabilities. The current baseline does not yet model draws separately. Predictions are only experimental until independently tested against a meaningful sample of completed matches.
+<strong>Model note:</strong> FC EDGE AI uses historical Elo, recent form, competition records and head-to-head history. Where a complete full-time market is available, its no-margin probabilities are blended in as a secondary input. Probabilities are experimental estimates, not guaranteed outcomes. Accuracy is displayed only after predictions are settled against recorded results.
 </div>
 
 <footer>
@@ -187,24 +188,43 @@ function renderPredictions(data){
  const list=(data.predictions||[]).slice().reverse();
  const settled=list.filter(p=>p.status==="settled");
  const pending=list.filter(p=>p.status==="pending");
+ const accuracy=data.accuracy_percent;
 
- $("predictions").innerHTML=`
- <div class="card">
-  <strong>${settled.length}</strong> settled ·
-  <strong>${pending.length}</strong> pending
- </div>
- `+(list.length?list.slice(0,30).map(p=>`
- <div class="player">
-  <div>
-   <strong>${esc(p.home_player)} vs ${esc(p.away_player)}</strong>
-   <small>${esc(p.league||"eSoccer")} · ${esc(p.status)}</small>
-   <small>${p.actual?"Actual result: "+esc(p.actual):"Awaiting result"}</small>
-  </div>
-  <div class="rating">
-   <b>${Number(p.home_probability).toFixed(1)}%</b>
-   <small>Home Elo estimate*</small>
-  </div>
- </div>`).join(""):'<div class="empty">No eligible predictions yet. Players need five archived matches each.</div>');
+ const summary=`
+ <div class="grid" style="margin-bottom:12px">
+  <div class="card metric"><small>Predictions</small><strong>${data.prediction_count??list.length}</strong></div>
+  <div class="card metric"><small>Settled</small><strong>${data.settled_count??settled.length}</strong></div>
+  <div class="card metric"><small>Correct picks</small><strong>${data.correct_count??"—"}</strong></div>
+  <div class="card metric"><small>Top-pick accuracy</small><strong>${accuracy==null?"—":Number(accuracy).toFixed(1)+"%"}</strong></div>
+ </div>`;
+
+ const cards=list.length?list.slice(0,40).map(p=>{
+  const hasDraw=p.draw_probability!==undefined&&p.draw_probability!==null;
+  const outcomes=[
+   ["HOME",p.home_probability],
+   ["DRAW",p.draw_probability],
+   ["AWAY",p.away_probability]
+  ];
+  const best=hasDraw?outcomes.reduce((a,b)=>Number(a[1]||0)>=Number(b[1]||0)?a:b):["HOME",p.home_probability];
+  const pct=v=>v===undefined||v===null||!Number.isFinite(Number(v))?"—":Number(v).toFixed(1)+"%";
+
+  return `<article class="match">
+   <div class="league">${esc(p.league||"eSoccer")} · ${esc(p.status||"unknown")}</div>
+   <div class="teams">${esc(p.home_player)} <span class="muted">VS</span> ${esc(p.away_player)}</div>
+   <div class="odds">
+    <div class="odd"><small>HOME WIN</small><b>${pct(p.home_probability)}</b></div>
+    <div class="odd"><small>DRAW</small><b>${hasDraw?pct(p.draw_probability):"N/A"}</b></div>
+    <div class="odd"><small>AWAY WIN</small><b>${hasDraw?pct(p.away_probability):"N/A"}</b></div>
+   </div>
+   <div class="state" style="margin-top:10px">
+    Highest probability: ${best[0]} · ${pct(best[1])}
+    · ${esc(p.model||"Historical model")}
+   </div>
+   <small class="muted">${p.actual?"Actual result: "+esc(p.actual)+" · "+(p.correct?"Top pick correct":"Top pick incorrect"):"Awaiting completed result"}</small>
+  </article>`;
+ }).join(""):'<div class="empty">No eligible predictions yet. Players need at least five archived matches each.</div>';
+
+ $("predictions").innerHTML=summary+cards;
 }
 
 async function loadAll(){
