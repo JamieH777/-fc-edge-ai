@@ -185,44 +185,36 @@ function renderH2H(data){
 }
 
 function renderPredictions(data){
- const list=(data.predictions||[]).slice().reverse();
- const settled=list.filter(p=>p.status==="settled");
- const pending=list.filter(p=>p.status==="pending");
- const accuracy=data.accuracy_percent;
+ const list=(data.predictions||[]).slice();
+ const picks=list.filter(p=>p.recommended_pick&&p.recommended_pick!=="NO BET");
+ const noBets=list.length-picks.length;
+ const pct=v=>v===undefined||v===null||!Number.isFinite(Number(v))?"—":Number(v).toFixed(1)+"%";
 
  const summary=`
  <div class="grid" style="margin-bottom:12px">
-  <div class="card metric"><small>Predictions</small><strong>${data.prediction_count??list.length}</strong></div>
-  <div class="card metric"><small>Settled</small><strong>${data.settled_count??settled.length}</strong></div>
-  <div class="card metric"><small>Correct picks</small><strong>${data.correct_count??"—"}</strong></div>
-  <div class="card metric"><small>Top-pick accuracy</small><strong>${accuracy==null?"—":Number(accuracy).toFixed(1)+"%"}</strong></div>
+  <div class="card metric"><small>Eligible fixtures</small><strong>${data.prediction_count??list.length}</strong></div>
+  <div class="card metric"><small>Recommended picks</small><strong>${data.recommended_pick_count??picks.length}</strong></div>
+  <div class="card metric"><small>NO BET</small><strong>${noBets}</strong></div>
+  <div class="card metric"><small>Model</small><strong style="font-size:14px">V2</strong><em>Walk-forward</em></div>
  </div>`;
 
- const cards=list.length?list.slice(0,40).map(p=>{
-  const hasDraw=p.draw_probability!==undefined&&p.draw_probability!==null;
-  const outcomes=[
-   ["HOME",p.home_probability],
-   ["DRAW",p.draw_probability],
-   ["AWAY",p.away_probability]
-  ];
-  const best=hasDraw?outcomes.reduce((a,b)=>Number(a[1]||0)>=Number(b[1]||0)?a:b):["HOME",p.home_probability];
-  const pct=v=>v===undefined||v===null||!Number.isFinite(Number(v))?"—":Number(v).toFixed(1)+"%";
-
+ const cards=list.length?list.map(p=>{
+  const pick=p.recommended_pick||"NO BET";
   return `<article class="match">
-   <div class="league">${esc(p.league||"eSoccer")} · ${esc(p.status||"unknown")}</div>
+   <div class="league">${esc(p.league||"eSoccer")} · ${pick==="NO BET"?"NO BET":"RECOMMENDED PICK"}</div>
    <div class="teams">${esc(p.home_player)} <span class="muted">VS</span> ${esc(p.away_player)}</div>
    <div class="odds">
     <div class="odd"><small>HOME WIN</small><b>${pct(p.home_probability)}</b></div>
-    <div class="odd"><small>DRAW</small><b>${hasDraw?pct(p.draw_probability):"N/A"}</b></div>
-    <div class="odd"><small>AWAY WIN</small><b>${hasDraw?pct(p.away_probability):"N/A"}</b></div>
+    <div class="odd"><small>DRAW</small><b>${pct(p.draw_probability)}</b></div>
+    <div class="odd"><small>AWAY WIN</small><b>${pct(p.away_probability)}</b></div>
    </div>
    <div class="state" style="margin-top:10px">
-    Highest probability: ${best[0]} · ${pct(best[1])}
-    · ${esc(p.model||"Historical model")}
+    <strong>${esc(pick)}</strong> · Top probability ${pct(p.top_probability)}
+    · Gap ${pct(p.edge_percentage_points)} points
    </div>
-   <small class="muted">${p.actual?"Actual result: "+esc(p.actual)+" · "+(p.correct?"Top pick correct":"Top pick incorrect"):"Awaiting completed result"}</small>
+   <small class="muted">${p.market_included?"Market odds included as a small secondary input":"Model-only estimate"} · ${esc(p.status||"pending")}</small>
   </article>`;
- }).join(""):'<div class="empty">No eligible predictions yet. Players need at least five archived matches each.</div>';
+ }).join(""):'<div class="empty">No eligible fixtures currently. V2 requires at least 12 historical matches per player.</div>';
 
  $("predictions").innerHTML=summary+cards;
 }
@@ -235,7 +227,7 @@ async function loadAll(){
    getJSON("data/player-stats.json"),
    getJSON("data/esoccer-results.json"),
    getJSON("data/head-to-head.json"),
-   getJSON("data/predictions.json")
+   getJSON("data/predictions-v2.json")
   ]);
 
   renderMatches(odds);
