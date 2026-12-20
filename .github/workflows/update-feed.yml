@@ -1,0 +1,99 @@
+
+name: Update EA FC Odds Feed
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch and filter eSoccer odds
+        env:
+          MOVIODDS_API_KEY: ${{ secrets.MOVIODDS_API_KEY }}
+        run: |
+          set -e
+
+          if [ -z "$MOVIODDS_API_KEY" ]; then
+            echo "MOVIODDS_API_KEY secret is missing"
+            exit 1
+          fi
+
+          curl --compressed --fail --silent --show-error \
+            -H "X-API-Key: $MOVIODDS_API_KEY" \
+            "https://moviodds.com/odds?sport=soccer" \
+            -o /tmp/odds.json
+
+          python - <<'PY'
+          import json
+          import os
+          import re
+          from datetime import datetime, timezone
+
+          with open("/tmp/odds.json", encoding="utf-8") as f:
+              data = json.load(f)
+
+          if not isinstance(data.get("matches"), list):
+              raise ValueError("Unexpected MoviOdds response format")
+
+          pattern = re.compile(
+              r"e[\s-]?soccer|fifa|ea[\s-]?sports[\s-]?fc|fc\s?26",
+              re.IGNORECASE
+          )
+
+          matches = []
+
+          for match in data["matches"]:
+              league = str(match.get("league") or "")
+
+              if not pattern.search(league):
+                  continue
+
+              matches.append({
+                  "id": match.get("id"),
+                  "league": league,
+                  "home": match.get("home"),
+                  "away": match.get("away"),
+                  "kickoff_utc": match.get("kickoff_utc"),
+                  "in_play": match.get("in_play", False),
+                  "score": match.get("score"),
+                  "quotes": match.get("quotes", [])
+              })
+
+          output = {
+              "source": "MoviOdds / Bet365",
+              "updated_at": datetime.now(timezone.utc).isoformat(),
+              "status": "live" if matches else "no_matching_fixtures",
+              "match_count": len(matches),
+              "matches": matches
+          }
+
+          os.makedirs("data", exist_ok=True)
+
+          with open("data/esoccer.json", "w", encoding="utf-8") as f:
+              json.dump(output, f, separators=(",", ":"))
+
+          print("Matching eSoccer fixtures:", len(matches))
+          PY
+
+      - name: Commit updated feed
+        run: |
+          git config user.name "FC EDGE AI"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/esoccer.json
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update EA FC odds feed"
+            git push
+          else
+            echo "No changes to save"
+          fi
