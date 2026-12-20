@@ -5,7 +5,9 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "*/15 * * * *"
-
+concurrency:
+  group: fc-edge-ai-data-engine
+  cancel-in-progress: false
 permissions:
   contents: write
 
