@@ -1,345 +1,239 @@
 
-
 <!doctype html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="utf-8">
-
 <meta name="viewport" content="width=device-width,initial-scale=1">
-
-<title>FC EDGE AI — EA FC Odds</title>
-
+<title>FC EDGE AI — eSoccer Analytics</title>
 <style>
-
 :root{--bg:#090d12;--panel:#111923;--panel2:#17222d;--line:#24313d;--muted:#91a0ad;--green:#42e59a;--white:#f4f7f8;--red:#ff6b78;--amber:#e9cf91}
-
 *{box-sizing:border-box}
-
-body{margin:0;background:var(--bg);color:var(--white);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-
-.wrap{max-width:1120px;margin:auto;padding:22px 16px 50px}
-
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}
-
-.brand{font-weight:900;letter-spacing:1.6px;font-size:21px}
-
+body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:20px 14px 45px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:10px}
+.brand{font-size:21px;font-weight:900;letter-spacing:1.5px}
 .brand span{color:var(--green)}
-
-.pill{border:1px solid #28533f;color:var(--green);border-radius:30px;padding:6px 10px;font-size:11px;font-weight:700}
-
-h1{font-size:clamp(25px,5vw,36px);margin:0 0 5px}
-
-h2{font-size:17px;margin:0 0 15px}
-
+.pill{font-size:11px;border:1px solid #28533f;color:var(--green);padding:6px 10px;border-radius:30px}
+h1{font-size:29px;margin:0}
+h2{font-size:18px;margin:25px 0 12px}
 .sub,.muted{color:var(--muted)}
-
-.sub{margin-bottom:22px;font-size:13px}
-
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
-
-.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0}
-
+.sub{font-size:13px;margin:5px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
 .metric small{display:block;color:var(--muted);font-size:12px}
-
-.metric strong{display:block;font-size:26px;margin-top:7px}
-
-.metric em{font-style:normal;color:var(--green);font-size:11px}
-
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 12px}
-
-.toolbar p{margin:0;color:var(--muted);font-size:12px}
-
-button{background:var(--panel2);border:1px solid var(--line);color:var(--white);border-radius:9px;padding:9px 13px;font:inherit}
-
-.match{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin:10px 0}
-
-.matchhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-
-.league{font-size:11px;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
-
-.players{font-weight:750;margin-top:7px}
-
-.vs{color:var(--muted);font-size:11px;margin:0 7px}
-
-.state{font-size:11px;color:var(--amber);white-space:nowrap}
-
-.state.live{color:var(--red)}
-
-.score{color:var(--white);font-weight:700;margin-left:8px}
-
-.odds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-
-.odd{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;min-width:0}
-
-.odd small{display:block;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
-
-.odd b{display:block;font-size:18px;margin-top:3px}
-
-.odd em{font-style:normal;color:var(--green);font-size:11px}
-
-.empty,.notice{border:1px solid #6b5425;background:#211b10;color:var(--amber);border-radius:12px;padding:13px 14px;font-size:12px;margin-top:16px}
-
-footer{color:var(--muted);font-size:11px;margin-top:25px}
-
-@media(max-width:600px){
-
-.grid{grid-template-columns:repeat(2,1fr)}
-
-.metric:last-child{grid-column:span 2}
-
-.wrap{padding:18px 13px 35px}
-
-.matchhead{display:block}
-
-.state{display:block;margin-top:8px}
-
-.odd{padding:8px 4px}
-
-.odd b{font-size:16px}
-
-}
-
+.metric strong{display:block;font-size:25px;margin-top:5px}
+.metric em{font-size:11px;color:var(--green);font-style:normal}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 12px}
+button{background:var(--panel2);color:white;border:1px solid var(--line);padding:9px 13px;border-radius:9px}
+.match,.player{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;margin:9px 0}
+.league{color:var(--green);font-size:11px;text-transform:uppercase;font-weight:bold}
+.teams{font-weight:750;margin:7px 0}
+.state{font-size:11px;color:var(--amber)}
+.live{color:var(--red)}
+.odds{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+.odd{background:var(--panel2);border-radius:9px;padding:9px;text-align:center}
+.odd small{display:block;color:var(--muted);font-size:11px}
+.odd b{display:block;font-size:17px}
+.odd em{font-size:10px;color:var(--green);font-style:normal}
+.player{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.player strong{display:block}
+.player small{color:var(--muted);font-size:11px}
+.rating{text-align:right;white-space:nowrap}
+.rating b{font-size:19px;color:var(--green)}
+.notice,.empty{padding:13px;background:#211b10;border:1px solid #6b5425;color:var(--amber);border-radius:11px;font-size:12px;margin:12px 0}
+footer{font-size:11px;color:var(--muted);margin-top:25px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:25px}.wrap{padding:16px 12px}.player{padding:12px}}
 </style>
-
 </head>
-
 <body>
-
 <main class="wrap">
-
-<header class="top">
-
+<header>
 <div class="brand">FC <span>EDGE</span> AI</div>
-
-<div class="pill" id="connection">● CONNECTING</div>
-
+<div class="pill" id="status">● CONNECTING</div>
 </header>
 
-<h1>EA FC / FIFA esports odds</h1>
-
-<div class="sub">Video-game football only · eSoccer fixtures · Match prices and market-implied probabilities</div>
+<h1>EA FC / FIFA Analytics</h1>
+<div class="sub">eSoccer only · Player statistics · Match analysis · Historical performance</div>
 
 <section class="grid">
-
-<div class="card metric">
-
-<small>Fixtures in feed</small>
-
-<strong id="count">—</strong>
-
-<em id="countNote">Loading feed</em>
-
-</div>
-
-<div class="card metric">
-
-<small>Live now</small>
-
-<strong id="liveCount">—</strong>
-
-<em>In-play fixtures</em>
-
-</div>
-
-<div class="card metric">
-
-<small>Upcoming</small>
-
-<strong id="upcomingCount">—</strong>
-
-<em>Not started</em>
-
-</div>
-
+<div class="card metric"><small>Fixtures</small><strong id="fixtures">—</strong><em>Current feed</em></div>
+<div class="card metric"><small>Live matches</small><strong id="live">—</strong><em>In play</em></div>
+<div class="card metric"><small>Players tracked</small><strong id="players">—</strong><em>Historical records</em></div>
+<div class="card metric"><small>Results archived</small><strong id="results">—</strong><em>Completed matches</em></div>
 </section>
 
 <div class="toolbar">
-
-<div>
-
-<h2 style="margin:0">Match odds</h2>
-
-<p id="updated">Waiting for first feed update…</p>
-
+<div><h2 style="margin:0">Match centre</h2><small class="muted" id="updated">Loading…</small></div>
+<button onclick="loadAll()">Refresh</button>
 </div>
+<div id="matches"><div class="empty">Loading matches…</div></div>
 
-<button id="refresh" type="button">Refresh</button>
+<h2>Player rankings</h2>
+<div class="muted" style="font-size:12px">Ranked by historical Elo rating. Minimum five completed matches to appear.</div>
+<div id="rankings"><div class="empty">Loading player statistics…</div></div>
 
-</div>
+<h2>Head-to-head records</h2>
+<div id="h2h"><div class="empty">Loading historical matchups…</div></div>
 
-<div id="matches">
-
-<div class="card muted">Loading verified eSoccer fixtures…</div>
-
-</div>
+<h2>Prediction tracker</h2>
+<div id="predictions"><div class="empty">Loading prediction records…</div></div>
 
 <div class="notice">
-
-<b>Odds source note:</b> Prices are supplied by MoviOdds. The current feed does not expose a bookmaker name for each quote, so these are not labelled as Bet365. Percentages are raw implied probabilities (1 ÷ decimal odds), not independent predictions and not adjusted for bookmaker margin.
-
+<strong>Important:</strong> Elo ratings measure relative historical strength. They are not guaranteed winning probabilities. The current baseline does not yet model draws separately. Predictions are only experimental until independently tested against a meaningful sample of completed matches.
 </div>
 
-<footer>FC EDGE AI · Data refreshes automatically when the GitHub Actions feed updates · Analysis only, no automatic betting.</footer>
-
+<footer>
+FC EDGE AI · MoviOdds data · Automatically refreshed data files · Analysis only.
+</footer>
 </main>
 
 <script>
-
 const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-function esc(v){
-
-return String(v??"").replace(/[&<>"']/g,c=>({
-
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-
-}[c]));
-
+async function getJSON(path){
+ const r=await fetch(path+"?t="+Date.now(),{cache:"no-store"});
+ if(!r.ok)throw Error(path+" unavailable ("+r.status+")");
+ return r.json();
 }
 
-function fmtTime(v){
-
-if(!v)return "Kick-off unavailable";
-
-const d=new Date(v);
-
-return Number.isNaN(d.getTime())?"Kick-off unavailable":
-
-d.toLocaleString([],{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
-
+function playerName(team){
+ const m=String(team||"").match(/\(([^()]*)\)\s*$/);
+ return m?m[1].trim():String(team||"Unknown");
 }
 
 function resultOdds(m){
-
-const qs=Array.isArray(m.quotes)?m.quotes:[];
-
-return qs.filter(q=>/full\s*time\s*result|fulltime\s*result/i.test(q.group_name||""))
-
-.filter(q=>Number(q.odds_dec)>1&&!q.suspended)
-
-.slice(0,3);
-
+ return (m.quotes||[])
+ .filter(q=>/full\s*time\s*result|fulltime\s*result/i.test(q.group_name||""))
+ .filter(q=>Number(q.odds_dec)>1&&!q.suspended)
+ .slice(0,3);
 }
 
-function render(data){
+function renderMatches(data){
+ const ms=data.matches||[];
+ $("fixtures").textContent=ms.length;
+ $("live").textContent=ms.filter(m=>m.in_play).length;
+ $("updated").textContent="Odds updated: "+(data.updated_at?new Date(data.updated_at).toLocaleString():"unknown");
 
-const ms=Array.isArray(data.matches)?data.matches:[];
+ if(!ms.length){
+  $("matches").innerHTML='<div class="empty">No eSoccer fixtures currently available.</div>';
+  return;
+ }
 
-$("count").textContent=ms.length;
+ $("matches").innerHTML=ms.map(m=>{
+  const qs=resultOdds(m);
+  const odds=qs.length?qs.map(q=>`
+   <div class="odd">
+    <small>${esc(q.label||q.side||"Outcome")}</small>
+    <b>${Number(q.odds_dec).toFixed(2)}</b>
+    <em>${(100/Number(q.odds_dec)).toFixed(1)}% raw implied</em>
+   </div>`).join(""):'<div class="muted">No full-time prices available.</div>';
 
-$("liveCount").textContent=ms.filter(m=>m.in_play).length;
-
-$("upcomingCount").textContent=ms.filter(m=>!m.in_play).length;
-
-$("connection").textContent=data.status==="live"?
-
-"● FEED CONNECTED":"● NO MATCHING FIXTURES";
-
-$("connection").style.color=data.status==="live"?
-
-"var(--green)":"var(--amber)";
-
-$("updated").textContent="Feed updated: "+
-
-(data.updated_at?new Date(data.updated_at).toLocaleString():"time unavailable")+
-
-" · Auto-check every 60 seconds";
-
-if(!ms.length){
-
-$("matches").innerHTML=
-
-'<div class="empty">No matching eSoccer fixtures are currently in the feed.</div>';
-
-return;
-
+  return `<article class="match">
+   <div class="league">${esc(m.league)}</div>
+   <div class="teams">${esc(m.home)} <span class="muted">VS</span> ${esc(m.away)}</div>
+   <div class="state ${m.in_play?'live':''}">
+    ${m.in_play?'● LIVE':'UPCOMING'} · ${esc(m.score||'')} ·
+    ${m.kickoff_utc?new Date(m.kickoff_utc).toLocaleString():'Kick-off unavailable'}
+   </div>
+   <div class="odds">${odds}</div>
+  </article>`;
+ }).join("");
 }
 
-$("matches").innerHTML=ms.map(m=>{
+function renderPlayers(data){
+ const all=Object.entries(data.players||{})
+ .filter(([name,p])=>p.played>=5)
+ .sort((a,b)=>b[1].elo-a[1].elo);
 
-const qs=resultOdds(m);
+ $("players").textContent=Object.keys(data.players||{}).length;
 
-const sum=qs.reduce((s,q)=>s+1/Number(q.odds_dec),0);
+ if(!all.length){
+  $("rankings").innerHTML='<div class="empty">Not enough archived matches yet. Player rankings appear after five recorded matches per player.</div>';
+  return;
+ }
 
-const odds=qs.length?qs.map(q=>
-
-'<div class="odd"><small>'+esc(q.label||q.side||"Outcome")+
-
-'</small><b>'+Number(q.odds_dec).toFixed(2)+
-
-'</b><em>'+((1/Number(q.odds_dec))*100).toFixed(1)+
-
-'% raw implied</em></div>'
-
-).join("") :
-
-'<div class="muted" style="grid-column:1/-1;font-size:12px;padding:8px 2px">No full-time result prices available in this feed snapshot.</div>';
-
-const market=qs.length===3&&sum>0?
-
-'<div class="muted" style="font-size:11px;margin-top:8px">1X2 overround: '+(sum*100).toFixed(1)+'%</div>':
-
-"";
-
-return '<article class="match"><div class="matchhead"><div><div class="league">'+
-
-esc(m.league||"eSoccer")+'</div><div class="players">'+
-
-esc(m.home||"Unknown player")+' <span class="vs">VS</span> '+
-
-esc(m.away||"Unknown player")+
-
-(m.score?'<span class="score">'+esc(m.score)+'</span>':"")+
-
-'</div></div><div class="state '+(m.in_play?"live":"")+'">'+
-
-(m.in_play?"● IN PLAY":"UPCOMING")+'<br>'+
-
-esc(fmtTime(m.kickoff_utc))+'</div></div><div class="odds">'+
-
-odds+'</div>'+market+'</article>';
-
-}).join("");
-
+ $("rankings").innerHTML=all.slice(0,50).map(([name,p],i)=>`
+  <div class="player">
+   <div>
+    <strong>${i+1}. ${esc(name)}</strong>
+    <small>${p.played} played · ${p.wins}W ${p.draws}D ${p.losses}L</small>
+    <small>Last 5: ${(p.last_5||[]).join(" · ")||"No form"}</small>
+   </div>
+   <div class="rating">
+    <b>${Number(p.elo).toFixed(0)}</b>
+    <small>${Number(p.win_rate).toFixed(1)}% wins</small>
+   </div>
+  </div>`).join("");
 }
 
-async function load(){
+function renderH2H(data){
+ const pairs=Object.values(data.pairs||{});
+ if(!pairs.length){
+  $("h2h").innerHTML='<div class="empty">No head-to-head records yet.</div>';
+  return;
+ }
 
-try{
-
-const r=await fetch("data/esoccer.json?t="+Date.now(),{cache:"no-store"});
-
-if(!r.ok)throw new Error("Feed unavailable ("+r.status+")");
-
-const data=await r.json();
-
-render(data);
-
-}catch(e){
-
-$("connection").textContent="● FEED UNAVAILABLE";
-
-$("connection").style.color="var(--red)";
-
-$("matches").innerHTML='<div class="empty">Could not load the feed. '+
-
-esc(e.message)+'. Try refreshing shortly.</div>';
-
+ $("h2h").innerHTML=pairs.sort((a,b)=>b.played-a.played).slice(0,30).map(p=>`
+  <div class="player">
+   <div><strong>${esc(p.player_1)} vs ${esc(p.player_2)}</strong>
+   <small>${p.played} meetings · ${p.draws} draws</small></div>
+   <div class="rating"><b>${p.player_1_wins}-${p.player_2_wins}</b>
+   <small>Wins each</small></div>
+  </div>`).join("");
 }
 
+function renderPredictions(data){
+ const list=(data.predictions||[]).slice().reverse();
+ const settled=list.filter(p=>p.status==="settled");
+ const pending=list.filter(p=>p.status==="pending");
+
+ $("predictions").innerHTML=`
+ <div class="card">
+  <strong>${settled.length}</strong> settled ·
+  <strong>${pending.length}</strong> pending
+ </div>
+ `+(list.length?list.slice(0,30).map(p=>`
+ <div class="player">
+  <div>
+   <strong>${esc(p.home_player)} vs ${esc(p.away_player)}</strong>
+   <small>${esc(p.league||"eSoccer")} · ${esc(p.status)}</small>
+   <small>${p.actual?"Actual result: "+esc(p.actual):"Awaiting result"}</small>
+  </div>
+  <div class="rating">
+   <b>${Number(p.home_probability).toFixed(1)}%</b>
+   <small>Home Elo estimate*</small>
+  </div>
+ </div>`).join(""):'<div class="empty">No eligible predictions yet. Players need five archived matches each.</div>');
 }
 
-$("refresh").addEventListener("click",load);
+async function loadAll(){
+ $("status").textContent="● LOADING";
+ try{
+  const [odds,stats,results,h2h,predictions]=await Promise.all([
+   getJSON("data/esoccer.json"),
+   getJSON("data/player-stats.json"),
+   getJSON("data/esoccer-results.json"),
+   getJSON("data/head-to-head.json"),
+   getJSON("data/predictions.json")
+  ]);
 
-load();
+  renderMatches(odds);
+  renderPlayers(stats);
+  renderH2H(h2h);
+  renderPredictions(predictions);
+  $("results").textContent=results.match_count??(results.results||[]).length;
+  $("status").textContent="● DATA CONNECTED";
+  $("status").style.color="var(--green)";
+ }catch(e){
+  $("status").textContent="● DATA INCOMPLETE";
+  $("status").style.color="var(--amber)";
+  $("matches").innerHTML='<div class="empty">'+esc(e.message)+'. The workflow must complete successfully before all sections can load.</div>';
+ }
+}
 
-setInterval(load,60000);
-
+loadAll();
+setInterval(loadAll,60000);
 </script>
-
 </body>
-
 </html>
