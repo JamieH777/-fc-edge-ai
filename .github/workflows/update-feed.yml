@@ -243,21 +243,21 @@ jobs:
               total = sum(probs.values())
               return {k: v / total for k, v in probs.items()} if total else None
 
-          # Refresh pending predictions; preserve settled predictions.
-pred_data = read("data/predictions.json", {"predictions": []})
-predictions = pred_data.get("predictions", [])
-prediction_by_fixture = {
-    str(p.get("fixture_id")): p for p in predictions
-    if p.get("fixture_id") is not None
-}
+                    # Refresh pending predictions; preserve settled predictions.
+          pred_data = read("data/predictions.json", {"predictions": []})
+          predictions = pred_data.get("predictions", [])
+          prediction_by_fixture = {
+              str(p.get("fixture_id")): p for p in predictions
+              if p.get("fixture_id") is not None
+          }
 
-for match in matches:
-    fid = str(match.get("id") or "")
-    if not fid or match.get("in_play"):
-        continue
-    previous_prediction = prediction_by_fixture.get(fid)
-    if previous_prediction and previous_prediction.get("status") == "settled":
-        continue
+          for match in matches:
+              fid = str(match.get("id") or "")
+              if not fid or match.get("in_play"):
+                  continue
+              previous_prediction = prediction_by_fixture.get(fid)
+              if previous_prediction and previous_prediction.get("status") == "settled":
+                  continue
 
               home = player_name(match.get("home"))
               away = player_name(match.get("away"))
@@ -306,24 +306,24 @@ for match in matches:
               model = {k: round(v / total * 100, 1) for k, v in model.items()}
 
               refreshed_prediction = {
-    "fixture_id": fid,
-    "league": league,
-    "home_player": home,
-    "away_player": away,
-    "kickoff_utc": match.get("kickoff_utc"),
-    "home_probability": model["home"],
-    "draw_probability": model["draw"],
-    "away_probability": model["away"],
-    "model": "FC EDGE multi-factor v1",
-    "market_included": bool(market),
-    "status": "pending"
-}
+                  "fixture_id": fid,
+                  "league": league,
+                  "home_player": home,
+                  "away_player": away,
+                  "kickoff_utc": match.get("kickoff_utc"),
+                  "home_probability": model["home"],
+                  "draw_probability": model["draw"],
+                  "away_probability": model["away"],
+                  "model": "FC EDGE multi-factor v1",
+                  "market_included": bool(market),
+                  "status": "pending"
+              }
 
-if previous_prediction:
-    previous_prediction.update(refreshed_prediction)
-else:
-    predictions.append(refreshed_prediction)
-    prediction_by_fixture[fid] = refreshed_prediction
+              if previous_prediction:
+                  previous_prediction.update(refreshed_prediction)
+              else:
+                  predictions.append(refreshed_prediction)
+                  prediction_by_fixture[fid] = refreshed_prediction
 
           # Settle predictions against the final result.
           result_map = {str(r.get("fixture_id")): r for r in results}
