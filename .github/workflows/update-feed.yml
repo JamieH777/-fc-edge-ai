@@ -360,7 +360,7 @@ jobs:
           print("Results:", len(results))
           print("Predictions:", len(predictions))
           print("Settled:", len(settled))
-         PY
+          PY
 
       - name: Commit data
         run: |
