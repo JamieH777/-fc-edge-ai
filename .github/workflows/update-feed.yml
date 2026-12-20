@@ -362,7 +362,7 @@ jobs:
           print("Settled:", len(settled))
            PY
 
-       - name: Commit data
+      - name: Commit data
         run: |
           git config user.name "FC EDGE AI"
           git config user.email "actions@users.noreply.github.com"
