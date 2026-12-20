@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FC EDGE AI</title>
+<style>
+:root{--bg:#090d12;--panel:#111923;--panel2:#17222d;--line:#24313d;--muted:#91a0ad;--green:#42e59a;--white:#f4f7f8;--red:#ff6b78}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:22px 16px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}
+.brand{font-weight:900;letter-spacing:1.6px;font-size:21px}.brand span{color:var(--green)}.pill{border:1px solid #28533f;color:var(--green);border-radius:30px;padding:6px 10px;font-size:11px;font-weight:700;letter-spacing:.7px}
+h1{font-size:clamp(25px,5vw,36px);margin:0 0 5px}h2{font-size:17px;margin:0 0 15px}.sub,.muted{color:var(--muted)}.sub{margin-bottom:22px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0}.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:26px;margin-top:7px}.metric em{font-style:normal;color:var(--green);font-size:11px}
+.layout{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}.section{margin-top:14px}.match{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}.match:last-child{border:0}.players{font-weight:700}.vs{color:var(--muted);font-size:11px;margin:0 7px}.tag{font-size:11px;color:var(--green);background:#123426;padding:5px 8px;border-radius:20px;white-space:nowrap}
+.chart{width:100%;height:190px;display:block}.legend{display:flex;gap:15px;color:var(--muted);font-size:11px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:5px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}td:last-child,th:last-child{text-align:right}
+.notice{border:1px solid #6b5425;background:#211b10;color:#e9cf91;border-radius:12px;padding:12px 14px;font-size:12px;margin-top:16px}
+nav{display:flex;gap:8px;overflow:auto;margin:20px 0}nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border:1px solid var(--line);border-radius:9px;font-size:12px;white-space:nowrap}nav a:first-child{color:var(--green);border-color:#28533f}
+footer{color:var(--muted);font-size:11px;margin-top:25px}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.wrap{padding:18px 13px 35px}.metric strong{font-size:23px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand">FC <span>EDGE</span> AI</div><div class="pill">● ANALYTICS DEMO</div></header>
+<h1>Esports intelligence</h1><div class="sub">EA SPORTS FC · Player performance & matchup analysis</div>
+<nav><a href="#overview">Overview</a><a href="#matches">Match analysis</a><a href="#players">Player rankings</a><a href="#performance">Performance</a></nav>
+<section id="overview" class="grid">
+<div class="card metric"><small>Matches tracked</small><strong>—</strong><em>Awaiting verified data</em></div>
+<div class="card metric"><small>Players tracked</small><strong>—</strong><em>Awaiting verified data</em></div>
+<div class="card metric"><small>Prediction accuracy</small><strong>—</strong><em>Not yet measured</em></div>
+<div class="card metric"><small>Model status</small><strong style="font-size:19px">Ready</strong><em>Demo interface</em></div>
+</section>
+<div class="layout">
+<section id="matches" class="card"><h2>Match analysis</h2>
+<div class="match"><div><div class="players">Player Alpha <span class="vs">VS</span> Player Bravo</div><small class="muted">Example matchup · not live</small></div><span class="tag">Sample</span></div>
+<div style="display:flex;justify-content:space-between;margin:16px 0 7px"><b>Illustrative win estimate</b><span class="muted">Demo only</span></div>
+<div style="height:10px;background:#34404b;border-radius:20px;overflow:hidden"><div style="width:68%;height:100%;background:var(--green);border-radius:20px"></div></div>
+<div style="display:flex;justify-content:space-between;margin-top:8px;font-size:13px"><b>Alpha 68%</b><span class="muted">Bravo 32%</span></div>
+<p class="muted" style="font-size:12px;margin:18px 0 0">Real probabilities will appear only after reliable player history and match results are connected.</p>
+</section>
+<section id="performance" class="card"><h2>Prediction performance</h2>
+<svg class="chart" viewBox="0 0 420 190" role="img" aria-label="Empty performance chart awaiting real results">
+<g stroke="#283541" stroke-width="1"><path d="M35 20H405M35 60H405M35 100H405M35 140H405"/></g>
+<g fill="#91a0ad" font-size="10"><text x="4" y="23">100%</text><text x="10" y="63">75%</text><text x="10" y="103">50%</text><text x="10" y="143">25%</text><text x="35" y="166">Start</text><text x="360" y="166">Latest</text></g>
+<path d="M35 140H405" stroke="#42e59a" stroke-dasharray="4 5" opacity=".55"/>
+<text x="220" y="91" text-anchor="middle" fill="#91a0ad" font-size="13">Waiting for verified results</text>
+</svg><div class="legend"><span><i class="dot"></i>Model accuracy</span></div>
+</section></div>
+<section id="players" class="card section"><h2>Player rankings</h2><table><thead><tr><th>Player</th><th>Rating</th><th>Win rate</th><th>Matches</th></tr></thead><tbody><tr><td colspan="4" class="muted" style="text-align:center;padding:22px 5px">No verified player records yet. Connect a legitimate results source to populate rankings.</td></tr></tbody></table></section>
+<div class="notice"><b>Data integrity notice:</b> This is the first website shell, not a live betting feed. No real matches, odds, player ratings or profits are being reported. The sample matchup above is illustrative. Never treat demo estimates as betting advice.</div>
+<footer>FC EDGE AI · Free starter dashboard · Built for mobile · Data connection not yet configured</footer>
+</main></body></html>
