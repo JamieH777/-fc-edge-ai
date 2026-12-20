@@ -363,6 +363,10 @@ jobs:
           print("Predictions:", len(predictions))
           print("Settled:", len(settled))
           PY
+          
+      - name: Build and backtest FC EDGE V2
+        run: |
+          python scripts/build_v2.py
 
       - name: Commit data
         run: |
