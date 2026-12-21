@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -101,7 +100,13 @@ footer{font-size:11px;color:var(--muted);margin-top:25px}
 .pick-stat small{display:block;color:var(--muted);font-size:10px}
 .pick-stat b{display:block;font-size:17px;margin-top:3px}
 .positive{color:var(--green)}
-.neutral{color:var(--amber)}
+.negative{color:var(--red)}
+#stakeAmount{
+ display:block;width:100%;margin-top:7px;
+ background:var(--panel2);color:var(--white);
+ border:1px solid var(--line);border-radius:8px;
+ padding:10px;font-size:16px
+}
 @media(max-width:600px){
  .grid{grid-template-columns:repeat(2,1fr)}
  h1{font-size:25px}
@@ -131,6 +136,22 @@ footer{font-size:11px;color:var(--muted);margin-top:25px}
 
 <div id="predictions">
  <div class="empty">Loading recommended bets…</div>
+</div>
+
+<h2>Profit tracker</h2>
+<div class="muted" style="font-size:12px;margin-bottom:10px">
+ Simulated results from your recorded AI picks and captured odds.
+</div>
+
+<div class="card" style="margin-bottom:10px">
+ <label for="stakeAmount" class="muted" style="font-size:12px">
+  Stake per settled pick (€)
+ </label>
+ <input id="stakeAmount" type="number" min="0.01" step="0.50" value="10">
+</div>
+
+<div id="profitTracker">
+ <div class="empty">Loading recorded results…</div>
 </div>
 
 <section class="grid">
@@ -163,6 +184,7 @@ footer{font-size:11px;color:var(--muted);margin-top:25px}
  </div>
  <button onclick="loadAll()">Refresh</button>
 </div>
+
 <div id="matches">
  <div class="empty">Loading matches…</div>
 </div>
@@ -316,7 +338,6 @@ function renderH2H(data){
 function renderPredictions(data){
  const list=(data.predictions||[]).slice();
 
- // Show recommended selections only. Hide all NO BET fixtures.
  const picks=list
  .filter(p=>p.recommended_pick&&p.recommended_pick!=="NO BET")
  .sort((a,b)=>Number(b.top_probability||0)-Number(a.top_probability||0));
@@ -358,54 +379,30 @@ function renderPredictions(data){
 
   return `<article class="match pick-card">
    <div class="league">${esc(p.league||"eSoccer")}</div>
-
    <div style="margin:8px 0">
     <span class="pick-label">RECOMMENDED BET</span>
    </div>
-
    <div class="teams">
     ${esc(p.home_player)} <span class="muted">VS</span> ${esc(p.away_player)}
    </div>
-
    <div class="pick-main">
     <small>AI recommended selection</small>
     <strong>${esc(selected)}</strong>
     <small>AI probability: ${pct(probability)}</small>
    </div>
-
    <div class="pick-stats">
-    <div class="pick-stat">
-     <small>HOME WIN</small>
-     <b>${pct(p.home_probability)}</b>
-    </div>
-    <div class="pick-stat">
-     <small>DRAW</small>
-     <b>${pct(p.draw_probability)}</b>
-    </div>
-    <div class="pick-stat">
-     <small>AWAY WIN</small>
-     <b>${pct(p.away_probability)}</b>
-    </div>
-    <div class="pick-stat">
-     <small>AI probability gap</small>
-     <b>${pct(p.edge_percentage_points)} pts</b>
-    </div>
-    <div class="pick-stat">
-     <small>Home matches analysed</small>
-     <b>${Number(p.home_matches_used||0)}</b>
-    </div>
-    <div class="pick-stat">
-     <small>Away matches analysed</small>
-     <b>${Number(p.away_matches_used||0)}</b>
-    </div>
+    <div class="pick-stat"><small>HOME WIN</small><b>${pct(p.home_probability)}</b></div>
+    <div class="pick-stat"><small>DRAW</small><b>${pct(p.draw_probability)}</b></div>
+    <div class="pick-stat"><small>AWAY WIN</small><b>${pct(p.away_probability)}</b></div>
+    <div class="pick-stat"><small>AI probability gap</small><b>${pct(p.edge_percentage_points)} pts</b></div>
+    <div class="pick-stat"><small>Home matches analysed</small><b>${Number(p.home_matches_used||0)}</b></div>
+    <div class="pick-stat"><small>Away matches analysed</small><b>${Number(p.away_matches_used||0)}</b></div>
    </div>
-
    <div class="state" style="margin-top:12px">
     ${p.kickoff_utc?
      "Kick-off: "+new Date(p.kickoff_utc).toLocaleString():
      "Kick-off unavailable"}
    </div>
-
    <small class="muted" style="display:block;margin-top:8px">
     ${esc(p.model||"FC EDGE AI V2")} · ${esc(p.status||"pending")}
    </small>
@@ -415,22 +412,90 @@ function renderPredictions(data){
  $("predictions").innerHTML=summary+cards;
 }
 
+function renderProfitTracker(data){
+ const picks=data.picks||[];
+ const settled=picks.filter(p=>p.status==="settled");
+
+ // Only include settled picks with a calculated profit figure.
+ const priced=settled.filter(p=>
+  p.profit_per_1_unit!==null&&
+  p.profit_per_1_unit!==undefined&&
+  Number.isFinite(Number(p.profit_per_1_unit))
+ );
+
+ const wins=settled.filter(p=>p.correct===true).length;
+ const losses=settled.filter(p=>p.correct===false).length;
+
+ const stake=Math.max(0,Number($("stakeAmount").value||10));
+ const unitProfit=priced.reduce(
+  (sum,p)=>sum+Number(p.profit_per_1_unit),0
+ );
+
+ const totalProfit=unitProfit*stake;
+ const totalStaked=priced.length*stake;
+ const roi=totalStaked>0?(totalProfit/totalStaked)*100:null;
+
+ const money=v=>(v<0?"-€":"€")+Math.abs(v).toFixed(2);
+
+ $("profitTracker").innerHTML=`
+ <div class="grid">
+  <div class="card metric">
+   <small>Predictions recorded</small>
+   <strong>${picks.length}</strong>
+   <em>Saved permanently</em>
+  </div>
+  <div class="card metric">
+   <small>Settled</small>
+   <strong>${settled.length}</strong>
+   <em>${picks.length-settled.length} pending</em>
+  </div>
+  <div class="card metric">
+   <small>Wins / losses</small>
+   <strong>${wins} / ${losses}</strong>
+   <em>Settled picks</em>
+  </div>
+  <div class="card metric">
+   <small>Strike rate</small>
+   <strong>${settled.length?pct(wins/settled.length*100):"—"}</strong>
+   <em>Settled picks</em>
+  </div>
+  <div class="card metric">
+   <small>Simulated profit</small>
+   <strong style="color:${totalProfit>=0?"var(--green)":"var(--red)"}">
+    ${priced.length?money(totalProfit):"—"}
+   </strong>
+   <em>${priced.length} settled picks with odds</em>
+  </div>
+  <div class="card metric">
+   <small>Return on stake</small>
+   <strong>${roi===null?"—":pct(roi)}</strong>
+   <em>Based on captured prices</em>
+  </div>
+ </div>
+ <div class="muted" style="font-size:11px;margin-top:10px">
+  Assumes the same stake on every settled pick with recorded odds.
+  Uses captured MoviOdds prices, not your actual Bet365 bet slips.
+ </div>`;
+}
+
 async function loadAll(){
  $("status").textContent="● LOADING";
 
  try{
-  const [odds,stats,results,h2h,predictions]=await Promise.all([
+  const [odds,stats,results,h2h,predictions,tracker]=await Promise.all([
    getJSON("data/esoccer.json"),
    getJSON("data/player-stats.json"),
    getJSON("data/esoccer-results.json"),
    getJSON("data/head-to-head.json"),
-   getJSON("data/predictions-v2.json")
+   getJSON("data/predictions-v2.json"),
+   getJSON("data/prediction-tracker.json")
   ]);
 
   renderMatches(odds);
   renderPlayers(stats);
   renderH2H(h2h);
   renderPredictions(predictions);
+  renderProfitTracker(tracker);
 
   $("results").textContent=
    results.match_count??(results.results||[]).length;
@@ -444,6 +509,20 @@ async function loadAll(){
   $("matches").innerHTML=
    '<div class="empty">'+esc(e.message)+
    '. The workflow must complete successfully before all sections can load.</div>';
+ }
+}
+
+$("stakeAmount").addEventListener("input",()=>{
+ loadTrackerOnly();
+});
+
+async function loadTrackerOnly(){
+ try{
+  const tracker=await getJSON("data/prediction-tracker.json");
+  renderProfitTracker(tracker);
+ }catch(e){
+  $("profitTracker").innerHTML=
+   '<div class="empty">Could not load profit tracker data.</div>';
  }
 }
 
