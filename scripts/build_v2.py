@@ -3,6 +3,7 @@
 """
 FC EDGE AI — Independent eSoccer prediction engine.
 Bookmaker odds are never used in probability calculations or pick selection.
+Includes separate walk-forward accuracy for recommended bets only.
 """
 
 import json
@@ -187,7 +188,6 @@ class PredictionModel:
             - self.venue_strength(away, "away")
         )
 
-        # Updated rating formula: stronger emphasis on goal performance.
         rating_difference = (
             0.70 * overall_difference
             + competition_weight * competition_difference
@@ -426,9 +426,10 @@ def main():
 
     model = PredictionModel()
     backtest = []
+    recommended_backtest = []
 
-    # Chronological walk-forward testing:
-    # each historical prediction only sees earlier results.
+    # Chronological walk-forward testing.
+    # Predictions are made before each match updates the model.
     for finished, match, home, away, score in results:
         home_goals, away_goals = score
         league = str(match.get("league") or "Unknown")
@@ -438,12 +439,37 @@ def main():
             model.matches_played(away)
         ) >= MIN_PLAYER_MATCHES:
             probabilities = model.probabilities(home, away, league)
+            actual = result_name(home_goals, away_goals)
 
             backtest.append({
-                "actual": result_name(home_goals, away_goals),
+                "actual": actual,
                 "probabilities": probabilities,
             })
 
+            ranked = sorted(
+                probabilities.items(),
+                key=lambda item: item[1],
+                reverse=True
+            )
+
+            best_outcome, confidence = ranked[0]
+            probability_gap = confidence - ranked[1][1]
+
+            # Apply exactly the same selection thresholds as live picks.
+            if (
+                confidence >= MIN_CONFIDENCE
+                and probability_gap >= MIN_PROBABILITY_GAP
+            ):
+                recommended_backtest.append({
+                    "actual": actual,
+                    "probabilities": probabilities,
+                    "recommended_pick": best_outcome,
+                    "confidence": confidence,
+                    "probability_gap": probability_gap,
+                    "league": league,
+                })
+
+        # Update model only after the prediction has been recorded.
         model.update(home, away, league, home_goals, away_goals)
 
     predictions = []
@@ -531,6 +557,7 @@ def main():
         })
 
     metrics = calculate_metrics(backtest)
+    recommended_metrics = calculate_metrics(recommended_backtest)
 
     recommended_count = sum(
         p["recommended_pick"] != "NO BET"
@@ -542,13 +569,26 @@ def main():
         "model": "FC EDGE AI Independent Performance Model",
         "method": (
             "Chronological walk-forward model using player Elo, "
-            "competition Elo, weighted recent form, goal difference, "
-            "home and away performance, draw tendencies and head-to-head. "
+            "competition Elo, goal difference, home and away performance, "
+            "draw tendencies and head-to-head. "
             "No bookmaker odds are used."
         ),
         "historical_results_available": len(results),
         "walk_forward_predictions": len(backtest),
+
         "backtest_metrics": metrics,
+
+        "recommended_backtest_metrics": recommended_metrics,
+        "recommended_backtest_filters": {
+            "minimum_player_matches": MIN_PLAYER_MATCHES,
+            "minimum_confidence": MIN_CONFIDENCE,
+            "minimum_probability_gap": MIN_PROBABILITY_GAP,
+            "description": (
+                "Only historical predictions passing the same "
+                "confidence and probability-gap filters as live picks."
+            ),
+        },
+
         "minimum_player_matches": MIN_PLAYER_MATCHES,
         "minimum_confidence": MIN_CONFIDENCE,
         "minimum_probability_gap": MIN_PROBABILITY_GAP,
@@ -572,9 +612,13 @@ def main():
     print("FC EDGE AI independent model complete")
     print("Historical results:", len(results))
     print("Walk-forward predictions:", len(backtest))
-    print("Historical accuracy:", metrics["accuracy"])
-    print("Eligible fixtures:", len(predictions))
-    print("Recommended picks:", recommended_count)
+    print("Overall accuracy:", metrics["accuracy"])
+    print("Recommended historical picks:", recommended_metrics["count"])
+    print("Recommended-pick accuracy:", recommended_metrics["accuracy"])
+    print("Recommended-pick log loss:", recommended_metrics["log_loss"])
+    print("Recommended-pick Brier score:", recommended_metrics["brier_score"])
+    print("Current eligible fixtures:", len(predictions))
+    print("Current recommended picks:", recommended_count)
     print("Skipped for insufficient history:", skipped)
     print("Bookmaker odds used in AI probabilities: NO")
 
