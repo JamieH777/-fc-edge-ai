@@ -1,44 +1,20 @@
 {
   "source": "Esports Odds",
-  "updated_at": "2026-12-21T22:44:14.182639+00:00",
+  "updated_at": "2026-12-21T22:52:12.758477+00:00",
   "status": "ok",
   "matched_fixture_count": 0,
-  "requests_used": 24,
+  "requests_used": 25,
   "diagnostics": {
-    "local_upcoming": 37,
-    "provider_fixtures": 388,
-    "team_matches": 108,
-    "time_matches": 25,
-    "odds_requests": 23,
+    "local_upcoming": 32,
+    "provider_fixtures": 394,
+    "team_matches": 118,
+    "time_matches": 28,
+    "odds_requests": 24,
     "complete_three_way": 0,
     "two_way_only": 0,
-    "no_odds": 23,
+    "no_odds": 24,
     "request_errors": 0,
     "examples": [
-      {
-        "home": "Olympiakos (Bond)",
-        "away": "Marseille (Dante)",
-        "kickoff": "2026-12-21T22:45:00Z",
-        "reason": "No matching provider fixture within 30 minutes"
-      },
-      {
-        "home": "Juventus (Marco)",
-        "away": "Benfica (Punch)",
-        "kickoff": "2026-12-21T22:45:00Z",
-        "reason": "No matching provider fixture within 30 minutes"
-      },
-      {
-        "home": "Morocco (fantazer)",
-        "away": "Germany (Senya)",
-        "kickoff": "2026-12-21T22:55:00Z",
-        "reason": "No matching provider fixture within 30 minutes"
-      },
-      {
-        "home": "Norway (Sheva)",
-        "away": "Czechia (Uruchi)",
-        "kickoff": "2026-12-21T22:55:00Z",
-        "reason": "No matching provider fixture within 30 minutes"
-      },
       {
         "home": "Olympiakos (Bond)",
         "away": "Bayer 04 (Cash)",
@@ -52,99 +28,52 @@
         "reason": "No matching provider fixture within 30 minutes"
       },
       {
-        "home": "Germany (Senya)",
-        "away": "Norway (Sheva)",
-        "kickoff": "2026-12-21T23:04:00Z",
+        "home": "Norway (Sheva)",
+        "away": "Netherlands (Koss)",
+        "kickoff": "2026-12-21T23:13:00Z",
+        "reason": "No matching provider fixture within 30 minutes"
+      },
+      {
+        "home": "Czechia (Uruchi)",
+        "away": "Germany (Senya)",
+        "kickoff": "2026-12-21T23:13:00Z",
         "reason": "No matching provider fixture within 30 minutes"
       },
       {
         "home": "Netherlands (Koss)",
+        "away": "Czechia (Uruchi)",
+        "kickoff": "2026-12-21T23:22:00Z",
+        "reason": "No matching provider fixture within 30 minutes"
+      },
+      {
+        "home": "Morocco (fantazer)",
+        "away": "Norway (Sheva)",
+        "kickoff": "2026-12-21T23:22:00Z",
+        "reason": "No matching provider fixture within 30 minutes"
+      },
+      {
+        "home": "Czechia (Uruchi)",
         "away": "Morocco (fantazer)",
-        "kickoff": "2026-12-21T23:04:00Z",
+        "kickoff": "2026-12-21T23:31:00Z",
+        "reason": "No matching provider fixture within 30 minutes"
+      },
+      {
+        "home": "Germany (Senya)",
+        "away": "Netherlands (Koss)",
+        "kickoff": "2026-12-21T23:31:00Z",
         "reason": "No matching provider fixture within 30 minutes"
       }
     ]
   },
   "matches": {},
   "raw_response_sample": {
-    "provider_match_id": 95022,
+    "provider_match_id": 94871,
     "response": {
-      "match_id": 95022,
-      "as_of": "2026-12-21T22:44:07.669869Z",
+      "match_id": 94871,
+      "as_of": "2026-12-21T22:52:03.399786Z",
       "delay_minutes": 0,
       "delay_seconds": 0,
-      "markets": [
-        {
-          "market_type": "handicap_goals",
-          "period": "match",
-          "phase": "prematch",
-          "line": -1.5,
-          "best": {
-            "team1": {
-              "price": 2.59,
-              "bookmaker": "ggbet"
-            },
-            "team2": {
-              "price": 1.46,
-              "bookmaker": "ggbet"
-            }
-          },
-          "bookmakers": [
-            {
-              "bookmaker": "ggbet",
-              "outcomes": {
-                "team1": {
-                  "price": 2.59,
-                  "is_suspended": false,
-                  "changed_at": "2026-12-21T22:34:20.148576Z",
-                  "last_seen_at": "2026-12-21T22:34:20.148576Z"
-                },
-                "team2": {
-                  "price": 1.46,
-                  "is_suspended": false,
-                  "changed_at": "2026-12-21T22:34:20.148576Z",
-                  "last_seen_at": "2026-12-21T22:34:20.148576Z"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "market_type": "total_goals",
-          "period": "match",
-          "phase": "prematch",
-          "line": 4.5,
-          "best": {
-            "over": {
-              "price": 1.66,
-              "bookmaker": "ggbet"
-            },
-            "under": {
-              "price": 2.15,
-              "bookmaker": "ggbet"
-            }
-          },
-          "bookmakers": [
-            {
-              "bookmaker": "ggbet",
-              "outcomes": {
-                "over": {
-                  "price": 1.66,
-                  "is_suspended": false,
-                  "changed_at": "2026-12-21T22:34:20.148576Z",
-                  "last_seen_at": "2026-12-21T22:34:20.148576Z"
-                },
-                "under": {
-                  "price": 2.15,
-                  "is_suspended": false,
-                  "changed_at": "2026-12-21T22:34:20.148576Z",
-                  "last_seen_at": "2026-12-21T22:34:20.148576Z"
-                }
-              }
-            }
-          ]
-        }
-      ]
+      "markets": []
     }
   }
 }
