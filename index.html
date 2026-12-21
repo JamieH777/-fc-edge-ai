@@ -71,6 +71,14 @@ footer{font-size:11px;color:var(--muted);margin-top:25px}
 <h1>EA FC / FIFA Analytics</h1>
 <div class="sub">eSoccer only · Player statistics · Match analysis · Value predictions · Kelly staking</div>
 
+<!-- PREDICTIONS AT THE TOP -->
+<h2>FC EDGE AI predictions</h2>
+<div class="muted" style="font-size:12px;margin-bottom:10px">
+Independent AI probabilities · Bookmaker odds · Value edge · Expected returns · Kelly stake
+</div>
+<div id="predictions"><div class="empty">Loading predictions…</div></div>
+
+<!-- MATCH CENTRE -->
 <section class="grid">
 <div class="card metric"><small>Fixtures</small><strong id="fixtures">—</strong><em>Current feed</em></div>
 <div class="card metric"><small>Live matches</small><strong id="live">—</strong><em>In play</em></div>
@@ -90,12 +98,6 @@ footer{font-size:11px;color:var(--muted);margin-top:25px}
 
 <h2>Head-to-head records</h2>
 <div id="h2h"><div class="empty">Loading historical matchups…</div></div>
-
-<h2>FC EDGE AI predictions</h2>
-<div class="muted" style="font-size:12px;margin-bottom:10px">
-Independent AI probabilities · Bookmaker odds · Value edge · Expected returns · Kelly stake
-</div>
-<div id="predictions"><div class="empty">Loading predictions…</div></div>
 
 <div class="notice">
 <strong>Model note:</strong> AI probabilities are calculated independently using historical Elo, recent form, competition and head-to-head records. Bookmaker odds estimate potential value; they do not determine the AI probability. Kelly staking is a mathematical estimate based on the model probability, capped at 10% of bankroll. Neither the predictions nor stake calculations guarantee profit.
@@ -240,7 +242,6 @@ function renderPredictions(data){
   const profit=p.expected_profit_per_10;
   const value=p.value_edge_percentage_points;
 
-  // Never show a suggested stake for a NO BET.
   const kellyStake=isPick?Number(p.kelly_stake_percentage||0):0;
   const stakePer10=isPick?Number(p.stake_per_10_bankroll||0):0;
 
