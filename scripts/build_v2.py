@@ -347,7 +347,6 @@ def main():
                 "finished_at": dt.isoformat()
             })
 
-        # Only update after making the historical prediction.
         model.update(home, away, league, hs, aws)
 
     eligible = []
@@ -413,7 +412,6 @@ def main():
         if pick:
             bet_predictions.append(prediction)
 
-    # Historical selections use the exact same winner-only rule.
     historical_picks = [
         row for row in tested
         if is_winner_pick(row["probabilities"])
@@ -487,15 +485,17 @@ def main():
         "eligible_fixture_count": len(eligible),
         "recommended_pick_count": len(bet_predictions),
         "skipped_low_history_count": skipped,
-        "predictions": bet_predictions
+        "predictions": eligible
     }
 
+    # IMPORTANT: Save ALL eligible fixtures to the website feed.
+    # Recommended picks and NO BET fixtures are counted separately.
     write_json("predictions-v2.json", {
         "updated_at": now.isoformat(),
         "model": output["model"],
-        "prediction_count": len(bet_predictions),
+        "prediction_count": len(eligible),
         "recommended_pick_count": len(bet_predictions),
-        "predictions": bet_predictions
+        "predictions": eligible
     })
 
     write_json("v2-backtest.json", output)
