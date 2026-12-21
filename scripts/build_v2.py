@@ -19,7 +19,7 @@ MIN_PLAYER_MATCHES = 5
 MIN_CONFIDENCE = 0.56
 MIN_PROBABILITY_GAP = 0.07
 
-ELO_K = 28
+ELO_K = 12
 COMP_K = 20
 FORM_WINDOW = 20
 MAX_H2H_ADJUSTMENT = 35
@@ -42,10 +42,7 @@ def write_json(filename, data):
 
 
 def parse_score(value):
-    match = re.fullmatch(
-        r"\s*(\d+)\s*-\s*(\d+)\s*",
-        str(value or "")
-    )
+    match = re.fullmatch(r"\s*(\d+)\s*-\s*(\d+)\s*", str(value or ""))
     return (
         (int(match.group(1)), int(match.group(2)))
         if match else None
@@ -86,13 +83,10 @@ class PredictionModel:
     def __init__(self):
         self.elo = defaultdict(lambda: 1500.0)
         self.competition_elo = defaultdict(lambda: 1500.0)
-
         self.form = defaultdict(list)
         self.goal_history = defaultdict(list)
-
         self.player_draws = defaultdict(lambda: [0, 0])
         self.competition_draws = defaultdict(lambda: [0, 0])
-
         self.h2h = defaultdict(lambda: [0, 0, 0])
 
         self.venue = defaultdict(
@@ -110,7 +104,6 @@ class PredictionModel:
 
     def recent_form_score(self, player):
         history = self.form[player][-FORM_WINDOW:]
-
         if not history:
             return 0.0
 
@@ -135,7 +128,6 @@ class PredictionModel:
 
     def goal_strength(self, player):
         history = self.goal_history[player][-FORM_WINDOW:]
-
         if not history:
             return 0.0
 
@@ -185,11 +177,6 @@ class PredictionModel:
             else 0.10
         )
 
-        form_difference = (
-            self.recent_form_score(home)
-            - self.recent_form_score(away)
-        )
-
         goal_difference = (
             self.goal_strength(home)
             - self.goal_strength(away)
@@ -200,11 +187,11 @@ class PredictionModel:
             - self.venue_strength(away, "away")
         )
 
+        # Updated rating formula: stronger emphasis on goal performance.
         rating_difference = (
             0.70 * overall_difference
             + competition_weight * competition_difference
-            + 0.18 * form_difference
-            + 0.12 * goal_difference
+            + 0.70 * goal_difference
             + 0.10 * venue_difference
         )
 
@@ -246,10 +233,7 @@ class PredictionModel:
             home_draw_rate + away_draw_rate + 2 * league_rate
         ) / 4.0
 
-        draw_probability = max(
-            0.10,
-            min(0.38, draw_probability)
-        )
+        draw_probability = max(0.10, min(0.38, draw_probability))
 
         balance = 1.0 - min(
             1.0,
@@ -257,10 +241,7 @@ class PredictionModel:
         )
 
         draw_probability *= 0.85 + 0.15 * balance
-        draw_probability = max(
-            0.08,
-            min(0.40, draw_probability)
-        )
+        draw_probability = max(0.08, min(0.40, draw_probability))
 
         probabilities = {
             "home": home_strength * (1.0 - draw_probability),
@@ -286,7 +267,6 @@ class PredictionModel:
 
         old_home = self.elo[home]
         old_away = self.elo[away]
-
         expected_home = expected(old_home - old_away)
 
         self.elo[home] = (
@@ -302,7 +282,6 @@ class PredictionModel:
 
         comp_home = self.competition_elo[home_key]
         comp_away = self.competition_elo[away_key]
-
         expected_comp_home = expected(comp_home - comp_away)
 
         self.competition_elo[home_key] = (
@@ -344,13 +323,8 @@ class PredictionModel:
             home_goals == away_goals
         )
 
-        self.update_venue(
-            home, "home", home_goals, away_goals
-        )
-
-        self.update_venue(
-            away, "away", away_goals, home_goals
-        )
+        self.update_venue(home, "home", home_goals, away_goals)
+        self.update_venue(away, "away", away_goals, home_goals)
 
         pair_key = tuple(sorted((home, away)))
 
@@ -367,7 +341,6 @@ class PredictionModel:
 
     def update_venue(self, player, venue, goals_for, goals_against):
         record = self.venue[(player, venue)]
-
         record["played"] += 1
         record["wins"] += int(goals_for > goals_against)
         record["draws"] += int(goals_for == goals_against)
@@ -420,15 +393,8 @@ def calculate_metrics(rows):
 def main():
     os.makedirs(DATA, exist_ok=True)
 
-    archive = read_json(
-        "esoccer-results.json",
-        {"results": []}
-    )
-
-    live = read_json(
-        "esoccer.json",
-        {"matches": []}
-    )
+    archive = read_json("esoccer-results.json", {"results": []})
+    live = read_json("esoccer.json", {"matches": []})
 
     results = []
 
@@ -454,13 +420,7 @@ def main():
             and home != away
             and finished
         ):
-            results.append((
-                finished,
-                match,
-                home,
-                away,
-                score
-            ))
+            results.append((finished, match, home, away, score))
 
     results.sort(key=lambda item: item[0])
 
@@ -477,22 +437,14 @@ def main():
             model.matches_played(home),
             model.matches_played(away)
         ) >= MIN_PLAYER_MATCHES:
-            probabilities = model.probabilities(
-                home, away, league
-            )
+            probabilities = model.probabilities(home, away, league)
 
             backtest.append({
                 "actual": result_name(home_goals, away_goals),
                 "probabilities": probabilities,
             })
 
-        model.update(
-            home,
-            away,
-            league,
-            home_goals,
-            away_goals
-        )
+        model.update(home, away, league, home_goals, away_goals)
 
     predictions = []
     skipped = 0
@@ -516,10 +468,7 @@ def main():
             continue
 
         league = str(match.get("league") or "Unknown")
-
-        probabilities = model.probabilities(
-            home, away, league
-        )
+        probabilities = model.probabilities(home, away, league)
 
         ranked = sorted(
             probabilities.items(),
@@ -548,20 +497,12 @@ def main():
             "away_player": away,
             "kickoff_utc": match.get("kickoff_utc"),
 
-            "home_probability": round(
-                probabilities["home"] * 100, 1
-            ),
-            "draw_probability": round(
-                probabilities["draw"] * 100, 1
-            ),
-            "away_probability": round(
-                probabilities["away"] * 100, 1
-            ),
+            "home_probability": round(probabilities["home"] * 100, 1),
+            "draw_probability": round(probabilities["draw"] * 100, 1),
+            "away_probability": round(probabilities["away"] * 100, 1),
 
             "top_probability": round(confidence * 100, 1),
-            "edge_percentage_points": round(
-                probability_gap * 100, 1
-            ),
+            "edge_percentage_points": round(probability_gap * 100, 1),
 
             "best_outcome": best_outcome.upper(),
             "recommended_pick": (
