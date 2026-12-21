@@ -1,8 +1,10 @@
+
 #!/usr/bin/env python3
-"""Automatically record and settle FC EDGE AI recommended picks."""
+"""Record FC EDGE AI picks, capture available odds and settle results."""
 
 import json
 import os
+import re
 from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -46,14 +48,87 @@ def valid_price(value):
         return None
 
 
+def norm(value):
+    return re.sub(r"[^a-z0-9]", "", str(value or "").lower())
+
+
+def moviodds_prices(fixture_id, home_player, away_player, feed_matches):
+    match = next(
+        (
+            m for m in feed_matches
+            if str(m.get("id") or m.get("fixture_id") or "") == str(fixture_id)
+        ),
+        None
+    )
+
+    if not match:
+        return None
+
+    prices = {}
+    timestamps = {}
+
+    for quote in match.get("quotes") or []:
+        group = str(quote.get("group_name") or "")
+
+        if not re.search(r"full\s*time\s*result|fulltime\s*result", group, re.I):
+            continue
+
+        if quote.get("suspended") or str(quote.get("phase") or "").lower() == "inplay":
+            continue
+
+        price = valid_price(quote.get("odds_dec"))
+        if price is None:
+            continue
+
+        label = norm(quote.get("label"))
+        side = str(quote.get("n2") or "").upper()
+
+        if side in ("1", "X", "2"):
+            outcome = {"1": "home", "X": "draw", "2": "away"}[side]
+        elif label == "draw":
+            outcome = "draw"
+        elif label == norm(match.get("home")) or label == norm(home_player):
+            outcome = "home"
+        elif label == norm(match.get("away")) or label == norm(away_player):
+            outcome = "away"
+        else:
+            continue
+
+        timestamp = str(quote.get("ts") or "")
+
+        if outcome not in prices or timestamp >= timestamps.get(outcome, ""):
+            prices[outcome] = price
+            timestamps[outcome] = timestamp
+
+    if not prices:
+        return None
+
+    selected_timestamps = [v for v in timestamps.values() if v]
+    return {
+        "prices": prices,
+        "timestamps": timestamps,
+        "as_of": max(selected_timestamps) if selected_timestamps else None,
+        "source": "MoviOdds"
+    }
+
+
 def main():
     os.makedirs(DATA, exist_ok=True)
     now = datetime.now(timezone.utc).isoformat()
 
-    predictions = read_json("predictions-v2.json", {}).get("predictions", [])
+    predictions = read_json(
+        "predictions-v2.json", {}
+    ).get("predictions", [])
+
     odds_data = read_json("esports-odds.json", {})
     odds_matches = odds_data.get("matches") or {}
-    results = read_json("esoccer-results.json", {}).get("results", [])
+
+    feed_data = read_json("esoccer.json", {})
+    feed_matches = feed_data.get("matches") or []
+
+    results = read_json(
+        "esoccer-results.json", {}
+    ).get("results", [])
 
     tracker = read_json("prediction-tracker.json", {
         "picks": [],
@@ -68,8 +143,9 @@ def main():
 
     added = 0
     odds_added = 0
+    settled_now = 0
 
-    # Record each recommended fixture only once.
+    # Record every recommended pick once, preserving its original probabilities.
     for prediction in predictions:
         selection = str(
             prediction.get("recommended_pick") or ""
@@ -104,6 +180,7 @@ def main():
                 "odds_decimal": None,
                 "odds_source": None,
                 "odds_recorded_at": None,
+                "all_outcome_odds": {},
                 "actual_outcome": None,
                 "correct": None,
                 "profit_per_1_unit": None
@@ -113,38 +190,60 @@ def main():
             by_fixture[fixture_id] = pick
             added += 1
 
-        # Capture the first available price for the selected outcome.
+        # Do not overwrite an already captured opening price.
         if pick.get("odds_decimal") is None:
-            odds_record = odds_matches.get(fixture_id, {})
-            prices = odds_record.get("prices", {})
-
             price_key = {
                 "HOME": "home",
                 "DRAW": "draw",
                 "AWAY": "away"
             }[pick["selection"]]
 
+            odds_record = odds_matches.get(fixture_id, {})
+            prices = odds_record.get("prices", {})
+
             price = valid_price(prices.get(price_key))
+            source = odds_data.get("source") or "Esports Odds"
+            recorded_at = (
+                odds_record.get("as_of")
+                or odds_data.get("updated_at")
+                or now
+            )
+
+            # Fall back to the full-time prices already in the MoviOdds feed.
+            if price is None:
+                fallback = moviodds_prices(
+                    fixture_id,
+                    pick.get("home_player"),
+                    pick.get("away_player"),
+                    feed_matches
+                )
+
+                if fallback:
+                    prices = fallback["prices"]
+                    price = valid_price(prices.get(price_key))
+                    source = fallback["source"]
+                    recorded_at = (
+                        fallback["timestamps"].get(price_key)
+                        or fallback.get("as_of")
+                        or now
+                    )
 
             if price is not None:
                 pick["odds_decimal"] = price
-                pick["odds_source"] = (
-                    odds_data.get("source") or "Unknown"
-                )
-                pick["odds_recorded_at"] = (
-                    odds_record.get("as_of")
-                    or odds_data.get("updated_at")
-                    or now
-                )
+                pick["odds_source"] = source
+                pick["odds_recorded_at"] = recorded_at
+                pick["all_outcome_odds"] = {
+                    key: valid_price(value)
+                    for key, value in prices.items()
+                    if valid_price(value) is not None
+                }
                 odds_added += 1
 
-    # Match recorded predictions against completed results.
+    # Settle picks against completed results.
     result_map = {
         str(r.get("fixture_id")): r
         for r in results if r.get("fixture_id") is not None
     }
-
-    settled_now = 0
 
     for pick in picks:
         if pick.get("status") == "settled":
@@ -222,6 +321,11 @@ def main():
     print("New results settled:", settled_now)
     print("Total tracked:", len(picks))
     print("Settled:", len(settled))
+    print("Wins:", wins)
+    print("Losses:", losses)
+    print("Picks with odds:", len([
+        p for p in picks if valid_price(p.get("odds_decimal")) is not None
+    ]))
     print("Accuracy:", tracker["accuracy_percent"])
     print("Profit per 1 unit:", tracker["profit_per_1_unit_stake"])
 
