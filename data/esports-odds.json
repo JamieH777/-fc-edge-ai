@@ -1,18 +1,18 @@
 {
   "source": "Esports Odds",
-  "updated_at": "2026-12-21T23:54:14.571317+00:00",
+  "updated_at": "2026-12-21T23:58:45.751568+00:00",
   "status": "ok",
   "matched_fixture_count": 0,
-  "requests_used": 24,
+  "requests_used": 22,
   "diagnostics": {
-    "local_upcoming": 38,
-    "provider_fixtures": 376,
-    "team_matches": 143,
-    "time_matches": 26,
-    "odds_requests": 23,
+    "local_upcoming": 36,
+    "provider_fixtures": 367,
+    "team_matches": 126,
+    "time_matches": 24,
+    "odds_requests": 21,
     "complete_three_way": 0,
     "two_way_only": 0,
-    "no_odds": 23,
+    "no_odds": 21,
     "request_errors": 0,
     "examples": [
       {
@@ -67,13 +67,84 @@
   },
   "matches": {},
   "raw_response_sample": {
-    "provider_match_id": 95222,
+    "provider_match_id": 95152,
     "response": {
-      "match_id": 95222,
-      "as_of": "2026-12-21T23:54:08.539915Z",
+      "match_id": 95152,
+      "as_of": "2026-12-21T23:58:39.299332Z",
       "delay_minutes": 0,
       "delay_seconds": 0,
-      "markets": []
+      "markets": [
+        {
+          "market_type": "total_goals",
+          "period": "match",
+          "phase": "prematch",
+          "line": 9.5,
+          "best": {
+            "over": {
+              "price": 1.46,
+              "bookmaker": "ggbet"
+            },
+            "under": {
+              "price": 2.6,
+              "bookmaker": "ggbet"
+            }
+          },
+          "bookmakers": [
+            {
+              "bookmaker": "ggbet",
+              "outcomes": {
+                "over": {
+                  "price": 1.46,
+                  "is_suspended": false,
+                  "changed_at": "2026-12-21T23:25:39.976803Z",
+                  "last_seen_at": "2026-12-21T23:25:39.976803Z"
+                },
+                "under": {
+                  "price": 2.6,
+                  "is_suspended": false,
+                  "changed_at": "2026-12-21T23:25:39.976803Z",
+                  "last_seen_at": "2026-12-21T23:25:39.976803Z"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "market_type": "total_goals",
+          "period": "match",
+          "phase": "prematch",
+          "line": 10.5,
+          "best": {
+            "over": {
+              "price": 1.75,
+              "bookmaker": "ggbet"
+            },
+            "under": {
+              "price": 2.01,
+              "bookmaker": "ggbet"
+            }
+          },
+          "bookmakers": [
+            {
+              "bookmaker": "ggbet",
+              "outcomes": {
+                "over": {
+                  "price": 1.75,
+                  "is_suspended": false,
+                  "changed_at": "2026-12-21T23:35:39.059847Z",
+                  "last_seen_at": "2026-12-21T23:35:39.059847Z"
+                },
+                "under": {
+                  "price": 2.01,
+                  "is_suspended": false,
+                  "changed_at": "2026-12-21T23:35:39.059847Z",
+                  "last_seen_at": "2026-12-21T23:35:39.059847Z"
+                }
+              }
+            }
+          ]
+        }
+      ]
     }
   }
 }
