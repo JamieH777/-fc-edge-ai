@@ -2,8 +2,8 @@
 #!/usr/bin/env python3
 """
 FC EDGE AI — Independent eSoccer prediction engine.
-Bookmaker odds are never used in probability calculations or pick selection.
-Includes separate walk-forward accuracy for recommended bets only.
+Includes overall, recommended-pick and competition-level backtesting.
+Bookmaker odds are never used in V2 probability calculations.
 """
 
 import json
@@ -413,13 +413,7 @@ def main():
 
         finished = parse_time(match.get("finished_at"))
 
-        if (
-            score
-            and home
-            and away
-            and home != away
-            and finished
-        ):
+        if score and home and away and home != away and finished:
             results.append((finished, match, home, away, score))
 
     results.sort(key=lambda item: item[0])
@@ -427,9 +421,9 @@ def main():
     model = PredictionModel()
     backtest = []
     recommended_backtest = []
+    recommended_by_competition = defaultdict(list)
 
-    # Chronological walk-forward testing.
-    # Predictions are made before each match updates the model.
+    # Walk-forward testing: predict before updating with each result.
     for finished, match, home, away, score in results:
         home_goals, away_goals = score
         league = str(match.get("league") or "Unknown")
@@ -438,6 +432,7 @@ def main():
             model.matches_played(home),
             model.matches_played(away)
         ) >= MIN_PLAYER_MATCHES:
+
             probabilities = model.probabilities(home, away, league)
             actual = result_name(home_goals, away_goals)
 
@@ -455,21 +450,23 @@ def main():
             best_outcome, confidence = ranked[0]
             probability_gap = confidence - ranked[1][1]
 
-            # Apply exactly the same selection thresholds as live picks.
             if (
                 confidence >= MIN_CONFIDENCE
                 and probability_gap >= MIN_PROBABILITY_GAP
             ):
-                recommended_backtest.append({
+                row = {
                     "actual": actual,
                     "probabilities": probabilities,
                     "recommended_pick": best_outcome,
                     "confidence": confidence,
                     "probability_gap": probability_gap,
                     "league": league,
-                })
+                }
 
-        # Update model only after the prediction has been recorded.
+                recommended_backtest.append(row)
+                recommended_by_competition[league].append(row)
+
+        # Only update the model after making the historical prediction.
         model.update(home, away, league, home_goals, away_goals)
 
     predictions = []
@@ -522,24 +519,18 @@ def main():
             "home_player": home,
             "away_player": away,
             "kickoff_utc": match.get("kickoff_utc"),
-
             "home_probability": round(probabilities["home"] * 100, 1),
             "draw_probability": round(probabilities["draw"] * 100, 1),
             "away_probability": round(probabilities["away"] * 100, 1),
-
             "top_probability": round(confidence * 100, 1),
             "edge_percentage_points": round(probability_gap * 100, 1),
-
             "best_outcome": best_outcome.upper(),
             "recommended_pick": (
                 best_outcome.upper() if recommended else "NO BET"
             ),
-
             "no_bet_reason": (
                 "; ".join(reasons) if reasons else None
             ),
-
-            # Odds are intentionally not used.
             "best_outcome_odds": None,
             "bookmaker_implied_probability": None,
             "fair_market_probability": None,
@@ -549,7 +540,6 @@ def main():
             "kelly_stake_percentage": None,
             "stake_per_10_bankroll": None,
             "market_included": False,
-
             "home_matches_used": home_matches,
             "away_matches_used": away_matches,
             "model": "FC EDGE AI Independent Performance Model",
@@ -558,6 +548,11 @@ def main():
 
     metrics = calculate_metrics(backtest)
     recommended_metrics = calculate_metrics(recommended_backtest)
+
+    competition_metrics = {
+        league: calculate_metrics(rows)
+        for league, rows in sorted(recommended_by_competition.items())
+    }
 
     recommended_count = sum(
         p["recommended_pick"] != "NO BET"
@@ -570,8 +565,7 @@ def main():
         "method": (
             "Chronological walk-forward model using player Elo, "
             "competition Elo, goal difference, home and away performance, "
-            "draw tendencies and head-to-head. "
-            "No bookmaker odds are used."
+            "draw tendencies and head-to-head. No bookmaker odds are used."
         ),
         "historical_results_available": len(results),
         "walk_forward_predictions": len(backtest),
@@ -579,12 +573,15 @@ def main():
         "backtest_metrics": metrics,
 
         "recommended_backtest_metrics": recommended_metrics,
+
+        "recommended_accuracy_by_competition": competition_metrics,
+
         "recommended_backtest_filters": {
             "minimum_player_matches": MIN_PLAYER_MATCHES,
             "minimum_confidence": MIN_CONFIDENCE,
             "minimum_probability_gap": MIN_PROBABILITY_GAP,
             "description": (
-                "Only historical predictions passing the same "
+                "Historical predictions passing the same "
                 "confidence and probability-gap filters as live picks."
             ),
         },
@@ -615,8 +612,17 @@ def main():
     print("Overall accuracy:", metrics["accuracy"])
     print("Recommended historical picks:", recommended_metrics["count"])
     print("Recommended-pick accuracy:", recommended_metrics["accuracy"])
-    print("Recommended-pick log loss:", recommended_metrics["log_loss"])
-    print("Recommended-pick Brier score:", recommended_metrics["brier_score"])
+    print("Competition accuracy:")
+
+    for league, result in competition_metrics.items():
+        print(
+            league,
+            "| picks:", result["count"],
+            "| accuracy:", result["accuracy"],
+            "| log loss:", result["log_loss"],
+            "| Brier:", result["brier_score"]
+        )
+
     print("Current eligible fixtures:", len(predictions))
     print("Current recommended picks:", recommended_count)
     print("Skipped for insufficient history:", skipped)
