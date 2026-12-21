@@ -4,113 +4,201 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FC EDGE AI — eSoccer Analytics</title>
+<title>FC EDGE AI — Recommended eSoccer Bets</title>
 <style>
-:root{--bg:#090d12;--panel:#111923;--panel2:#17222d;--line:#24313d;--muted:#91a0ad;--green:#42e59a;--white:#f4f7f8;--red:#ff6b78;--amber:#e9cf91}
+:root{
+ --bg:#090d12;--panel:#111923;--panel2:#17222d;
+ --line:#24313d;--muted:#91a0ad;--green:#42e59a;
+ --white:#f4f7f8;--red:#ff6b78;--amber:#e9cf91;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
 .wrap{max-width:1100px;margin:auto;padding:20px 14px 45px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:10px}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ margin-bottom:25px;gap:10px
+}
 .brand{font-size:21px;font-weight:900;letter-spacing:1.5px}
 .brand span{color:var(--green)}
-.pill{font-size:11px;border:1px solid #28533f;color:var(--green);padding:6px 10px;border-radius:30px}
+.pill{
+ font-size:11px;border:1px solid #28533f;color:var(--green);
+ padding:6px 10px;border-radius:30px
+}
 h1{font-size:29px;margin:0}
 h2{font-size:18px;margin:25px 0 12px}
 .sub,.muted{color:var(--muted)}
 .sub{font-size:13px;margin:5px 0 20px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.card{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:14px;padding:14px;min-width:0
+}
 .metric small{display:block;color:var(--muted);font-size:12px}
 .metric strong{display:block;font-size:25px;margin-top:5px}
 .metric em{font-size:11px;color:var(--green);font-style:normal}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 12px}
-button{background:var(--panel2);color:white;border:1px solid var(--line);padding:9px 13px;border-radius:9px}
-.match,.player{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;margin:9px 0}
-.league{color:var(--green);font-size:11px;text-transform:uppercase;font-weight:bold}
+.toolbar{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;margin:20px 0 12px
+}
+button{
+ background:var(--panel2);color:white;border:1px solid var(--line);
+ padding:9px 13px;border-radius:9px
+}
+.match,.player{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:13px;padding:14px;margin:9px 0
+}
+.league{
+ color:var(--green);font-size:11px;
+ text-transform:uppercase;font-weight:bold
+}
 .teams{font-weight:750;margin:7px 0}
 .state{font-size:11px;color:var(--amber)}
 .live{color:var(--red)}
-.odds{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
-.odd{background:var(--panel2);border-radius:9px;padding:9px;text-align:center;min-width:0}
+.odds{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:7px;margin-top:12px
+}
+.odd{
+ background:var(--panel2);border-radius:9px;
+ padding:9px;text-align:center;min-width:0
+}
 .odd small{display:block;color:var(--muted);font-size:11px}
 .odd b{display:block;font-size:17px}
-.odd em{font-size:10px;color:var(--green);font-style:normal}
-.player{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.player{
+ display:flex;justify-content:space-between;
+ gap:10px;align-items:center
+}
 .player strong{display:block}
 .player small{display:block;color:var(--muted);font-size:11px}
 .rating{text-align:right;white-space:nowrap}
 .rating b{font-size:19px;color:var(--green)}
-.notice,.empty{padding:13px;background:#211b10;border:1px solid #6b5425;color:var(--amber);border-radius:11px;font-size:12px;margin:12px 0}
+.empty,.notice{
+ padding:13px;background:#211b10;border:1px solid #6b5425;
+ color:var(--amber);border-radius:11px;font-size:12px;margin:12px 0
+}
 footer{font-size:11px;color:var(--muted);margin-top:25px}
-.value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
-.value-box{background:var(--panel2);border-radius:9px;padding:10px}
-.value-box small{display:block;color:var(--muted);font-size:11px}
-.value-box b{display:block;font-size:17px;margin-top:3px}
+.pick-label{
+ display:inline-block;padding:5px 9px;border-radius:6px;
+ background:#153b2b;color:var(--green);
+ font-size:12px;font-weight:bold
+}
+.pick-card{border-color:#28533f}
+.pick-main{
+ background:var(--panel2);border-radius:10px;
+ padding:12px;margin-top:12px
+}
+.pick-main small{display:block;color:var(--muted);font-size:11px}
+.pick-main strong{display:block;color:var(--green);font-size:22px}
+.pick-stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:7px;margin-top:10px
+}
+.pick-stat{background:var(--panel2);padding:10px;border-radius:9px}
+.pick-stat small{display:block;color:var(--muted);font-size:10px}
+.pick-stat b{display:block;font-size:17px;margin-top:3px}
 .positive{color:var(--green)}
-.negative{color:var(--red)}
 .neutral{color:var(--amber)}
-.reason{font-size:12px;color:var(--amber);margin-top:9px}
-.pick-label{display:inline-block;padding:4px 8px;border-radius:6px;background:#153b2b;color:var(--green);font-size:11px;font-weight:bold}
-.no-bet{background:#332817;color:var(--amber)}
 @media(max-width:600px){
  .grid{grid-template-columns:repeat(2,1fr)}
  h1{font-size:25px}
  .wrap{padding:16px 12px}
  .player{padding:12px}
- .value-grid{grid-template-columns:repeat(2,1fr)}
+ .pick-stats{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
 <body>
 <main class="wrap">
+
 <header>
-<div class="brand">FC <span>EDGE</span> AI</div>
-<div class="pill" id="status">● CONNECTING</div>
+ <div class="brand">FC <span>EDGE</span> AI</div>
+ <div class="pill" id="status">● CONNECTING</div>
 </header>
 
 <h1>EA FC / FIFA Analytics</h1>
-<div class="sub">eSoccer only · Player statistics · Match analysis · Value predictions · Kelly staking</div>
-
-<!-- PREDICTIONS AT THE TOP -->
-<h2>FC EDGE AI predictions</h2>
-<div class="muted" style="font-size:12px;margin-bottom:10px">
-Independent AI probabilities · Bookmaker odds · Value edge · Expected returns · Kelly stake
+<div class="sub">
+ eSoccer only · Independent AI predictions · Recommended bets
 </div>
-<div id="predictions"><div class="empty">Loading predictions…</div></div>
 
-<!-- MATCH CENTRE -->
+<h2>FC EDGE AI recommended bets</h2>
+<div class="muted" style="font-size:12px;margin-bottom:10px">
+ Only predictions passing the current V2 selection filters are displayed.
+</div>
+
+<div id="predictions">
+ <div class="empty">Loading recommended bets…</div>
+</div>
+
 <section class="grid">
-<div class="card metric"><small>Fixtures</small><strong id="fixtures">—</strong><em>Current feed</em></div>
-<div class="card metric"><small>Live matches</small><strong id="live">—</strong><em>In play</em></div>
-<div class="card metric"><small>Players tracked</small><strong id="players">—</strong><em>Historical records</em></div>
-<div class="card metric"><small>Results archived</small><strong id="results">—</strong><em>Completed matches</em></div>
+ <div class="card metric">
+  <small>Fixtures</small>
+  <strong id="fixtures">—</strong>
+  <em>Current feed</em>
+ </div>
+ <div class="card metric">
+  <small>Live matches</small>
+  <strong id="live">—</strong>
+  <em>In play</em>
+ </div>
+ <div class="card metric">
+  <small>Players tracked</small>
+  <strong id="players">—</strong>
+  <em>Historical records</em>
+ </div>
+ <div class="card metric">
+  <small>Results archived</small>
+  <strong id="results">—</strong>
+  <em>Completed matches</em>
+ </div>
 </section>
 
 <div class="toolbar">
-<div><h2 style="margin:0">Match centre</h2><small class="muted" id="updated">Loading…</small></div>
-<button onclick="loadAll()">Refresh</button>
+ <div>
+  <h2 style="margin:0">Match centre</h2>
+  <small class="muted" id="updated">Loading…</small>
+ </div>
+ <button onclick="loadAll()">Refresh</button>
 </div>
-<div id="matches"><div class="empty">Loading matches…</div></div>
+<div id="matches">
+ <div class="empty">Loading matches…</div>
+</div>
 
 <h2>Player rankings</h2>
-<div class="muted" style="font-size:12px">Ranked by historical Elo rating. Minimum five completed matches to appear.</div>
-<div id="rankings"><div class="empty">Loading player statistics…</div></div>
+<div class="muted" style="font-size:12px">
+ Ranked by historical Elo rating. Minimum five completed matches.
+</div>
+<div id="rankings">
+ <div class="empty">Loading player statistics…</div>
+</div>
 
 <h2>Head-to-head records</h2>
-<div id="h2h"><div class="empty">Loading historical matchups…</div></div>
+<div id="h2h">
+ <div class="empty">Loading historical matchups…</div>
+</div>
 
 <div class="notice">
-<strong>Model note:</strong> AI probabilities are calculated independently using historical Elo, recent form, competition and head-to-head records. Bookmaker odds estimate potential value; they do not determine the AI probability. Kelly staking is a mathematical estimate based on the model probability, capped at 10% of bankroll. Neither the predictions nor stake calculations guarantee profit.
+ <strong>Model note:</strong>
+ AI probabilities are calculated independently from historical player
+ performance. Bookmaker odds are not used in V2 prediction calculations.
+ Predictions and historical accuracy do not guarantee betting profit.
 </div>
 
 <footer>
-FC EDGE AI · MoviOdds data · Automatically refreshed data files · Analysis only.
+ FC EDGE AI · MoviOdds data · Automatic updates every five minutes.
+ Website refreshes data every 15 seconds.
 </footer>
 </main>
 
 <script>
 const $=id=>document.getElementById(id);
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 
 async function getJSON(path){
  const r=await fetch(path+"?t="+Date.now(),{cache:"no-store"});
@@ -120,12 +208,7 @@ async function getJSON(path){
 
 function pct(v,d=1){
  return v===undefined||v===null||!Number.isFinite(Number(v))
- ?"—":Number(v).toFixed(d)+"%";
-}
-
-function money(v){
- if(v===undefined||v===null||!Number.isFinite(Number(v)))return "—";
- return (Number(v)>=0?"+€":"-€")+Math.abs(Number(v)).toFixed(2);
+ ? "—" : Number(v).toFixed(d)+"%";
 }
 
 function playerName(team){
@@ -142,23 +225,28 @@ function resultOdds(m){
 
 function renderMatches(data){
  const ms=data.matches||[];
+
  $("fixtures").textContent=ms.length;
  $("live").textContent=ms.filter(m=>m.in_play).length;
- $("updated").textContent="Odds updated: "+(data.updated_at?new Date(data.updated_at).toLocaleString():"unknown");
+ $("updated").textContent=
+  "Odds updated: "+(data.updated_at?new Date(data.updated_at).toLocaleString():"unknown");
 
  if(!ms.length){
-  $("matches").innerHTML='<div class="empty">No eSoccer fixtures currently available.</div>';
+  $("matches").innerHTML=
+   '<div class="empty">No eSoccer fixtures currently available.</div>';
   return;
  }
 
  $("matches").innerHTML=ms.map(m=>{
   const qs=resultOdds(m);
+
   const odds=qs.length?qs.map(q=>`
    <div class="odd">
     <small>${esc(q.label||q.side||"Outcome")}</small>
     <b>${Number(q.odds_dec).toFixed(2)}</b>
-    <em>${(100/Number(q.odds_dec)).toFixed(1)}% raw implied</em>
-   </div>`).join(""):'<div class="muted">No full-time prices available.</div>';
+    <small>${(100/Number(q.odds_dec)).toFixed(1)}% raw implied</small>
+   </div>
+  `).join(""):'<div class="muted">No full-time prices available.</div>';
 
   return `<article class="match">
    <div class="league">${esc(m.league)}</div>
@@ -180,7 +268,8 @@ function renderPlayers(data){
  $("players").textContent=Object.keys(data.players||{}).length;
 
  if(!all.length){
-  $("rankings").innerHTML='<div class="empty">Not enough archived matches yet. Player rankings appear after five recorded matches per player.</div>';
+  $("rankings").innerHTML=
+   '<div class="empty">Not enough archived matches for player rankings.</div>';
   return;
  }
 
@@ -195,133 +284,140 @@ function renderPlayers(data){
     <b>${Number(p.elo).toFixed(0)}</b>
     <small>${Number(p.win_rate).toFixed(1)}% wins</small>
    </div>
-  </div>`).join("");
+  </div>
+ `).join("");
 }
 
 function renderH2H(data){
  const pairs=Object.values(data.pairs||{});
+
  if(!pairs.length){
-  $("h2h").innerHTML='<div class="empty">No head-to-head records yet.</div>';
+  $("h2h").innerHTML=
+   '<div class="empty">No head-to-head records yet.</div>';
   return;
  }
 
- $("h2h").innerHTML=pairs.sort((a,b)=>b.played-a.played).slice(0,30).map(p=>`
+ $("h2h").innerHTML=pairs
+ .sort((a,b)=>b.played-a.played)
+ .slice(0,30).map(p=>`
   <div class="player">
-   <div><strong>${esc(p.player_1)} vs ${esc(p.player_2)}</strong>
-   <small>${p.played} meetings · ${p.draws} draws</small></div>
-   <div class="rating"><b>${p.player_1_wins}-${p.player_2_wins}</b>
-   <small>Wins each</small></div>
-  </div>`).join("");
+   <div>
+    <strong>${esc(p.player_1)} vs ${esc(p.player_2)}</strong>
+    <small>${p.played} meetings · ${p.draws} draws</small>
+   </div>
+   <div class="rating">
+    <b>${p.player_1_wins}-${p.player_2_wins}</b>
+    <small>Wins each</small>
+   </div>
+  </div>
+ `).join("");
 }
 
 function renderPredictions(data){
- const list=(data.predictions||[]).slice().sort((a,b)=>{
-  const av=Number(a.expected_value_percent??-999);
-  const bv=Number(b.expected_value_percent??-999);
-  return bv-av;
- });
+ const list=(data.predictions||[]).slice();
 
- const picks=list.filter(p=>p.recommended_pick&&p.recommended_pick!=="NO BET");
- const noBets=list.length-picks.length;
+ // Show recommended selections only. Hide all NO BET fixtures.
+ const picks=list
+ .filter(p=>p.recommended_pick&&p.recommended_pick!=="NO BET")
+ .sort((a,b)=>Number(b.top_probability||0)-Number(a.top_probability||0));
 
  const summary=`
  <div class="grid" style="margin-bottom:12px">
-  <div class="card metric"><small>Eligible fixtures</small><strong>${data.prediction_count??list.length}</strong></div>
-  <div class="card metric"><small>Recommended picks</small><strong>${data.recommended_pick_count??picks.length}</strong></div>
-  <div class="card metric"><small>NO BET</small><strong>${noBets}</strong></div>
-  <div class="card metric"><small>Model</small><strong style="font-size:14px">V2</strong><em>Independent value model</em></div>
+  <div class="card metric">
+   <small>Eligible fixtures</small>
+   <strong>${data.prediction_count??list.length}</strong>
+  </div>
+  <div class="card metric">
+   <small>Recommended bets</small>
+   <strong>${data.recommended_pick_count??picks.length}</strong>
+  </div>
+  <div class="card metric">
+   <small>Selection threshold</small>
+   <strong>56%</strong>
+   <em>Minimum AI probability</em>
+  </div>
+  <div class="card metric">
+   <small>Model</small>
+   <strong>V2</strong>
+   <em>Independent model</em>
+  </div>
  </div>`;
 
- const cards=list.length?list.map(p=>{
-  const pick=p.recommended_pick||"NO BET";
-  const isPick=pick!=="NO BET";
-  const ev=Number(p.expected_value_percent);
-  const evClass=Number.isFinite(ev)?(ev>=0?"positive":"negative"):"neutral";
-  const reason=p.no_bet_reason||"Meets current selection filters";
-  const odds=p.best_outcome_odds;
-  const profit=p.expected_profit_per_10;
-  const value=p.value_edge_percentage_points;
+ if(!picks.length){
+  $("predictions").innerHTML=summary+
+   '<div class="empty">No recommended bets currently. Waiting for qualifying predictions.</div>';
+  return;
+ }
 
-  const kellyStake=isPick?Number(p.kelly_stake_percentage||0):0;
-  const stakePer10=isPick?Number(p.stake_per_10_bankroll||0):0;
+ const cards=picks.map(p=>{
+  const selected=p.recommended_pick;
+  const probability=
+   selected==="HOME"?p.home_probability:
+   selected==="DRAW"?p.draw_probability:
+   selected==="AWAY"?p.away_probability:null;
 
-  return `<article class="match">
+  return `<article class="match pick-card">
    <div class="league">${esc(p.league||"eSoccer")}</div>
-   <div style="margin:7px 0">
-    <span class="pick-label ${isPick?"":"no-bet"}">${isPick?"RECOMMENDED PICK":"NO BET"}</span>
-   </div>
-   <div class="teams">${esc(p.home_player)} <span class="muted">VS</span> ${esc(p.away_player)}</div>
 
-   <div class="odds">
-    <div class="odd"><small>HOME WIN</small><b>${pct(p.home_probability)}</b></div>
-    <div class="odd"><small>DRAW</small><b>${pct(p.draw_probability)}</b></div>
-    <div class="odd"><small>AWAY WIN</small><b>${pct(p.away_probability)}</b></div>
+   <div style="margin:8px 0">
+    <span class="pick-label">RECOMMENDED BET</span>
    </div>
 
-   <h3 style="font-size:13px;margin:16px 0 7px">AI value analysis</h3>
+   <div class="teams">
+    ${esc(p.home_player)} <span class="muted">VS</span> ${esc(p.away_player)}
+   </div>
 
-   <div class="value-grid">
-    <div class="value-box">
-     <small>AI best outcome</small>
-     <b>${esc(p.best_outcome||"—")}</b>
+   <div class="pick-main">
+    <small>AI recommended selection</small>
+    <strong>${esc(selected)}</strong>
+    <small>AI probability: ${pct(probability)}</small>
+   </div>
+
+   <div class="pick-stats">
+    <div class="pick-stat">
+     <small>HOME WIN</small>
+     <b>${pct(p.home_probability)}</b>
     </div>
-    <div class="value-box">
-     <small>Decimal odds</small>
-     <b>${odds==null?"—":Number(odds).toFixed(2)}</b>
+    <div class="pick-stat">
+     <small>DRAW</small>
+     <b>${pct(p.draw_probability)}</b>
     </div>
-    <div class="value-box">
-     <small>AI probability</small>
-     <b>${pct(p.top_probability)}</b>
+    <div class="pick-stat">
+     <small>AWAY WIN</small>
+     <b>${pct(p.away_probability)}</b>
     </div>
-    <div class="value-box">
-     <small>Fair market probability</small>
-     <b>${pct(p.fair_market_probability,2)}</b>
+    <div class="pick-stat">
+     <small>AI probability gap</small>
+     <b>${pct(p.edge_percentage_points)} pts</b>
     </div>
-    <div class="value-box">
-     <small>Value edge</small>
-     <b class="${Number(value)>=0?"positive":"negative"}">${pct(value,2)}</b>
+    <div class="pick-stat">
+     <small>Home matches analysed</small>
+     <b>${Number(p.home_matches_used||0)}</b>
     </div>
-    <div class="value-box">
-     <small>Expected value</small>
-     <b class="${evClass}">${pct(p.expected_value_percent,2)}</b>
-    </div>
-    <div class="value-box">
-     <small>Expected profit per €10 stake</small>
-     <b class="${Number(profit)>=0?"positive":"negative"}">${money(profit)}</b>
-    </div>
-    <div class="value-box">
-     <small>Bookmaker implied probability</small>
-     <b>${pct(p.bookmaker_implied_probability,2)}</b>
-    </div>
-    <div class="value-box">
-     <small>Kelly stake (% of bankroll)</small>
-     <b>${pct(kellyStake,2)}</b>
-    </div>
-    <div class="value-box">
-     <small>Stake per €10 bankroll</small>
-     <b>€${stakePer10.toFixed(2)}</b>
+    <div class="pick-stat">
+     <small>Away matches analysed</small>
+     <b>${Number(p.away_matches_used||0)}</b>
     </div>
    </div>
 
    <div class="state" style="margin-top:12px">
-    AI probability gap: ${pct(p.edge_percentage_points)} points
+    ${p.kickoff_utc?
+     "Kick-off: "+new Date(p.kickoff_utc).toLocaleString():
+     "Kick-off unavailable"}
    </div>
 
-   ${!isPick?`<div class="reason">NO BET reason: ${esc(reason)}</div>`:
-   `<div class="reason positive">Passed current selection filters. Kelly is a model-based estimate, not a guarantee.</div>`}
-
-   <small class="muted" style="display:block;margin-top:9px">
-    ${p.market_included?"Bookmaker prices available":"Complete bookmaker prices unavailable"}
-    · ${esc(p.status||"pending")}
+   <small class="muted" style="display:block;margin-top:8px">
+    ${esc(p.model||"FC EDGE AI V2")} · ${esc(p.status||"pending")}
    </small>
   </article>`;
- }).join(""):'<div class="empty">No eligible fixtures currently. V2 requires at least 12 historical matches per player.</div>';
+ }).join("");
 
  $("predictions").innerHTML=summary+cards;
 }
 
 async function loadAll(){
  $("status").textContent="● LOADING";
+
  try{
   const [odds,stats,results,h2h,predictions]=await Promise.all([
    getJSON("data/esoccer.json"),
@@ -335,13 +431,19 @@ async function loadAll(){
   renderPlayers(stats);
   renderH2H(h2h);
   renderPredictions(predictions);
-  $("results").textContent=results.match_count??(results.results||[]).length;
+
+  $("results").textContent=
+   results.match_count??(results.results||[]).length;
+
   $("status").textContent="● DATA CONNECTED";
   $("status").style.color="var(--green)";
+
  }catch(e){
   $("status").textContent="● DATA INCOMPLETE";
   $("status").style.color="var(--amber)";
-  $("matches").innerHTML='<div class="empty">'+esc(e.message)+'. The workflow must complete successfully before all sections can load.</div>';
+  $("matches").innerHTML=
+   '<div class="empty">'+esc(e.message)+
+   '. The workflow must complete successfully before all sections can load.</div>';
  }
 }
 
