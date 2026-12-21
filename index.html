@@ -42,7 +42,23 @@ button{background:var(--panel2);color:white;border:1px solid var(--line);padding
 .rating b{font-size:19px;color:var(--green)}
 .notice,.empty{padding:13px;background:#211b10;border:1px solid #6b5425;color:var(--amber);border-radius:11px;font-size:12px;margin:12px 0}
 footer{font-size:11px;color:var(--muted);margin-top:25px}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:25px}.wrap{padding:16px 12px}.player{padding:12px}}
+.value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+.value-box{background:var(--panel2);border-radius:9px;padding:10px}
+.value-box small{display:block;color:var(--muted);font-size:11px}
+.value-box b{display:block;font-size:17px;margin-top:3px}
+.positive{color:var(--green)}
+.negative{color:var(--red)}
+.neutral{color:var(--amber)}
+.reason{font-size:12px;color:var(--amber);margin-top:9px}
+.pick-label{display:inline-block;padding:4px 8px;border-radius:6px;background:#153b2b;color:var(--green);font-size:11px;font-weight:bold}
+.no-bet{background:#332817;color:var(--amber)}
+@media(max-width:600px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ h1{font-size:25px}
+ .wrap{padding:16px 12px}
+ .player{padding:12px}
+ .value-grid{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
 <body>
@@ -53,7 +69,7 @@ footer{font-size:11px;color:var(--muted);margin-top:25px}
 </header>
 
 <h1>EA FC / FIFA Analytics</h1>
-<div class="sub">eSoccer only · Player statistics · Match analysis · Historical performance</div>
+<div class="sub">eSoccer only · Player statistics · Match analysis · Value predictions</div>
 
 <section class="grid">
 <div class="card metric"><small>Fixtures</small><strong id="fixtures">—</strong><em>Current feed</em></div>
@@ -75,12 +91,14 @@ footer{font-size:11px;color:var(--muted);margin-top:25px}
 <h2>Head-to-head records</h2>
 <div id="h2h"><div class="empty">Loading historical matchups…</div></div>
 
-<h2>Prediction tracker</h2>
-<div class="muted" style="font-size:12px;margin-bottom:10px">Three-way probabilities · Settled results · Historical model performance</div>
-<div id="predictions"><div class="empty">Loading prediction records…</div></div>
+<h2>FC EDGE AI predictions</h2>
+<div class="muted" style="font-size:12px;margin-bottom:10px">
+Independent AI probabilities · Bookmaker odds · Value edge · Expected returns
+</div>
+<div id="predictions"><div class="empty">Loading predictions…</div></div>
 
 <div class="notice">
-<strong>Model note:</strong> FC EDGE AI uses historical Elo, recent form, competition records and head-to-head history. Where a complete full-time market is available, its no-margin probabilities are blended in as a secondary input. Probabilities are experimental estimates, not guaranteed outcomes. Accuracy is displayed only after predictions are settled against recorded results.
+<strong>Model note:</strong> AI probabilities are calculated independently using historical Elo, recent form, competition and head-to-head records. Bookmaker odds are used to estimate potential value, not to determine the AI probability. Expected returns are estimates, not guaranteed profits. Historical betting ROI requires recorded bookmaker prices and settled bets.
 </div>
 
 <footer>
@@ -98,6 +116,16 @@ async function getJSON(path){
  return r.json();
 }
 
+function pct(v,d=1){
+ return v===undefined||v===null||!Number.isFinite(Number(v))
+ ?"—":Number(v).toFixed(d)+"%";
+}
+
+function money(v){
+ if(v===undefined||v===null||!Number.isFinite(Number(v)))return "—";
+ return (Number(v)>=0?"+€":"-€")+Math.abs(Number(v)).toFixed(2);
+}
+
 function playerName(team){
  const m=String(team||"").match(/\(([^()]*)\)\s*$/);
  return m?m[1].trim():String(team||"Unknown");
@@ -105,7 +133,7 @@ function playerName(team){
 
 function resultOdds(m){
  return (m.quotes||[])
- .filter(q=>/full\s*time\s*result|fulltime\s*result/i.test(q.group_name||""))
+ .filter(q=>/full\s*time\s*result|fulltime\s*result|match\s*result/i.test(q.group_name||""))
  .filter(q=>Number(q.odds_dec)>1&&!q.suspended)
  .slice(0,3);
 }
@@ -185,34 +213,94 @@ function renderH2H(data){
 }
 
 function renderPredictions(data){
- const list=(data.predictions||[]).slice();
+ const list=(data.predictions||[]).slice().sort((a,b)=>{
+  const av=Number(a.expected_value_percent??-999);
+  const bv=Number(b.expected_value_percent??-999);
+  return bv-av;
+ });
+
  const picks=list.filter(p=>p.recommended_pick&&p.recommended_pick!=="NO BET");
  const noBets=list.length-picks.length;
- const pct=v=>v===undefined||v===null||!Number.isFinite(Number(v))?"—":Number(v).toFixed(1)+"%";
 
  const summary=`
  <div class="grid" style="margin-bottom:12px">
   <div class="card metric"><small>Eligible fixtures</small><strong>${data.prediction_count??list.length}</strong></div>
   <div class="card metric"><small>Recommended picks</small><strong>${data.recommended_pick_count??picks.length}</strong></div>
   <div class="card metric"><small>NO BET</small><strong>${noBets}</strong></div>
-  <div class="card metric"><small>Model</small><strong style="font-size:14px">V2</strong><em>Walk-forward</em></div>
+  <div class="card metric"><small>Model</small><strong style="font-size:14px">V2</strong><em>Independent value model</em></div>
  </div>`;
 
  const cards=list.length?list.map(p=>{
   const pick=p.recommended_pick||"NO BET";
+  const isPick=pick!=="NO BET";
+  const ev=Number(p.expected_value_percent);
+  const evClass=Number.isFinite(ev)?(ev>=0?"positive":"negative"):"neutral";
+  const reason=p.no_bet_reason||"Meets current selection filters";
+  const odds=p.best_outcome_odds;
+  const profit=p.expected_profit_per_10;
+  const value=p.value_edge_percentage_points;
+
   return `<article class="match">
-   <div class="league">${esc(p.league||"eSoccer")} · ${pick==="NO BET"?"NO BET":"RECOMMENDED PICK"}</div>
+   <div class="league">${esc(p.league||"eSoccer")}</div>
+   <div style="margin:7px 0">
+    <span class="pick-label ${isPick?"":"no-bet"}">${isPick?"RECOMMENDED PICK":"NO BET"}</span>
+   </div>
    <div class="teams">${esc(p.home_player)} <span class="muted">VS</span> ${esc(p.away_player)}</div>
+
    <div class="odds">
     <div class="odd"><small>HOME WIN</small><b>${pct(p.home_probability)}</b></div>
     <div class="odd"><small>DRAW</small><b>${pct(p.draw_probability)}</b></div>
     <div class="odd"><small>AWAY WIN</small><b>${pct(p.away_probability)}</b></div>
    </div>
-   <div class="state" style="margin-top:10px">
-    <strong>${esc(pick)}</strong> · Top probability ${pct(p.top_probability)}
-    · Gap ${pct(p.edge_percentage_points)} points
+
+   <h3 style="font-size:13px;margin:16px 0 7px">AI value analysis</h3>
+
+   <div class="value-grid">
+    <div class="value-box">
+     <small>AI best outcome</small>
+     <b>${esc(p.best_outcome||"—")}</b>
+    </div>
+    <div class="value-box">
+     <small>Decimal odds</small>
+     <b>${odds==null?"—":Number(odds).toFixed(2)}</b>
+    </div>
+    <div class="value-box">
+     <small>AI probability</small>
+     <b>${pct(p.top_probability)}</b>
+    </div>
+    <div class="value-box">
+     <small>Fair market probability</small>
+     <b>${pct(p.fair_market_probability,2)}</b>
+    </div>
+    <div class="value-box">
+     <small>Value edge</small>
+     <b class="${Number(value)>=0?"positive":"negative"}">${pct(value,2)}</b>
+    </div>
+    <div class="value-box">
+     <small>Expected value</small>
+     <b class="${evClass}">${pct(p.expected_value_percent,2)}</b>
+    </div>
+    <div class="value-box">
+     <small>Estimated return per €10 stake</small>
+     <b class="${Number(profit)>=0?"positive":"negative"}">${money(profit)}</b>
+    </div>
+    <div class="value-box">
+     <small>Bookmaker implied probability</small>
+     <b>${pct(p.bookmaker_implied_probability,2)}</b>
+    </div>
    </div>
-   <small class="muted">${p.market_included?"Market odds included as a small secondary input":"Model-only estimate"} · ${esc(p.status||"pending")}</small>
+
+   <div class="state" style="margin-top:12px">
+    AI probability gap: ${pct(p.edge_percentage_points)} points
+   </div>
+
+   ${!isPick?`<div class="reason">NO BET reason: ${esc(reason)}</div>`:
+   `<div class="reason positive">Selection passed the current value filters. This is not a guarantee of profit.</div>`}
+
+   <small class="muted" style="display:block;margin-top:9px">
+    ${p.market_included?"Bookmaker prices available":"Complete bookmaker prices unavailable"}
+    · ${esc(p.status||"pending")}
+   </small>
   </article>`;
  }).join(""):'<div class="empty">No eligible fixtures currently. V2 requires at least 12 historical matches per player.</div>';
 
