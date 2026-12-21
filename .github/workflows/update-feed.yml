@@ -5,15 +5,18 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "2-59/5 * * * *"
+
 concurrency:
   group: fc-edge-ai-data-engine
   cancel-in-progress: false
+
 permissions:
   contents: write
 
 jobs:
   update:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -245,7 +248,7 @@ jobs:
               total = sum(probs.values())
               return {k: v / total for k, v in probs.items()} if total else None
 
-                    # Refresh pending predictions; preserve settled predictions.
+          # Refresh pending predictions; preserve settled predictions.
           pred_data = read("data/predictions.json", {"predictions": []})
           predictions = pred_data.get("predictions", [])
           prediction_by_fixture = {
@@ -363,7 +366,14 @@ jobs:
           print("Predictions:", len(predictions))
           print("Settled:", len(settled))
           PY
-          
+
+      # NEW: enrich the MoviOdds fixture feed with Esports Odds prices.
+      - name: Add Esports Odds prices
+        env:
+          ESPORTS_ODDS_API_KEY: ${{ secrets.ESPORTS_ODDS_API_KEY }}
+        run: |
+          python scripts/fetch_esports_odds.py
+
       - name: Build and backtest FC EDGE V2
         run: |
           python scripts/build_v2.py
