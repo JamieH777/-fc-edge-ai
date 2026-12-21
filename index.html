@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -18,13 +19,18 @@ body{
 .wrap{max-width:1100px;margin:auto;padding:20px 14px 45px}
 header{
  display:flex;justify-content:space-between;align-items:center;
- margin-bottom:25px;gap:10px
+ gap:10px
+}
+.topbar{
+ position:sticky;top:0;z-index:20;background:var(--bg);
+ padding:10px 0;display:flex;justify-content:space-between;
+ align-items:center;gap:10px;margin-bottom:18px
 }
 .brand{font-size:21px;font-weight:900;letter-spacing:1.5px}
 .brand span{color:var(--green)}
 .pill{
  font-size:11px;border:1px solid #28533f;color:var(--green);
- padding:6px 10px;border-radius:30px
+ padding:6px 10px;border-radius:30px;white-space:nowrap
 }
 h1{font-size:29px;margin:0}
 h2{font-size:18px;margin:25px 0 12px}
@@ -44,7 +50,14 @@ h2{font-size:18px;margin:25px 0 12px}
 }
 button{
  background:var(--panel2);color:white;border:1px solid var(--line);
- padding:9px 13px;border-radius:9px
+ padding:9px 13px;border-radius:9px;cursor:pointer
+}
+button:disabled{opacity:.55;cursor:wait}
+input{
+ display:block;width:100%;margin-top:7px;
+ background:var(--panel2);color:var(--white);
+ border:1px solid var(--line);border-radius:8px;
+ padding:10px;font-size:16px
 }
 .match,.player{
  background:var(--panel);border:1px solid var(--line);
@@ -101,27 +114,37 @@ footer{font-size:11px;color:var(--muted);margin-top:25px}
 .pick-stat b{display:block;font-size:17px;margin-top:3px}
 .positive{color:var(--green)}
 .negative{color:var(--red)}
-#stakeAmount{
- display:block;width:100%;margin-top:7px;
- background:var(--panel2);color:var(--white);
- border:1px solid var(--line);border-radius:8px;
- padding:10px;font-size:16px
+.stake-panel{
+ background:#10251d;border:1px solid #28533f;
+ border-radius:10px;padding:12px;margin-top:12px
 }
+.stake-panel small{display:block;color:var(--muted);font-size:11px}
+.stake-panel strong{display:block;font-size:22px;color:var(--green)}
+.stake-status{font-size:11px;margin-top:6px}
 @media(max-width:600px){
  .grid{grid-template-columns:repeat(2,1fr)}
  h1{font-size:25px}
- .wrap{padding:16px 12px}
+ .wrap{padding:12px 12px 35px}
  .player{padding:12px}
  .pick-stats{grid-template-columns:repeat(2,1fr)}
+ .topbar{padding:9px 0}
 }
 </style>
 </head>
 <body>
 <main class="wrap">
 
-<header>
- <div class="brand">FC <span>EDGE</span> AI</div>
- <div class="pill" id="status">● CONNECTING</div>
+<header class="topbar">
+ <div>
+  <div class="brand">FC <span>EDGE</span> AI</div>
+  <div class="muted" style="font-size:11px" id="refreshInfo">
+   Auto-refresh in 15s
+  </div>
+ </div>
+ <div style="display:flex;align-items:center;gap:8px">
+  <div class="pill" id="status">● CONNECTING</div>
+  <button onclick="loadAll(true)" id="refreshButton">↻ Refresh</button>
+ </div>
 </header>
 
 <h1>EA FC / FIFA Analytics</h1>
@@ -129,9 +152,22 @@ footer{font-size:11px;color:var(--muted);margin-top:25px}
  eSoccer only · Independent AI predictions · Recommended bets
 </div>
 
+<h2>Bankroll and staking</h2>
+<div class="card" style="margin-bottom:12px">
+ <label for="bankrollAmount" class="muted" style="font-size:12px">
+  Your bankroll (€)
+ </label>
+ <input id="bankrollAmount" type="number" min="1" step="10" value="100">
+ <small class="muted">
+  Quarter-Kelly staking with no fixed percentage cap.
+  Change your bankroll to recalculate every suggested stake.
+ </small>
+</div>
+
 <h2>FC EDGE AI recommended bets</h2>
 <div class="muted" style="font-size:12px;margin-bottom:10px">
  Only predictions passing the current V2 selection filters are displayed.
+ Odds are used for stake calculations only, not for AI predictions.
 </div>
 
 <div id="predictions">
@@ -182,7 +218,6 @@ footer{font-size:11px;color:var(--muted);margin-top:25px}
   <h2 style="margin:0">Match centre</h2>
   <small class="muted" id="updated">Loading…</small>
  </div>
- <button onclick="loadAll()">Refresh</button>
 </div>
 
 <div id="matches">
@@ -205,8 +240,10 @@ footer{font-size:11px;color:var(--muted);margin-top:25px}
 <div class="notice">
  <strong>Model note:</strong>
  AI probabilities are calculated independently from historical player
- performance. Bookmaker odds are not used in V2 prediction calculations.
- Predictions and historical accuracy do not guarantee betting profit.
+ performance. Bookmaker odds do not change V2 prediction calculations.
+ Quarter-Kelly stakes are estimates based on the AI probability and
+ available MoviOdds prices. They can be highly inaccurate if the model
+ probability is poorly calibrated. No staking system guarantees profit.
 </div>
 
 <footer>
@@ -217,6 +254,11 @@ footer{font-size:11px;color:var(--muted);margin-top:25px}
 
 <script>
 const $=id=>document.getElementById(id);
+
+let currentOddsData=null;
+let currentPredictionsData=null;
+let isLoading=false;
+let nextRefreshAt=Date.now()+15000;
 
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -233,6 +275,10 @@ function pct(v,d=1){
  ? "—" : Number(v).toFixed(d)+"%";
 }
 
+function money(v){
+ return "€"+Number(v).toFixed(2);
+}
+
 function playerName(team){
  const m=String(team||"").match(/\(([^()]*)\)\s*$/);
  return m?m[1].trim():String(team||"Unknown");
@@ -243,6 +289,82 @@ function resultOdds(m){
  .filter(q=>/full\s*time\s*result|fulltime\s*result|match\s*result/i.test(q.group_name||""))
  .filter(q=>Number(q.odds_dec)>1&&!q.suspended)
  .slice(0,3);
+}
+
+/*
+ Find the exact full-time result price for the AI selection.
+ Only prematch prices are accepted. Missing or stale prices mean no stake.
+*/
+function getSelectedOdds(p){
+ if(!currentOddsData||!Array.isArray(currentOddsData.matches)){
+  return {unavailable:true};
+ }
+
+ const match=currentOddsData.matches.find(m=>
+  String(m.id)===String(p.fixture_id)
+ );
+
+ if(!match)return {unavailable:true};
+
+ if(match.in_play)return {unavailable:true,inplay:true};
+
+ const outcomeCode={
+  HOME:"1",
+  DRAW:"X",
+  AWAY:"2"
+ }[p.recommended_pick];
+
+ if(!outcomeCode)return {unavailable:true};
+
+ const quote=(match.quotes||[]).find(q=>
+  /full\s*time\s*result|fulltime\s*result|match\s*result/i.test(q.group_name||"")&&
+  String(q.n2||"").toUpperCase()===outcomeCode&&
+  Number(q.odds_dec)>1&&
+  !q.suspended&&
+  String(q.phase||"").toLowerCase()!=="inplay"
+ );
+
+ if(!quote)return {unavailable:true};
+
+ const odds=Number(quote.odds_dec);
+ const timestamp=Date.parse(quote.ts||match.polled_at||"");
+
+ if(!Number.isFinite(odds)||odds<=1){
+  return {unavailable:true};
+ }
+
+ if(!Number.isFinite(timestamp)){
+  return {unavailable:true,stale:true,odds};
+ }
+
+ const age=Date.now()-timestamp;
+
+ if(age<0||age>10*60*1000){
+  return {unavailable:true,stale:true,odds};
+ }
+
+ return {unavailable:false,stale:false,odds};
+}
+
+/*
+ Quarter-Kelly:
+ Full Kelly = (probability * decimal odds - 1) / (decimal odds - 1)
+ Suggested stake = bankroll * Full Kelly * 0.25
+
+ There is deliberately no fixed percentage cap.
+*/
+function quarterKellyStake(probabilityPct,odds,bankroll){
+ const p=Number(probabilityPct)/100;
+ const o=Number(odds);
+ const b=Number(bankroll);
+
+ if(!(p>0&&p<1&&o>1&&b>0))return 0;
+
+ const fullKelly=(p*o-1)/(o-1);
+
+ if(fullKelly<=0)return 0;
+
+ return b*fullKelly*0.25;
 }
 
 function renderMatches(data){
@@ -336,6 +458,8 @@ function renderH2H(data){
 }
 
 function renderPredictions(data){
+ currentPredictionsData=data;
+
  const list=(data.predictions||[]).slice();
 
  const picks=list
@@ -370,12 +494,49 @@ function renderPredictions(data){
   return;
  }
 
+ const bankroll=Number($("bankrollAmount").value);
+
  const cards=picks.map(p=>{
   const selected=p.recommended_pick;
+
   const probability=
    selected==="HOME"?p.home_probability:
    selected==="DRAW"?p.draw_probability:
    selected==="AWAY"?p.away_probability:null;
+
+  const price=getSelectedOdds(p);
+  const hasBankroll=Number.isFinite(bankroll)&&bankroll>0;
+
+  let stake=0;
+  let stakeStatus="";
+  let oddsText="Unavailable";
+  let valueText="—";
+  let stakePerTen=0;
+
+  if(price.odds){
+   oddsText=price.odds.toFixed(2);
+  }
+
+  if(price.stale){
+   stakeStatus="Price is stale. No stake calculated.";
+  }else if(price.unavailable){
+   stakeStatus=price.inplay?
+    "Match is in play. Prematch staking disabled.":
+    "No fresh matching prematch full-time price. No stake calculated.";
+  }else if(!hasBankroll){
+   stakeStatus="Enter a valid bankroll to calculate the stake.";
+  }else{
+   const expectedValue=(Number(probability)/100)*price.odds-1;
+   valueText=(expectedValue*100).toFixed(1)+"%";
+
+   if(expectedValue<=0){
+    stakeStatus="No positive estimated value at this price. Suggested stake: €0.";
+   }else{
+    stake=quarterKellyStake(probability,price.odds,bankroll);
+    stakePerTen=quarterKellyStake(probability,price.odds,10);
+    stakeStatus="Positive estimated value. Quarter-Kelly calculation; no fixed cap.";
+   }
+  }
 
   return `<article class="match pick-card">
    <div class="league">${esc(p.league||"eSoccer")}</div>
@@ -390,6 +551,7 @@ function renderPredictions(data){
     <strong>${esc(selected)}</strong>
     <small>AI probability: ${pct(probability)}</small>
    </div>
+
    <div class="pick-stats">
     <div class="pick-stat"><small>HOME WIN</small><b>${pct(p.home_probability)}</b></div>
     <div class="pick-stat"><small>DRAW</small><b>${pct(p.draw_probability)}</b></div>
@@ -398,6 +560,29 @@ function renderPredictions(data){
     <div class="pick-stat"><small>Home matches analysed</small><b>${Number(p.home_matches_used||0)}</b></div>
     <div class="pick-stat"><small>Away matches analysed</small><b>${Number(p.away_matches_used||0)}</b></div>
    </div>
+
+   <div class="stake-panel">
+    <small>MoviOdds prematch full-time price</small>
+    <strong>${oddsText}</strong>
+    <div class="pick-stats">
+     <div class="pick-stat">
+      <small>Estimated value</small>
+      <b>${valueText}</b>
+     </div>
+     <div class="pick-stat">
+      <small>Stake per €10 bankroll</small>
+      <b>${price.unavailable||price.stale?"—":money(stakePerTen)}</b>
+     </div>
+    </div>
+    <div style="margin-top:12px">
+     <small>Suggested stake from your bankroll</small>
+     <strong>${money(stake)}</strong>
+    </div>
+    <div class="stake-status ${stake>0?"positive":""}">
+     ${esc(stakeStatus)}
+    </div>
+   </div>
+
    <div class="state" style="margin-top:12px">
     ${p.kickoff_utc?
      "Kick-off: "+new Date(p.kickoff_utc).toLocaleString():
@@ -416,7 +601,6 @@ function renderProfitTracker(data){
  const picks=data.picks||[];
  const settled=picks.filter(p=>p.status==="settled");
 
- // Only include settled picks with a calculated profit figure.
  const priced=settled.filter(p=>
   p.profit_per_1_unit!==null&&
   p.profit_per_1_unit!==undefined&&
@@ -435,7 +619,7 @@ function renderProfitTracker(data){
  const totalStaked=priced.length*stake;
  const roi=totalStaked>0?(totalProfit/totalStaked)*100:null;
 
- const money=v=>(v<0?"-€":"€")+Math.abs(v).toFixed(2);
+ const moneyValue=v=>(v<0?"-€":"€")+Math.abs(v).toFixed(2);
 
  $("profitTracker").innerHTML=`
  <div class="grid">
@@ -462,7 +646,7 @@ function renderProfitTracker(data){
   <div class="card metric">
    <small>Simulated profit</small>
    <strong style="color:${totalProfit>=0?"var(--green)":"var(--red)"}">
-    ${priced.length?money(totalProfit):"—"}
+    ${priced.length?moneyValue(totalProfit):"—"}
    </strong>
    <em>${priced.length} settled picks with odds</em>
   </div>
@@ -478,8 +662,20 @@ function renderProfitTracker(data){
  </div>`;
 }
 
-async function loadAll(){
+function updateRefreshInfo(){
+ const seconds=Math.max(0,Math.ceil((nextRefreshAt-Date.now())/1000));
+ $("refreshInfo").textContent=
+  isLoading?"Refreshing data…":"Auto-refresh in "+seconds+"s";
+}
+
+async function loadAll(manual=false){
+ if(isLoading)return;
+
+ isLoading=true;
  $("status").textContent="● LOADING";
+ $("refreshButton").disabled=true;
+ $("refreshButton").textContent="Refreshing…";
+ updateRefreshInfo();
 
  try{
   const [odds,stats,results,h2h,predictions,tracker]=await Promise.all([
@@ -490,6 +686,8 @@ async function loadAll(){
    getJSON("data/predictions-v2.json"),
    getJSON("data/prediction-tracker.json")
   ]);
+
+  currentOddsData=odds;
 
   renderMatches(odds);
   renderPlayers(stats);
@@ -503,18 +701,22 @@ async function loadAll(){
   $("status").textContent="● DATA CONNECTED";
   $("status").style.color="var(--green)";
 
+  nextRefreshAt=Date.now()+15000;
+
  }catch(e){
   $("status").textContent="● DATA INCOMPLETE";
   $("status").style.color="var(--amber)";
   $("matches").innerHTML=
    '<div class="empty">'+esc(e.message)+
    '. The workflow must complete successfully before all sections can load.</div>';
+
+ }finally{
+  isLoading=false;
+  $("refreshButton").disabled=false;
+  $("refreshButton").textContent="↻ Refresh";
+  updateRefreshInfo();
  }
 }
-
-$("stakeAmount").addEventListener("input",()=>{
- loadTrackerOnly();
-});
 
 async function loadTrackerOnly(){
  try{
@@ -526,8 +728,19 @@ async function loadTrackerOnly(){
  }
 }
 
+$("stakeAmount").addEventListener("input",()=>{
+ loadTrackerOnly();
+});
+
+$("bankrollAmount").addEventListener("input",()=>{
+ if(currentPredictionsData){
+  renderPredictions(currentPredictionsData);
+ }
+});
+
 loadAll();
-setInterval(loadAll,15000);
+setInterval(()=>loadAll(),15000);
+setInterval(updateRefreshInfo,1000);
 </script>
 </body>
 </html>
