@@ -45,7 +45,7 @@ jobs:
             -o /tmp/odds.json
 
           python - <<'PY'
-          import json, os, re, subprocess, math
+          import json, os, re, subprocess
           from datetime import datetime, timezone, timedelta
           from collections import defaultdict
 
@@ -77,7 +77,6 @@ jobs:
                   str(m.get("league") or ""), re.I
               ))
 
-          # Fetch and save the current eSoccer feed.
           odds_data = read("/tmp/odds.json", {})
           matches = [m for m in odds_data.get("matches", []) if is_esoccer(m)]
 
@@ -89,7 +88,6 @@ jobs:
               "matches": matches
           })
 
-          # Fetch completed results every 55 minutes.
           archive = read("data/esoccer-results.json", {"results": []})
           previous = archive.get("updated_at")
           due = True
@@ -141,7 +139,6 @@ jobs:
 
           write("data/esoccer-results.json", archive)
 
-          # Rebuild player form, Elo and competition records.
           results = sorted(archive["results"], key=lambda x: x.get("finished_at") or "")
           players = defaultdict(lambda: {
               "played": 0, "wins": 0, "draws": 0, "losses": 0,
@@ -222,7 +219,6 @@ jobs:
               "updated_at": NOW.isoformat(), "pair_count": len(h2h), "pairs": h2h
           })
 
-          # Helpers for a three-outcome prediction.
           def form_score(p):
               form = p["form"][-10:]
               if not form:
@@ -259,7 +255,6 @@ jobs:
               total = sum(probs.values())
               return {k: v / total for k, v in probs.items()} if total else None
 
-          # Refresh pending predictions; preserve settled predictions.
           pred_data = read("data/predictions.json", {"predictions": []})
           predictions = pred_data.get("predictions", [])
           prediction_by_fixture = {
@@ -341,7 +336,6 @@ jobs:
                   predictions.append(refreshed_prediction)
                   prediction_by_fixture[fid] = refreshed_prediction
 
-          # Settle predictions against the final result.
           result_map = {str(r.get("fixture_id")): r for r in results}
           for p in predictions:
               result = result_map.get(str(p.get("fixture_id")))
@@ -391,6 +385,10 @@ jobs:
       - name: Build and test FC EDGE CatBoost challenger
         run: |
           python scripts/build_v3.py
+
+      - name: Record and settle live recommendations
+        run: |
+          python scripts/track_predictions.py
 
       - name: Commit data
         run: |
