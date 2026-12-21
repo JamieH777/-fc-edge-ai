@@ -4,7 +4,7 @@ name: FC EDGE AI Data Engine
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "2-59/5 * * * *"
 concurrency:
   group: fc-edge-ai-data-engine
   cancel-in-progress: false
