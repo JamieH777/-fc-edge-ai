@@ -1,13 +1,13 @@
 {
   "source": "Esports Odds",
-  "updated_at": "2026-12-21T23:34:01.002468+00:00",
+  "updated_at": "2026-12-21T23:46:01.147050+00:00",
   "status": "ok",
   "matched_fixture_count": 0,
   "requests_used": 19,
   "diagnostics": {
-    "local_upcoming": 28,
-    "provider_fixtures": 380,
-    "team_matches": 92,
+    "local_upcoming": 35,
+    "provider_fixtures": 376,
+    "team_matches": 105,
     "time_matches": 18,
     "odds_requests": 18,
     "complete_three_way": 0,
@@ -25,12 +25,6 @@
         "home": "Man City (Uruchi)",
         "away": "River Plate (Sheva)",
         "kickoff": "2026-12-21T23:50:00Z",
-        "reason": "No matching provider fixture within 30 minutes"
-      },
-      {
-        "home": "Spain (JKey)",
-        "away": "Brazil (hotShot)",
-        "kickoff": "2026-12-21T23:56:00Z",
         "reason": "No matching provider fixture within 30 minutes"
       },
       {
@@ -62,18 +56,60 @@
         "away": "Man City (Uruchi)",
         "kickoff": "2026-12-22T00:08:00Z",
         "reason": "No matching provider fixture within 30 minutes"
+      },
+      {
+        "home": "Marseille (Dante)",
+        "away": "Olympiakos (Bond)",
+        "kickoff": "2026-12-22T00:15:00Z",
+        "reason": "No matching provider fixture within 30 minutes"
       }
     ]
   },
   "matches": {},
   "raw_response_sample": {
-    "provider_match_id": 95110,
+    "provider_match_id": 95101,
     "response": {
-      "match_id": 95110,
-      "as_of": "2026-12-21T23:33:55.102284Z",
+      "match_id": 95101,
+      "as_of": "2026-12-21T23:45:55.552007Z",
       "delay_minutes": 0,
       "delay_seconds": 0,
-      "markets": []
+      "markets": [
+        {
+          "market_type": "total_goals",
+          "period": "match",
+          "phase": "prematch",
+          "line": 6.5,
+          "best": {
+            "over": {
+              "price": 1.6,
+              "bookmaker": "ggbet"
+            },
+            "under": {
+              "price": 2.25,
+              "bookmaker": "ggbet"
+            }
+          },
+          "bookmakers": [
+            {
+              "bookmaker": "ggbet",
+              "outcomes": {
+                "over": {
+                  "price": 1.6,
+                  "is_suspended": false,
+                  "changed_at": "2026-12-21T23:35:40.619118Z",
+                  "last_seen_at": "2026-12-21T23:35:40.619118Z"
+                },
+                "under": {
+                  "price": 2.25,
+                  "is_suspended": false,
+                  "changed_at": "2026-12-21T23:35:40.619118Z",
+                  "last_seen_at": "2026-12-21T23:35:40.619118Z"
+                }
+              }
+            }
+          ]
+        }
+      ]
     }
   }
 }
