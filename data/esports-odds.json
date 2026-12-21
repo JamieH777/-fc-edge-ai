@@ -1,44 +1,20 @@
 {
   "source": "Esports Odds",
-  "updated_at": "2026-12-21T22:28:59.292834+00:00",
+  "updated_at": "2026-12-21T22:44:14.182639+00:00",
   "status": "ok",
   "matched_fixture_count": 0,
-  "requests_used": 22,
+  "requests_used": 24,
   "diagnostics": {
-    "local_upcoming": 45,
-    "provider_fixtures": 336,
-    "team_matches": 100,
-    "time_matches": 22,
-    "odds_requests": 21,
+    "local_upcoming": 37,
+    "provider_fixtures": 388,
+    "team_matches": 108,
+    "time_matches": 25,
+    "odds_requests": 23,
     "complete_three_way": 0,
     "two_way_only": 0,
-    "no_odds": 21,
+    "no_odds": 23,
     "request_errors": 0,
     "examples": [
-      {
-        "home": "Juventus (Marco)",
-        "away": "Marseille (Dante)",
-        "kickoff": "2026-12-21T22:30:00Z",
-        "reason": "No matching provider fixture within 30 minutes"
-      },
-      {
-        "home": "Benfica (Punch)",
-        "away": "Bayer 04 (Cash)",
-        "kickoff": "2026-12-21T22:30:00Z",
-        "reason": "No matching provider fixture within 30 minutes"
-      },
-      {
-        "home": "Czechia (Uruchi)",
-        "away": "Netherlands (Koss)",
-        "kickoff": "2026-12-21T22:37:00Z",
-        "reason": "No matching provider fixture within 30 minutes"
-      },
-      {
-        "home": "Norway (Sheva)",
-        "away": "Morocco (fantazer)",
-        "kickoff": "2026-12-21T22:37:00Z",
-        "reason": "No matching provider fixture within 30 minutes"
-      },
       {
         "home": "Olympiakos (Bond)",
         "away": "Marseille (Dante)",
@@ -53,39 +29,63 @@
       },
       {
         "home": "Morocco (fantazer)",
+        "away": "Germany (Senya)",
+        "kickoff": "2026-12-21T22:55:00Z",
+        "reason": "No matching provider fixture within 30 minutes"
+      },
+      {
+        "home": "Norway (Sheva)",
         "away": "Czechia (Uruchi)",
-        "kickoff": "2026-12-21T22:46:00Z",
+        "kickoff": "2026-12-21T22:55:00Z",
+        "reason": "No matching provider fixture within 30 minutes"
+      },
+      {
+        "home": "Olympiakos (Bond)",
+        "away": "Bayer 04 (Cash)",
+        "kickoff": "2026-12-21T23:00:00Z",
+        "reason": "No matching provider fixture within 30 minutes"
+      },
+      {
+        "home": "Marseille (Dante)",
+        "away": "Benfica (Punch)",
+        "kickoff": "2026-12-21T23:00:00Z",
+        "reason": "No matching provider fixture within 30 minutes"
+      },
+      {
+        "home": "Germany (Senya)",
+        "away": "Norway (Sheva)",
+        "kickoff": "2026-12-21T23:04:00Z",
         "reason": "No matching provider fixture within 30 minutes"
       },
       {
         "home": "Netherlands (Koss)",
-        "away": "Germany (Senya)",
-        "kickoff": "2026-12-21T22:46:00Z",
+        "away": "Morocco (fantazer)",
+        "kickoff": "2026-12-21T23:04:00Z",
         "reason": "No matching provider fixture within 30 minutes"
       }
     ]
   },
   "matches": {},
   "raw_response_sample": {
-    "provider_match_id": 94849,
+    "provider_match_id": 95022,
     "response": {
-      "match_id": 94849,
-      "as_of": "2026-12-21T22:28:51.449385Z",
+      "match_id": 95022,
+      "as_of": "2026-12-21T22:44:07.669869Z",
       "delay_minutes": 0,
       "delay_seconds": 0,
       "markets": [
         {
-          "market_type": "total_goals",
+          "market_type": "handicap_goals",
           "period": "match",
           "phase": "prematch",
-          "line": 6.5,
+          "line": -1.5,
           "best": {
-            "over": {
-              "price": 1.4,
+            "team1": {
+              "price": 2.59,
               "bookmaker": "ggbet"
             },
-            "under": {
-              "price": 2.8,
+            "team2": {
+              "price": 1.46,
               "bookmaker": "ggbet"
             }
           },
@@ -93,17 +93,17 @@
             {
               "bookmaker": "ggbet",
               "outcomes": {
-                "over": {
-                  "price": 1.4,
+                "team1": {
+                  "price": 2.59,
                   "is_suspended": false,
-                  "changed_at": "2026-12-21T22:06:19.696843Z",
-                  "last_seen_at": "2026-12-21T22:06:19.696843Z"
+                  "changed_at": "2026-12-21T22:34:20.148576Z",
+                  "last_seen_at": "2026-12-21T22:34:20.148576Z"
                 },
-                "under": {
-                  "price": 2.8,
+                "team2": {
+                  "price": 1.46,
                   "is_suspended": false,
-                  "changed_at": "2026-12-21T22:06:19.696843Z",
-                  "last_seen_at": "2026-12-21T22:06:19.696843Z"
+                  "changed_at": "2026-12-21T22:34:20.148576Z",
+                  "last_seen_at": "2026-12-21T22:34:20.148576Z"
                 }
               }
             }
@@ -113,14 +113,14 @@
           "market_type": "total_goals",
           "period": "match",
           "phase": "prematch",
-          "line": 7.5,
+          "line": 4.5,
           "best": {
             "over": {
-              "price": 1.67,
+              "price": 1.66,
               "bookmaker": "ggbet"
             },
             "under": {
-              "price": 2.12,
+              "price": 2.15,
               "bookmaker": "ggbet"
             }
           },
@@ -129,16 +129,16 @@
               "bookmaker": "ggbet",
               "outcomes": {
                 "over": {
-                  "price": 1.67,
+                  "price": 1.66,
                   "is_suspended": false,
-                  "changed_at": "2026-12-21T22:15:23.448548Z",
-                  "last_seen_at": "2026-12-21T22:15:23.448548Z"
+                  "changed_at": "2026-12-21T22:34:20.148576Z",
+                  "last_seen_at": "2026-12-21T22:34:20.148576Z"
                 },
                 "under": {
-                  "price": 2.12,
+                  "price": 2.15,
                   "is_suspended": false,
-                  "changed_at": "2026-12-21T22:15:23.448548Z",
-                  "last_seen_at": "2026-12-21T22:15:23.448548Z"
+                  "changed_at": "2026-12-21T22:34:20.148576Z",
+                  "last_seen_at": "2026-12-21T22:34:20.148576Z"
                 }
               }
             }
