@@ -21,8 +21,8 @@ from datetime import datetime, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 MIN_PLAYER_MATCHES = 12
-PICK_THRESHOLD = 0.66
-MIN_EDGE = 0.18
+PICK_THRESHOLD = 0.60
+MIN_EDGE = 0.10
 MAX_H2H_ADJUSTMENT = 35.0
 ELO_K = 24.0
 COMP_K = 18.0
