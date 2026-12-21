@@ -69,7 +69,7 @@ footer{font-size:11px;color:var(--muted);margin-top:25px}
 </header>
 
 <h1>EA FC / FIFA Analytics</h1>
-<div class="sub">eSoccer only · Player statistics · Match analysis · Value predictions</div>
+<div class="sub">eSoccer only · Player statistics · Match analysis · Value predictions · Kelly staking</div>
 
 <section class="grid">
 <div class="card metric"><small>Fixtures</small><strong id="fixtures">—</strong><em>Current feed</em></div>
@@ -93,12 +93,12 @@ footer{font-size:11px;color:var(--muted);margin-top:25px}
 
 <h2>FC EDGE AI predictions</h2>
 <div class="muted" style="font-size:12px;margin-bottom:10px">
-Independent AI probabilities · Bookmaker odds · Value edge · Expected returns
+Independent AI probabilities · Bookmaker odds · Value edge · Expected returns · Kelly stake
 </div>
 <div id="predictions"><div class="empty">Loading predictions…</div></div>
 
 <div class="notice">
-<strong>Model note:</strong> AI probabilities are calculated independently using historical Elo, recent form, competition and head-to-head records. Bookmaker odds are used to estimate potential value, not to determine the AI probability. Expected returns are estimates, not guaranteed profits. Historical betting ROI requires recorded bookmaker prices and settled bets.
+<strong>Model note:</strong> AI probabilities are calculated independently using historical Elo, recent form, competition and head-to-head records. Bookmaker odds estimate potential value; they do not determine the AI probability. Kelly staking is a mathematical estimate based on the model probability, capped at 10% of bankroll. Neither the predictions nor stake calculations guarantee profit.
 </div>
 
 <footer>
@@ -240,6 +240,10 @@ function renderPredictions(data){
   const profit=p.expected_profit_per_10;
   const value=p.value_edge_percentage_points;
 
+  // Never show a suggested stake for a NO BET.
+  const kellyStake=isPick?Number(p.kelly_stake_percentage||0):0;
+  const stakePer10=isPick?Number(p.stake_per_10_bankroll||0):0;
+
   return `<article class="match">
    <div class="league">${esc(p.league||"eSoccer")}</div>
    <div style="margin:7px 0">
@@ -281,12 +285,20 @@ function renderPredictions(data){
      <b class="${evClass}">${pct(p.expected_value_percent,2)}</b>
     </div>
     <div class="value-box">
-     <small>Estimated return per €10 stake</small>
+     <small>Expected profit per €10 stake</small>
      <b class="${Number(profit)>=0?"positive":"negative"}">${money(profit)}</b>
     </div>
     <div class="value-box">
      <small>Bookmaker implied probability</small>
      <b>${pct(p.bookmaker_implied_probability,2)}</b>
+    </div>
+    <div class="value-box">
+     <small>Kelly stake (% of bankroll)</small>
+     <b>${pct(kellyStake,2)}</b>
+    </div>
+    <div class="value-box">
+     <small>Stake per €10 bankroll</small>
+     <b>€${stakePer10.toFixed(2)}</b>
     </div>
    </div>
 
@@ -295,7 +307,7 @@ function renderPredictions(data){
    </div>
 
    ${!isPick?`<div class="reason">NO BET reason: ${esc(reason)}</div>`:
-   `<div class="reason positive">Selection passed the current value filters. This is not a guarantee of profit.</div>`}
+   `<div class="reason positive">Passed current selection filters. Kelly is a model-based estimate, not a guarantee.</div>`}
 
    <small class="muted" style="display:block;margin-top:9px">
     ${p.market_included?"Bookmaker prices available":"Complete bookmaker prices unavailable"}
