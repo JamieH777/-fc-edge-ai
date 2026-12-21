@@ -13,8 +13,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 
 MIN_PLAYER_MATCHES = 12
-PICK_THRESHOLD = 0.75
-MIN_EDGE = 0.18
+PICK_THRESHOLD = 0.70
+MIN_EDGE = 0.12
 
 ELO_K = 24.0
 COMP_K = 18.0
@@ -210,7 +210,7 @@ class Model:
             "W" if hs > aws else "D" if hs == aws else "L"
         )
         result_a = (
-            "W" if aws > hs else "D" if hs == aws else "L"
+            "W" if aws > hs else "D" if aws == hs else "L"
         )
 
         self.form[home].append(result_h)
@@ -422,7 +422,6 @@ def main():
     all_metrics = metrics(tested)
     pick_metrics = metrics(historical_picks)
 
-    # Confidence buckets for home/away winner predictions only.
     buckets = []
 
     ranges = (
@@ -491,8 +490,6 @@ def main():
         "predictions": bet_predictions
     }
 
-    # The website reads this file. Only actual recommended
-    # home/away selections are written to its prediction feed.
     write_json("predictions-v2.json", {
         "updated_at": now.isoformat(),
         "model": output["model"],
@@ -516,4 +513,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
