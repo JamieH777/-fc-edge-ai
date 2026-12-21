@@ -1,6 +1,6 @@
 
 #!/usr/bin/env python3
-"""FC EDGE AI V2: independent model probabilities and bookmaker value."""
+"""FC EDGE AI V2: independent model probabilities, value and Kelly staking."""
 
 import json
 import math
@@ -17,6 +17,11 @@ PICK_THRESHOLD = 0.60
 MIN_EDGE = 0.10
 MIN_VALUE_EDGE = 0.02
 MIN_EXPECTED_VALUE = 0.03
+
+# Kelly staking settings
+KELLY_FRACTION = 1.0
+MAX_KELLY_STAKE = 0.10
+
 MAX_H2H_ADJUSTMENT = 35.0
 ELO_K = 24.0
 COMP_K = 18.0
@@ -181,7 +186,7 @@ class Model:
 
 
 def market_odds(match):
-    """Return complete decimal 1X2 odds, without mixing them into model probabilities."""
+    """Return complete decimal 1X2 odds without blending them into model probabilities."""
     quotes = match.get("quotes") or []
 
     found = {}
@@ -202,11 +207,11 @@ def market_odds(match):
             continue
 
         try:
-            odds = float(q.get("odds_dec") or 0)
+            odds_value = float(q.get("odds_dec") or 0)
         except (TypeError, ValueError):
             continue
 
-        if odds <= 1.0:
+        if odds_value <= 1.0:
             continue
 
         label = re.sub(
@@ -225,12 +230,26 @@ def market_odds(match):
             key = "away"
 
         if key and key not in found:
-            found[key] = odds
+            found[key] = odds_value
 
     if set(found) != {"home", "draw", "away"}:
         return None
 
     return found
+
+
+def calculate_kelly(probability, odds):
+    """Calculate positive Kelly stake, capped at the configured maximum."""
+    if not odds or odds <= 1.0:
+        return 0.0
+
+    b = odds - 1.0
+    raw_kelly = (b * probability - (1.0 - probability)) / b
+
+    return min(
+        MAX_KELLY_STAKE,
+        max(0.0, raw_kelly * KELLY_FRACTION),
+    )
 
 
 def metrics(rows):
@@ -330,8 +349,6 @@ def main():
             continue
 
         league = str(match.get("league") or "Unknown")
-
-        # Model probabilities remain independent of bookmaker odds.
         probs = model.probabilities(home, away, league)
 
         ranked = sorted(probs.items(), key=lambda x: x[1], reverse=True)
@@ -379,6 +396,14 @@ def main():
 
         recommended = not reasons
 
+        # Only calculate a stake for an actual recommended pick.
+        kelly_fraction = 0.0
+
+        if recommended and best_odds:
+            kelly_fraction = calculate_kelly(confidence, best_odds)
+
+        stake_per_10_bankroll = 10.0 * kelly_fraction
+
         eligible.append({
             "fixture_id": str(match.get("id") or ""),
             "league": league,
@@ -395,6 +420,7 @@ def main():
 
             "best_outcome": best_outcome.upper(),
             "best_outcome_odds": round(best_odds, 3) if best_odds else None,
+
             "bookmaker_implied_probability": (
                 round(bookmaker_implied * 100, 2)
                 if bookmaker_implied is not None else None
@@ -416,10 +442,14 @@ def main():
                 if expected_profit_per_10 is not None else None
             ),
 
+            "kelly_stake_percentage": round(kelly_fraction * 100, 2),
+            "stake_per_10_bankroll": round(stake_per_10_bankroll, 2),
+            "kelly_method": "Full Kelly capped at 10% of bankroll",
+
             "recommended_pick": best_outcome.upper() if recommended else "NO BET",
             "no_bet_reason": "; ".join(reasons) if reasons else None,
             "market_included": bool(odds),
-            "model": "FC EDGE V2 independent probability + value",
+            "model": "FC EDGE V2 independent probability + value + Kelly",
             "status": "pending",
         })
 
@@ -466,7 +496,7 @@ def main():
 
     output = {
         "updated_at": now.isoformat(),
-        "model": "FC EDGE V2 independent probability + value",
+        "model": "FC EDGE V2 independent probability + value + Kelly",
         "method": (
             "Chronological walk-forward validation. "
             "Bookmaker prices are not blended into model probabilities."
@@ -479,10 +509,12 @@ def main():
             "minimum_gap_to_second_choice": MIN_EDGE,
             "minimum_value_edge": MIN_VALUE_EDGE,
             "minimum_expected_value": MIN_EXPECTED_VALUE,
+            "kelly_fraction": KELLY_FRACTION,
+            "maximum_kelly_stake": MAX_KELLY_STAKE,
             "note": (
-                "Value estimates are model-based and are not guarantees. "
-                "Historical ROI cannot be calculated without archived "
-                "pre-match bookmaker odds."
+                "Value and Kelly stakes depend on model probability estimates "
+                "and are not guarantees. Historical ROI cannot be calculated "
+                "without archived pre-match bookmaker odds."
             ),
         },
         "historical_selective_pick_metrics": pick_metrics,
