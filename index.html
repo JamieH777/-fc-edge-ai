@@ -241,8 +241,8 @@ footer{font-size:11px;color:var(--muted);margin-top:25px}
  <strong>Model note:</strong>
  AI probabilities are calculated independently from historical player
  performance. Bookmaker odds do not change V2 prediction calculations.
- Quarter-Kelly stakes are estimates based on the AI probability and
- available MoviOdds prices. They can be highly inaccurate if the model
+ Quarter-Kelly stakes are estimates based on the calibrated AI probability
+ and available MoviOdds prices. They can be highly inaccurate if the model
  probability is poorly calibrated. No staking system guarantees profit.
 </div>
 
@@ -291,10 +291,6 @@ function resultOdds(m){
  .slice(0,3);
 }
 
-/*
- Find the exact full-time result price for the AI selection.
- Only prematch prices are accepted. Missing or stale prices mean no stake.
-*/
 function getSelectedOdds(p){
  if(!currentOddsData||!Array.isArray(currentOddsData.matches)){
   return {unavailable:true};
@@ -351,7 +347,7 @@ function getSelectedOdds(p){
  Full Kelly = (probability * decimal odds - 1) / (decimal odds - 1)
  Suggested stake = bankroll * Full Kelly * 0.25
 
- There is deliberately no fixed percentage cap.
+ No fixed percentage cap.
 */
 function quarterKellyStake(probabilityPct,odds,bankroll){
  const p=Number(probabilityPct)/100;
@@ -504,6 +500,10 @@ function renderPredictions(data){
    selected==="DRAW"?p.draw_probability:
    selected==="AWAY"?p.away_probability:null;
 
+  const rawTopProbability=Number(p.raw_top_probability);
+  const calibratedProbability=Number(p.top_probability);
+  const calibrationSource=p.calibration_source||"unavailable";
+
   const price=getSelectedOdds(p);
   const hasBankroll=Number.isFinite(bankroll)&&bankroll>0;
 
@@ -549,7 +549,9 @@ function renderPredictions(data){
    <div class="pick-main">
     <small>AI recommended selection</small>
     <strong>${esc(selected)}</strong>
-    <small>AI probability: ${pct(probability)}</small>
+    <small>Raw AI probability: ${pct(rawTopProbability)}</small>
+    <small>Calibrated AI probability: ${pct(calibratedProbability)}</small>
+    <small>Calibration source: ${esc(calibrationSource)}</small>
    </div>
 
    <div class="pick-stats">
