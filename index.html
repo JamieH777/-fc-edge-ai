@@ -241,12 +241,13 @@ footer{font-size:11px;color:var(--muted);margin-top:25px}
  AI probabilities are calculated independently from historical player
  performance. Bookmaker odds do not change V2 prediction calculations.
  Quarter-Kelly stakes are estimates based on calibrated AI probabilities
- and available MoviOdds prices. They can be highly inaccurate if the model
+ and verified available prices. They can be inaccurate if the model
  probability is poorly calibrated. No staking system guarantees profit.
 </div>
 
 <footer>
- FC EDGE AI · MoviOdds data · Automatic updates every five minutes.
+ FC EDGE AI · MoviOdds and secondary odds data.
+ Automatic updates every five minutes.
  Website refreshes data every 15 seconds.
 </footer>
 </main>
@@ -301,8 +302,10 @@ function resultOdds(m){
 }
 
 /*
- Use the market's last polling time rather than the last time
- the price changed. An unchanged price can still be fresh.
+ Match the exact fixture and selected outcome.
+ MoviOdds uses 1/X/2 codes.
+ Esports Odds uses participant labels.
+ Never use a price without a valid, fresh timestamp.
 */
 function getSelectedOdds(p){
  if(!currentOddsData||!Array.isArray(currentOddsData.matches)){
@@ -314,7 +317,6 @@ function getSelectedOdds(p){
  );
 
  if(!match)return {unavailable:true};
-
  if(match.in_play)return {unavailable:true,inplay:true};
 
  const outcomeCode={
@@ -323,15 +325,46 @@ function getSelectedOdds(p){
   AWAY:"2"
  }[p.recommended_pick];
 
+ const selectedSide={
+  HOME:"home",
+  DRAW:"draw",
+  AWAY:"away"
+ }[p.recommended_pick];
+
  if(!outcomeCode)return {unavailable:true};
 
- const quote=(match.quotes||[]).find(q=>
-  /full\s*time\s*result|fulltime\s*result|match\s*result/i.test(q.group_name||"")&&
-  String(q.n2||"").toUpperCase()===outcomeCode&&
+ const isResultMarket=q=>
+  /full\s*time\s*result|fulltime\s*result|match\s*result/i.test(q.group_name||"");
+
+ const validQuote=q=>
+  isResultMarket(q)&&
   Number(q.odds_dec)>1&&
   !q.suspended&&
-  String(q.phase||"").toLowerCase()!=="inplay"
+  String(q.phase||"").toLowerCase()!=="inplay";
+
+ const quotes=(match.quotes||[]).filter(validQuote);
+
+ // First try MoviOdds' explicit 1/X/2 outcome code.
+ let quote=quotes.find(q=>
+  String(q.n2||"").toUpperCase()===outcomeCode
  );
+
+ // Fallback to Esports Odds participant labels.
+ if(!quote){
+  quote=quotes.find(q=>{
+   if(q.source!=="Esports Odds")return false;
+
+   const label=String(q.label||"").trim().toLowerCase();
+
+   if(selectedSide==="draw")return label==="draw";
+
+   const expected=String(
+    selectedSide==="home"?match.home:match.away
+   ).trim().toLowerCase();
+
+   return label===expected;
+  });
+ }
 
  if(!quote)return {unavailable:true};
 
@@ -344,10 +377,11 @@ function getSelectedOdds(p){
  const groupStatus=match.group_status||{};
  const marketStatus=groupStatus[String(quote.group_id)]||{};
 
+ // Do not borrow the MoviOdds timestamp for another provider.
  const timestamp=Date.parse(
-  marketStatus.polled_at||
-  match.polled_at||
-  ""
+  quote.source==="Esports Odds"?
+   (quote.ts||""):
+   (marketStatus.polled_at||match.polled_at||"")
  );
 
  if(!Number.isFinite(timestamp)){
@@ -364,7 +398,8 @@ function getSelectedOdds(p){
   unavailable:false,
   stale:false,
   odds,
-  checkedAt:new Date(timestamp).toISOString()
+  checkedAt:new Date(timestamp).toISOString(),
+  source:quote.source||"MoviOdds"
  };
 }
 
@@ -372,8 +407,6 @@ function getSelectedOdds(p){
  Quarter-Kelly:
  Full Kelly = (probability * decimal odds - 1) / (decimal odds - 1)
  Suggested stake = bankroll * Full Kelly * 0.25
-
- No fixed percentage cap.
 */
 function quarterKellyStake(probabilityPct,odds,bankroll){
  const p=Number(probabilityPct)/100;
@@ -544,11 +577,11 @@ function renderPredictions(data){
   }
 
   if(price.stale){
-   stakeStatus="Market polling time unavailable or stale. No stake calculated.";
+   stakeStatus="Market timestamp unavailable or stale. No stake calculated.";
   }else if(price.unavailable){
    stakeStatus=price.inplay?
     "Match is in play. Prematch staking disabled.":
-    "No matching prematch full-time price. No stake calculated.";
+    "No matching prematch full-time price. AI ONLY — no stake calculated.";
   }else if(!hasBankroll){
    stakeStatus="Enter a valid bankroll to calculate the stake.";
   }else{
@@ -567,7 +600,7 @@ function renderPredictions(data){
   return `<article class="match pick-card">
    <div class="league">${esc(p.league||"eSoccer")}</div>
    <div style="margin:8px 0">
-    <span class="pick-label">RECOMMENDED BET</span>
+    <span class="pick-label">AI PREDICTION</span>
    </div>
    <div class="teams">
     ${esc(p.home_player)} <span class="muted">VS</span> ${esc(p.away_player)}
@@ -590,7 +623,7 @@ function renderPredictions(data){
    </div>
 
    <div class="stake-panel">
-    <small>MoviOdds prematch full-time price</small>
+    <small>Verified prematch full-time price · ${esc(price.source||"")}</small>
     <strong>${oddsText}</strong>
     <div class="pick-stats">
      <div class="pick-stat">
@@ -686,7 +719,7 @@ function renderProfitTracker(data){
  </div>
  <div class="muted" style="font-size:11px;margin-top:10px">
   Assumes the same stake on every settled pick with recorded odds.
-  Uses captured MoviOdds prices, not your actual Bet365 bet slips.
+  Uses captured prices, not your actual Bet365 bet slips.
  </div>`;
 }
 
