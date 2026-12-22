@@ -18,8 +18,7 @@ body{
 }
 .wrap{max-width:1100px;margin:auto;padding:20px 14px 45px}
 header{
- display:flex;justify-content:space-between;align-items:center;
- gap:10px
+ display:flex;justify-content:space-between;align-items:center;gap:10px
 }
 .topbar{
  position:sticky;top:0;z-index:20;background:var(--bg);
@@ -241,7 +240,7 @@ footer{font-size:11px;color:var(--muted);margin-top:25px}
  <strong>Model note:</strong>
  AI probabilities are calculated independently from historical player
  performance. Bookmaker odds do not change V2 prediction calculations.
- Quarter-Kelly stakes are estimates based on the calibrated AI probability
+ Quarter-Kelly stakes are estimates based on calibrated AI probabilities
  and available MoviOdds prices. They can be highly inaccurate if the model
  probability is poorly calibrated. No staking system guarantees profit.
 </div>
@@ -265,9 +264,19 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({
 }[c]));
 
 async function getJSON(path){
- const r=await fetch(path+"?t="+Date.now(),{cache:"no-store"});
- if(!r.ok)throw Error(path+" unavailable ("+r.status+")");
- return r.json();
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),12000);
+
+ try{
+  const r=await fetch(path+"?t="+Date.now(),{
+   cache:"no-store",
+   signal:controller.signal
+  });
+  if(!r.ok)throw Error(path+" unavailable ("+r.status+")");
+  return await r.json();
+ }finally{
+  clearTimeout(timeout);
+ }
 }
 
 function pct(v,d=1){
@@ -291,6 +300,10 @@ function resultOdds(m){
  .slice(0,3);
 }
 
+/*
+ Use the market's last polling time rather than the last time
+ the price changed. An unchanged price can still be fresh.
+*/
 function getSelectedOdds(p){
  if(!currentOddsData||!Array.isArray(currentOddsData.matches)){
   return {unavailable:true};
@@ -323,11 +336,19 @@ function getSelectedOdds(p){
  if(!quote)return {unavailable:true};
 
  const odds=Number(quote.odds_dec);
- const timestamp=Date.parse(quote.ts||match.polled_at||"");
 
  if(!Number.isFinite(odds)||odds<=1){
   return {unavailable:true};
  }
+
+ const groupStatus=match.group_status||{};
+ const marketStatus=groupStatus[String(quote.group_id)]||{};
+
+ const timestamp=Date.parse(
+  marketStatus.polled_at||
+  match.polled_at||
+  ""
+ );
 
  if(!Number.isFinite(timestamp)){
   return {unavailable:true,stale:true,odds};
@@ -339,7 +360,12 @@ function getSelectedOdds(p){
   return {unavailable:true,stale:true,odds};
  }
 
- return {unavailable:false,stale:false,odds};
+ return {
+  unavailable:false,
+  stale:false,
+  odds,
+  checkedAt:new Date(timestamp).toISOString()
+ };
 }
 
 /*
@@ -518,11 +544,11 @@ function renderPredictions(data){
   }
 
   if(price.stale){
-   stakeStatus="Price is stale. No stake calculated.";
+   stakeStatus="Market polling time unavailable or stale. No stake calculated.";
   }else if(price.unavailable){
    stakeStatus=price.inplay?
     "Match is in play. Prematch staking disabled.":
-    "No fresh matching prematch full-time price. No stake calculated.";
+    "No matching prematch full-time price. No stake calculated.";
   }else if(!hasBankroll){
    stakeStatus="Enter a valid bankroll to calculate the stake.";
   }else{
