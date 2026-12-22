@@ -1,79 +1,26 @@
 {
   "source": "Esports Odds",
-  "updated_at": "2026-12-22T00:38:19.965551+00:00",
+  "updated_at": "2026-12-22T00:43:34.923131+00:00",
   "status": "ok",
   "matched_fixture_count": 0,
-  "requests_used": 21,
+  "requests_used": 1,
   "diagnostics": {
-    "local_upcoming": 33,
-    "provider_fixtures": 358,
-    "team_matches": 130,
-    "time_matches": 23,
-    "odds_requests": 20,
+    "local_upcoming": 29,
+    "provider_fixtures": 359,
+    "team_matches": 116,
+    "time_matches": 20,
+    "fixtures_with_bookmakers": 17,
+    "fixtures_with_independent_sources": 0,
+    "fixtures_without_sources": 17,
+    "odds_requests": 0,
     "complete_three_way": 0,
     "two_way_only": 0,
-    "no_odds": 20,
+    "no_winner_market": 0,
+    "winner_market_without_prices": 0,
     "request_errors": 0,
-    "examples": [
-      {
-        "home": "Real Madrid (Koss)",
-        "away": "PSG (fantazer)",
-        "kickoff": "2026-12-22T00:44:00Z",
-        "reason": "No matching provider fixture within 30 minutes"
-      },
-      {
-        "home": "Benfica (Punch)",
-        "away": "Olympiakos (Bond)",
-        "kickoff": "2026-12-22T00:45:00Z",
-        "reason": "No matching provider fixture within 30 minutes"
-      },
-      {
-        "home": "Juventus (Marco)",
-        "away": "Bayer 04 (Cash)",
-        "kickoff": "2026-12-22T00:45:00Z",
-        "reason": "No matching provider fixture within 30 minutes"
-      },
-      {
-        "home": "River Plate (Sheva)",
-        "away": "Real Madrid (Koss)",
-        "kickoff": "2026-12-22T00:53:00Z",
-        "reason": "No matching provider fixture within 30 minutes"
-      },
-      {
-        "home": "Man City (Uruchi)",
-        "away": "Boca Juniors (Senya)",
-        "kickoff": "2026-12-22T00:53:00Z",
-        "reason": "No matching provider fixture within 30 minutes"
-      },
-      {
-        "home": "Brazil (hotShot)",
-        "away": "Spain (JKey)",
-        "kickoff": "2026-12-22T00:56:00Z",
-        "reason": "No matching provider fixture within 30 minutes"
-      },
-      {
-        "home": "Juventus (Marco)",
-        "away": "Olympiakos (Bond)",
-        "kickoff": "2026-12-22T01:00:00Z",
-        "reason": "No matching provider fixture within 30 minutes"
-      },
-      {
-        "home": "Marseille (Dante)",
-        "away": "Bayer 04 (Cash)",
-        "kickoff": "2026-12-22T01:00:00Z",
-        "reason": "No matching provider fixture within 30 minutes"
-      }
-    ]
+    "skipped_no_sources": 17,
+    "examples": []
   },
   "matches": {},
-  "raw_response_sample": {
-    "provider_match_id": 95221,
-    "response": {
-      "match_id": 95221,
-      "as_of": "2026-12-22T00:38:12.046787Z",
-      "delay_minutes": 0,
-      "delay_seconds": 0,
-      "markets": []
-    }
-  }
+  "raw_response_samples": []
 }
