@@ -541,16 +541,15 @@ async function loadData(){
 
 loadData();
 
-// Recheck age and kickoff every 15 seconds using the phone's
-// current clock, even if the GitHub data has not changed.
+// Recheck odds age and kickoff every 15 seconds.
 setInterval(()=>{
  if(latestData){
   renderLivePredictions();
  }
 },15000);
 
-// Fetch new model data every 60 seconds.
-setInterval(loadData,60000);
+// Fetch new model data every 15 seconds, matching the main website.
+setInterval(loadData,15000);
 
 </script>
 </body>
