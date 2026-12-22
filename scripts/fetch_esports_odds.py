@@ -159,7 +159,6 @@ def outcome_key(value):
 def extract_market_prices(market):
     prices = {}
 
-    # Format 1: best prices grouped by outcome.
     best = market.get("best")
 
     if isinstance(best, dict):
@@ -170,7 +169,6 @@ def extract_market_prices(market):
             if key and price:
                 prices[key] = price
 
-    # Format 2: outcomes/selections stored as a list.
     for field in ("outcomes", "selections", "runners", "prices"):
         items = market.get(field)
 
@@ -213,7 +211,6 @@ def is_winner_market(market):
         or market.get("market")
     )
 
-    # Avoid accepting unrelated markets such as totals or handicaps.
     if market_type not in (
         "winner",
         "matchwinner",
@@ -277,6 +274,7 @@ def main():
     output_path = os.path.join(DATA, "esports-odds.json")
 
     feed = read(feed_path, {"matches": []})
+
     local_matches = [
         match for match in feed.get("matches", [])
         if not match.get("in_play")
@@ -314,7 +312,7 @@ def main():
     raw_sample = None
     requests_used = 1
 
-    # Remove old Esports Odds quotes before adding refreshed ones.
+    # Remove old secondary-provider quotes before refreshing.
     for local in local_matches:
         local["quotes"] = [
             quote for quote in (local.get("quotes") or [])
@@ -379,7 +377,6 @@ def main():
                 provider["id"]
             )
 
-            # Keep one real response for diagnosis, even if parsing fails.
             if raw_sample is None:
                 raw_sample = {
                     "provider_match_id": provider["id"],
@@ -419,24 +416,29 @@ def main():
 
         draw_price = prices["draw"]
 
+        # Use the provider's actual market timestamp.
+        # If it has no timestamp, the website will reject the price.
         local["quotes"].extend([
             {
                 "group_name": "Fulltime Result",
                 "label": str(local.get("home") or ""),
                 "odds_dec": home_price,
                 "source": "Esports Odds",
+                "ts": as_of,
             },
             {
                 "group_name": "Fulltime Result",
                 "label": "Draw",
                 "odds_dec": draw_price,
                 "source": "Esports Odds",
+                "ts": as_of,
             },
             {
                 "group_name": "Fulltime Result",
                 "label": str(local.get("away") or ""),
                 "odds_dec": away_price,
                 "source": "Esports Odds",
+                "ts": as_of,
             },
         ])
 
