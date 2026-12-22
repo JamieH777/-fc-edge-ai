@@ -1,32 +1,20 @@
 {
   "source": "Esports Odds",
-  "updated_at": "2026-12-22T00:24:02.815084+00:00",
+  "updated_at": "2026-12-22T00:28:50.520825+00:00",
   "status": "ok",
   "matched_fixture_count": 0,
   "requests_used": 21,
   "diagnostics": {
-    "local_upcoming": 33,
-    "provider_fixtures": 354,
-    "team_matches": 126,
-    "time_matches": 24,
+    "local_upcoming": 34,
+    "provider_fixtures": 356,
+    "team_matches": 139,
+    "time_matches": 22,
     "odds_requests": 20,
     "complete_three_way": 0,
     "two_way_only": 0,
     "no_odds": 20,
     "request_errors": 0,
     "examples": [
-      {
-        "home": "PSG (fantazer)",
-        "away": "Man City (Uruchi)",
-        "kickoff": "2026-12-22T00:26:00Z",
-        "reason": "No matching provider fixture within 30 minutes"
-      },
-      {
-        "home": "Real Madrid (Koss)",
-        "away": "Boca Juniors (Senya)",
-        "kickoff": "2026-12-22T00:26:00Z",
-        "reason": "No matching provider fixture within 30 minutes"
-      },
       {
         "home": "Bayer 04 (Cash)",
         "away": "Olympiakos (Bond)",
@@ -62,15 +50,27 @@
         "away": "Olympiakos (Bond)",
         "kickoff": "2026-12-22T00:45:00Z",
         "reason": "No matching provider fixture within 30 minutes"
+      },
+      {
+        "home": "Juventus (Marco)",
+        "away": "Bayer 04 (Cash)",
+        "kickoff": "2026-12-22T00:45:00Z",
+        "reason": "No matching provider fixture within 30 minutes"
+      },
+      {
+        "home": "River Plate (Sheva)",
+        "away": "Real Madrid (Koss)",
+        "kickoff": "2026-12-22T00:53:00Z",
+        "reason": "No matching provider fixture within 30 minutes"
       }
     ]
   },
   "matches": {},
   "raw_response_sample": {
-    "provider_match_id": 95174,
+    "provider_match_id": 95216,
     "response": {
-      "match_id": 95174,
-      "as_of": "2026-12-22T00:23:55.240557Z",
+      "match_id": 95216,
+      "as_of": "2026-12-22T00:28:42.005307Z",
       "delay_minutes": 0,
       "delay_seconds": 0,
       "markets": []
