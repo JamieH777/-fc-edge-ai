@@ -3,7 +3,6 @@ name: FC EDGE AI Data Engine
 
 on:
   workflow_dispatch:
-
   schedule:
     - cron: "*/5 * * * *"
 
@@ -53,6 +52,10 @@ jobs:
         run: |
           python scripts/build_v2.py
 
+      - name: Build independent Skill Gap model
+        run: |
+          python scripts/build_skill_gap.py
+
       - name: Record predictions and verify odds
         run: |
           python scripts/track_predictions.py
@@ -71,6 +74,7 @@ jobs:
               "predictions-v2.json",
               "v2-backtest.json",
               "prediction-tracker.json",
+              "skill-gap.json",
           ]
 
           for name in files:
@@ -95,9 +99,21 @@ jobs:
               open("data/prediction-tracker.json", encoding="utf-8")
           )
 
-          print("Current predictions:", len(
+          skill_gap = json.load(
+              open("data/skill-gap.json", encoding="utf-8")
+          )
+
+          print("V2 predictions:", len(
               predictions.get("predictions", [])
           ))
+
+          print("Skill Gap predictions:", len(
+              skill_gap.get("predictions", [])
+          ))
+
+          print("Skill Gap historical test:", skill_gap.get(
+              "historical_test", {}
+          ).get("thresholds", {}).get("300", {}))
 
           print("Tracked picks:", len(
               tracker.get("picks", [])
@@ -120,7 +136,7 @@ jobs:
           git add data/
 
           if ! git diff --cached --quiet; then
-            git commit -m "Update FC EDGE AI predictions and verified tracker"
+            git commit -m "Update FC EDGE AI predictions and Skill Gap model"
 
             git pull --rebase origin main
 
