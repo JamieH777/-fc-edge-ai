@@ -19,14 +19,17 @@
       "odds_recorded_at": "2026-12-21T23:27:57.289190811Z",
       "actual_outcome": "HOME",
       "correct": true,
-      "profit_per_1_unit": 0.2857,
+      "profit_per_1_unit": null,
       "all_outcome_odds": {
         "home": 1.2857142857142856,
         "draw": 6.5,
         "away": 6.0
       },
       "final_score": "4-2",
-      "finished_at": "2026-12-21T23:38:30.131433Z"
+      "finished_at": "2026-12-21T23:38:30.131433Z",
+      "expected_value": -0.103857,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206622544",
@@ -47,14 +50,17 @@
       "odds_recorded_at": "2026-12-21T22:27:22.138924917Z",
       "actual_outcome": "HOME",
       "correct": true,
-      "profit_per_1_unit": 0.1667,
+      "profit_per_1_unit": null,
       "all_outcome_odds": {
         "home": 1.1666666666666667,
         "draw": 7.0,
         "away": 7.5
       },
       "final_score": "5-3",
-      "finished_at": "2026-12-21T23:39:30.710916Z"
+      "finished_at": "2026-12-21T23:39:30.710916Z",
+      "expected_value": -0.0795,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206617715",
@@ -75,14 +81,17 @@
       "odds_recorded_at": "2026-12-21T23:27:27.870662416Z",
       "actual_outcome": "DRAW",
       "correct": false,
-      "profit_per_1_unit": -1.0,
+      "profit_per_1_unit": null,
       "all_outcome_odds": {
         "home": 1.6,
         "draw": 6.25,
         "away": 3.0
       },
       "final_score": "0-0",
-      "finished_at": "2026-12-21T23:45:30.131786Z"
+      "finished_at": "2026-12-21T23:45:30.131786Z",
+      "expected_value": -0.0368,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206621596",
@@ -103,14 +112,17 @@
       "odds_recorded_at": "2026-12-21T23:29:08.119529728Z",
       "actual_outcome": "DRAW",
       "correct": false,
-      "profit_per_1_unit": -1.0,
+      "profit_per_1_unit": null,
       "all_outcome_odds": {
         "home": 4.75,
         "draw": 5.0,
         "away": 1.42
       },
       "final_score": "4-4",
-      "finished_at": "2026-12-21T23:38:30.131433Z"
+      "finished_at": "2026-12-21T23:38:30.131433Z",
+      "expected_value": -0.05996,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206622546",
@@ -131,14 +143,17 @@
       "odds_recorded_at": "2026-12-21T23:20:56.0727099Z",
       "actual_outcome": "AWAY",
       "correct": true,
-      "profit_per_1_unit": 0.05,
+      "profit_per_1_unit": null,
       "all_outcome_odds": {
         "home": 12.0,
         "draw": 10.0,
         "away": 1.05
       },
       "final_score": "2-5",
-      "finished_at": "2026-12-21T23:51:32.228887Z"
+      "finished_at": "2026-12-21T23:51:32.228887Z",
+      "expected_value": -0.12955,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206622548",
@@ -159,14 +174,17 @@
       "odds_recorded_at": "2026-12-21T23:26:43.449244594Z",
       "actual_outcome": "HOME",
       "correct": true,
-      "profit_per_1_unit": 0.5714,
+      "profit_per_1_unit": null,
       "all_outcome_odds": {
         "home": 1.5714285714285714,
         "draw": 5.0,
         "away": 3.6
       },
       "final_score": "6-1",
-      "finished_at": "2026-12-21T23:50:30.180544Z"
+      "finished_at": "2026-12-21T23:50:30.180544Z",
+      "expected_value": -0.066571,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206621614",
@@ -187,14 +205,17 @@
       "odds_recorded_at": "2026-12-21T23:15:40.451555484Z",
       "actual_outcome": "AWAY",
       "correct": true,
-      "profit_per_1_unit": 0.3,
+      "profit_per_1_unit": null,
       "all_outcome_odds": {
         "home": 5.25,
         "draw": 6.0,
         "away": 1.3
       },
       "final_score": "0-4",
-      "finished_at": "2026-12-21T23:56:30.181604Z"
+      "finished_at": "2026-12-21T23:56:30.181604Z",
+      "expected_value": -0.1017,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206621618",
@@ -215,14 +236,17 @@
       "odds_recorded_at": "2026-12-21T23:29:17.139419758Z",
       "actual_outcome": "AWAY",
       "correct": true,
-      "profit_per_1_unit": 0.3333,
+      "profit_per_1_unit": null,
       "all_outcome_odds": {
         "home": 6.0,
         "draw": 5.0,
         "away": 1.3333333333333333
       },
       "final_score": "1-3",
-      "finished_at": "2026-12-21T23:56:30.181604Z"
+      "finished_at": "2026-12-21T23:56:30.181604Z",
+      "expected_value": -0.04,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206622550",
@@ -243,14 +267,17 @@
       "odds_recorded_at": "2026-12-21T23:20:59.894856286Z",
       "actual_outcome": "HOME",
       "correct": true,
-      "profit_per_1_unit": 0.65,
+      "profit_per_1_unit": null,
       "all_outcome_odds": {
         "home": 1.65,
         "draw": 5.5,
         "away": 3.1
       },
       "final_score": "5-2",
-      "finished_at": "2026-12-22T00:03:30.72862Z"
+      "finished_at": "2026-12-22T00:03:30.72862Z",
+      "expected_value": -0.0562,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206624390",
@@ -271,14 +298,17 @@
       "odds_recorded_at": "2026-12-21T23:24:32.600576837Z",
       "actual_outcome": "HOME",
       "correct": true,
-      "profit_per_1_unit": 0.65,
+      "profit_per_1_unit": null,
       "all_outcome_odds": {
         "home": 1.65,
         "draw": 3.7,
         "away": 4.333333333333334
       },
       "final_score": "2-1",
-      "finished_at": "2026-12-22T00:02:30.201923Z"
+      "finished_at": "2026-12-22T00:02:30.201923Z",
+      "expected_value": -0.03145,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206621620",
@@ -299,14 +329,17 @@
       "odds_recorded_at": "2026-12-21T23:29:17.241919815Z",
       "actual_outcome": "HOME",
       "correct": true,
-      "profit_per_1_unit": 0.25,
+      "profit_per_1_unit": null,
       "all_outcome_odds": {
         "home": 1.25,
         "draw": 6.0,
         "away": 7.0
       },
       "final_score": "7-4",
-      "finished_at": "2026-12-22T00:06:30.135292Z"
+      "finished_at": "2026-12-22T00:06:30.135292Z",
+      "expected_value": -0.06875,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206621624",
@@ -327,14 +360,17 @@
       "odds_recorded_at": "2026-12-21T23:20:56.393860479Z",
       "actual_outcome": "HOME",
       "correct": true,
-      "profit_per_1_unit": 0.3333,
+      "profit_per_1_unit": null,
       "all_outcome_odds": {
         "home": 1.3333333333333333,
         "draw": 5.75,
         "away": 5.5
       },
       "final_score": "4-3",
-      "finished_at": "2026-12-22T00:06:30.135292Z"
+      "finished_at": "2026-12-22T00:06:30.135292Z",
+      "expected_value": -0.106667,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206617732",
@@ -355,14 +391,17 @@
       "odds_recorded_at": "2026-12-21T23:23:56.104080961Z",
       "actual_outcome": "AWAY",
       "correct": true,
-      "profit_per_1_unit": 0.48,
+      "profit_per_1_unit": null,
       "all_outcome_odds": {
         "home": 3.3,
         "draw": 7.0,
         "away": 1.48
       },
       "final_score": "2-3",
-      "finished_at": "2026-12-22T00:13:30.12949Z"
+      "finished_at": "2026-12-22T00:13:30.12949Z",
+      "expected_value": -0.12532,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206622555",
@@ -383,14 +422,17 @@
       "odds_recorded_at": "2026-12-21T23:21:02.145089965Z",
       "actual_outcome": "AWAY",
       "correct": true,
-      "profit_per_1_unit": 0.2222,
+      "profit_per_1_unit": null,
       "all_outcome_odds": {
         "home": 7.5,
         "draw": 6.25,
         "away": 1.2222222222222223
       },
       "final_score": "2-3",
-      "finished_at": "2026-12-22T00:14:30.132722Z"
+      "finished_at": "2026-12-22T00:14:30.132722Z",
+      "expected_value": -0.115111,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206622557",
@@ -411,14 +453,17 @@
       "odds_recorded_at": "2026-12-21T23:26:42.822327455Z",
       "actual_outcome": "HOME",
       "correct": true,
-      "profit_per_1_unit": 0.2857,
+      "profit_per_1_unit": null,
       "all_outcome_odds": {
         "home": 1.2857142857142856,
         "draw": 7.0,
         "away": 5.25
       },
       "final_score": "4-1",
-      "finished_at": "2026-12-22T00:15:37.963282Z"
+      "finished_at": "2026-12-22T00:15:37.963282Z",
+      "expected_value": -0.088429,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206621628",
@@ -439,14 +484,17 @@
       "odds_recorded_at": "2026-12-21T23:29:18.143886526Z",
       "actual_outcome": "AWAY",
       "correct": true,
-      "profit_per_1_unit": 0.3333,
+      "profit_per_1_unit": null,
       "all_outcome_odds": {
         "home": 5.75,
         "draw": 5.0,
         "away": 1.3333333333333333
       },
       "final_score": "0-3",
-      "finished_at": "2026-12-22T00:14:30.132722Z"
+      "finished_at": "2026-12-22T00:14:30.132722Z",
+      "expected_value": -0.034667,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206617735",
@@ -474,7 +522,10 @@
         "away": 1.5333333333333332
       },
       "final_score": "1-3",
-      "finished_at": "2026-12-22T00:28:30.192633Z"
+      "finished_at": "2026-12-22T00:28:30.192633Z",
+      "expected_value": 0.059533,
+      "quarter_kelly_fraction": 0.02790625,
+      "stake_eligible": true
     },
     {
       "fixture_id": "206624416",
@@ -495,14 +546,17 @@
       "odds_recorded_at": "2026-12-21T23:23:56.219108394Z",
       "actual_outcome": "DRAW",
       "correct": false,
-      "profit_per_1_unit": -1.0,
+      "profit_per_1_unit": null,
       "all_outcome_odds": {
         "home": 1.5714285714285714,
         "draw": 4.0,
         "away": 4.333333333333334
       },
       "final_score": "1-1",
-      "finished_at": "2026-12-22T00:32:30.202913Z"
+      "finished_at": "2026-12-22T00:32:30.202913Z",
+      "expected_value": -0.105857,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206621648",
@@ -528,9 +582,12 @@
       },
       "actual_outcome": "HOME",
       "correct": true,
-      "profit_per_1_unit": 0.42,
+      "profit_per_1_unit": null,
       "final_score": "3-1",
-      "finished_at": "2026-12-22T00:32:30.202913Z"
+      "finished_at": "2026-12-22T00:32:30.202913Z",
+      "expected_value": -0.06138,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206617741",
@@ -556,9 +613,12 @@
       },
       "actual_outcome": "AWAY",
       "correct": true,
-      "profit_per_1_unit": 0.2,
+      "profit_per_1_unit": null,
       "final_score": "1-2",
-      "finished_at": "2026-12-22T00:44:30.194809Z"
+      "finished_at": "2026-12-22T00:44:30.194809Z",
+      "expected_value": -0.142,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206617743",
@@ -584,9 +644,12 @@
       },
       "actual_outcome": "DRAW",
       "correct": false,
-      "profit_per_1_unit": -1.0,
+      "profit_per_1_unit": null,
       "final_score": "3-3",
-      "finished_at": "2026-12-22T00:44:30.194809Z"
+      "finished_at": "2026-12-22T00:44:30.194809Z",
+      "expected_value": -0.0095,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206621656",
@@ -612,9 +675,12 @@
       },
       "actual_outcome": "HOME",
       "correct": true,
-      "profit_per_1_unit": 0.38,
+      "profit_per_1_unit": null,
       "final_score": "3-1",
-      "finished_at": "2026-12-22T00:41:30.182316Z"
+      "finished_at": "2026-12-22T00:41:30.182316Z",
+      "expected_value": -0.04642,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206621666",
@@ -640,9 +706,12 @@
       },
       "actual_outcome": "HOME",
       "correct": true,
-      "profit_per_1_unit": 0.3333,
+      "profit_per_1_unit": null,
       "final_score": "3-2",
-      "finished_at": "2026-12-22T00:41:30.182316Z"
+      "finished_at": "2026-12-22T00:41:30.182316Z",
+      "expected_value": -0.041333,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206622561",
@@ -668,9 +737,12 @@
       },
       "actual_outcome": "HOME",
       "correct": true,
-      "profit_per_1_unit": 0.7273,
+      "profit_per_1_unit": null,
       "final_score": "4-0",
-      "finished_at": "2026-12-22T00:27:37.965046Z"
+      "finished_at": "2026-12-22T00:27:37.965046Z",
+      "expected_value": -0.003364,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206622574",
@@ -696,9 +768,12 @@
       },
       "actual_outcome": "HOME",
       "correct": true,
-      "profit_per_1_unit": 0.1111,
+      "profit_per_1_unit": null,
       "final_score": "6-2",
-      "finished_at": "2026-12-22T00:26:30.18287Z"
+      "finished_at": "2026-12-22T00:26:30.18287Z",
+      "expected_value": -0.057778,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206622580",
@@ -724,9 +799,12 @@
       },
       "actual_outcome": "AWAY",
       "correct": true,
-      "profit_per_1_unit": 0.25,
+      "profit_per_1_unit": null,
       "final_score": "2-5",
-      "finished_at": "2026-12-22T00:38:30.205057Z"
+      "finished_at": "2026-12-22T00:38:30.205057Z",
+      "expected_value": -0.15,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206622583",
@@ -752,9 +830,12 @@
       },
       "actual_outcome": "AWAY",
       "correct": true,
-      "profit_per_1_unit": 0.1111,
+      "profit_per_1_unit": null,
       "final_score": "3-9",
-      "finished_at": "2026-12-22T00:38:30.205057Z"
+      "finished_at": "2026-12-22T00:38:30.205057Z",
+      "expected_value": -0.057778,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206621670",
@@ -780,9 +861,12 @@
       },
       "actual_outcome": "AWAY",
       "correct": true,
-      "profit_per_1_unit": 0.25,
+      "profit_per_1_unit": null,
       "final_score": "2-5",
-      "finished_at": "2026-12-22T00:52:38.042942Z"
+      "finished_at": "2026-12-22T00:52:38.042942Z",
+      "expected_value": -0.085,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206621674",
@@ -808,9 +892,12 @@
       },
       "actual_outcome": "AWAY",
       "correct": true,
-      "profit_per_1_unit": 0.3333,
+      "profit_per_1_unit": null,
       "final_score": "0-3",
-      "finished_at": "2026-12-22T00:51:30.182822Z"
+      "finished_at": "2026-12-22T00:51:30.182822Z",
+      "expected_value": -0.114667,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206617745",
@@ -838,7 +925,10 @@
       "correct": true,
       "profit_per_1_unit": 0.7273,
       "final_score": "0-1",
-      "finished_at": "2026-12-22T00:59:30.136938Z"
+      "finished_at": "2026-12-22T00:59:30.136938Z",
+      "expected_value": 0.017364,
+      "quarter_kelly_fraction": 0.00596875,
+      "stake_eligible": true
     },
     {
       "fixture_id": "206621677",
@@ -864,9 +954,12 @@
       },
       "actual_outcome": "AWAY",
       "correct": false,
-      "profit_per_1_unit": -1.0,
+      "profit_per_1_unit": null,
       "final_score": "2-3",
-      "finished_at": "2026-12-22T00:59:30.136938Z"
+      "finished_at": "2026-12-22T00:59:30.136938Z",
+      "expected_value": -0.024,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206622591",
@@ -892,9 +985,12 @@
       },
       "actual_outcome": "HOME",
       "correct": true,
-      "profit_per_1_unit": 0.0625,
+      "profit_per_1_unit": null,
       "final_score": "4-0",
-      "finished_at": "2026-12-22T00:50:30.187401Z"
+      "finished_at": "2026-12-22T00:50:30.187401Z",
+      "expected_value": -0.029938,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206622603",
@@ -920,9 +1016,12 @@
       },
       "actual_outcome": "AWAY",
       "correct": true,
-      "profit_per_1_unit": 0.5333,
+      "profit_per_1_unit": null,
       "final_score": "2-3",
-      "finished_at": "2026-12-22T00:50:30.187401Z"
+      "finished_at": "2026-12-22T00:50:30.187401Z",
+      "expected_value": -0.090733,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206622606",
@@ -948,9 +1047,12 @@
       },
       "actual_outcome": "HOME",
       "correct": false,
-      "profit_per_1_unit": -1.0,
+      "profit_per_1_unit": null,
       "final_score": "3-2",
-      "finished_at": "2026-12-22T01:02:30.187363Z"
+      "finished_at": "2026-12-22T01:02:30.187363Z",
+      "expected_value": -0.038333,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206617749",
@@ -978,7 +1080,10 @@
       "correct": true,
       "profit_per_1_unit": null,
       "final_score": "1-2",
-      "finished_at": "2026-12-22T01:13:30.4365Z"
+      "finished_at": "2026-12-22T01:13:30.4365Z",
+      "expected_value": -0.00835,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206621694",
@@ -993,7 +1098,7 @@
       "away_probability": 66.4,
       "selected_probability": 66.4,
       "model": "FC EDGE AI Independent Performance Model — Calibrated",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.4,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-22T00:33:02.022695217Z",
@@ -1002,9 +1107,14 @@
         "draw": 5.25,
         "away": 1.4
       },
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null
+      "actual_outcome": "AWAY",
+      "correct": true,
+      "profit_per_1_unit": null,
+      "final_score": "3-5",
+      "finished_at": "2026-12-22T01:18:30.129317Z",
+      "expected_value": -0.0704,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206617764",
@@ -1030,7 +1140,10 @@
       },
       "actual_outcome": null,
       "correct": null,
-      "profit_per_1_unit": null
+      "profit_per_1_unit": null,
+      "expected_value": -0.0985,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206622611",
@@ -1045,7 +1158,7 @@
       "away_probability": 7.5,
       "selected_probability": 81.3,
       "model": "FC EDGE AI Independent Performance Model — Calibrated",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.2222222222222223,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-22T00:48:02.143050608Z",
@@ -1054,9 +1167,14 @@
         "draw": 6.25,
         "away": 7.5
       },
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null
+      "actual_outcome": "HOME",
+      "correct": true,
+      "profit_per_1_unit": null,
+      "final_score": "2-1",
+      "finished_at": "2026-12-22T01:24:38.021281Z",
+      "expected_value": -0.006333,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206622613",
@@ -1071,7 +1189,7 @@
       "away_probability": 81.3,
       "selected_probability": 81.3,
       "model": "FC EDGE AI Independent Performance Model — Calibrated",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.27,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-22T00:47:56.069604922Z",
@@ -1080,9 +1198,14 @@
         "draw": 7.0,
         "away": 1.27
       },
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null
+      "actual_outcome": "AWAY",
+      "correct": true,
+      "profit_per_1_unit": 0.27,
+      "final_score": "4-7",
+      "finished_at": "2026-12-22T01:25:30.180465Z",
+      "expected_value": 0.03251,
+      "quarter_kelly_fraction": 0.03010185,
+      "stake_eligible": true
     },
     {
       "fixture_id": "206622616",
@@ -1184,7 +1307,7 @@
       "away_probability": 60.4,
       "selected_probability": 60.4,
       "model": "FC EDGE AI Independent Performance Model — Calibrated",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 2.25,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-22T00:27:09.834351376Z",
@@ -1193,9 +1316,14 @@
         "draw": 3.3,
         "away": 2.25
       },
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null
+      "actual_outcome": "HOME",
+      "correct": false,
+      "profit_per_1_unit": 1.25,
+      "final_score": "1-0",
+      "finished_at": "2026-12-22T01:21:30.190563Z",
+      "expected_value": 0.359,
+      "quarter_kelly_fraction": 0.0718,
+      "stake_eligible": true
     },
     {
       "fixture_id": "206624456",
@@ -1573,26 +1701,74 @@
       "expected_value": 0.020818,
       "quarter_kelly_fraction": 0.00715625,
       "stake_eligible": true
+    },
+    {
+      "fixture_id": "206622637",
+      "recorded_at": "2026-12-22T01:28:48.420195+00:00",
+      "league": "Esoccer Battle - 8 mins play",
+      "home_player": "RedDevil",
+      "away_player": "tizzy",
+      "kickoff_utc": "2026-12-22T01:51:00Z",
+      "selection": "AWAY",
+      "home_probability": 1.9,
+      "draw_probability": 6.8,
+      "away_probability": 91.3,
+      "selected_probability": 91.3,
+      "model": "FC EDGE AI Independent Performance Model — Calibrated",
+      "status": "pending",
+      "odds_decimal": 1.0555555555555556,
+      "odds_source": "MoviOdds",
+      "odds_recorded_at": "2026-12-22T01:26:56.640144+00:00",
+      "expected_value": -0.036278,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false,
+      "actual_outcome": null,
+      "correct": null,
+      "profit_per_1_unit": null
+    },
+    {
+      "fixture_id": "206622640",
+      "recorded_at": "2026-12-22T01:28:48.420195+00:00",
+      "league": "Esoccer Battle - 8 mins play",
+      "home_player": "Nightxx",
+      "away_player": "kkikus",
+      "kickoff_utc": "2026-12-22T01:51:00Z",
+      "selection": "HOME",
+      "home_probability": 59.3,
+      "draw_probability": 17.9,
+      "away_probability": 22.8,
+      "selected_probability": 59.3,
+      "model": "FC EDGE AI Independent Performance Model — Calibrated",
+      "status": "pending",
+      "odds_decimal": 1.5333333333333332,
+      "odds_source": "MoviOdds",
+      "odds_recorded_at": "2026-12-22T01:26:56.073919+00:00",
+      "expected_value": -0.090733,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false,
+      "actual_outcome": null,
+      "correct": null,
+      "profit_per_1_unit": null
     }
   ],
   "source_model": "FC EDGE AI Independent Performance Model",
-  "updated_at": "2026-12-22T01:19:39.527110+00:00",
-  "total_recorded": 56,
-  "pending_count": 21,
-  "settled_count": 35,
-  "wins": 29,
-  "losses": 6,
-  "accuracy_percent": 82.86,
-  "settled_with_odds_count": 35,
+  "updated_at": "2026-12-22T01:28:48.420195+00:00",
+  "total_recorded": 58,
+  "pending_count": 19,
+  "settled_count": 39,
+  "wins": 32,
+  "losses": 7,
+  "accuracy_percent": 82.05,
+  "settled_with_odds_count": 39,
   "profit_per_1_unit_stake": 3.8841,
   "roi_percent_on_priced_picks": 11.42,
   "staking_method": "Quarter-Kelly",
-  "quarter_kelly_eligible_count": 0,
-  "quarter_kelly_eligible_wins": 0,
-  "quarter_kelly_eligible_losses": 0,
-  "quarter_kelly_accuracy_percent": null,
+  "quarter_kelly_eligible_count": 4,
+  "quarter_kelly_eligible_wins": 3,
+  "quarter_kelly_eligible_losses": 1,
+  "quarter_kelly_accuracy_percent": 75.0,
   "excluded_no_odds": 0,
   "excluded_no_positive_value": 35,
-  "quarter_kelly_profit_per_unit_bankroll": 0.0,
-  "quarter_kelly_total_fraction_staked": 0.0
+  "quarter_kelly_profit_per_unit_bankroll": -0.04444826,
+  "quarter_kelly_total_fraction_staked": 0.13577685
 }

@@ -1,489 +1,9 @@
 {
   "source": "MoviOdds",
-  "updated_at": "2026-12-22T01:18:48.293267+00:00",
+  "updated_at": "2026-12-22T01:27:47.558826+00:00",
   "status": "live",
-  "match_count": 36,
+  "match_count": 37,
   "matches": [
-    {
-      "id": "206623028",
-      "home": "Spain (JKey)",
-      "away": "Argentina (DangerDim77)",
-      "league": "Esoccer Battle - 8 mins play",
-      "region": "Esoccer",
-      "in_play": true,
-      "inplay_nav_id": "151427700472C1",
-      "inplay_fi": "206655797",
-      "entry_tab": "1",
-      "score": "3-3",
-      "clock": {
-        "min": 8,
-        "sec": 0,
-        "ticking": false,
-        "ref": "2026-12-22T01:17:26Z"
-      },
-      "last_live_seen": "2026-12-22T01:17:27.952003797Z",
-      "virtual": true,
-      "sport": "soccer",
-      "last_seen": "2026-12-22T01:14:53.247161801Z",
-      "discovery_source": "prematch-list",
-      "kickoff_utc": "2026-12-22T01:08:00Z",
-      "quotes": [],
-      "market_count": 0,
-      "polled_at": "2026-12-22T01:17:38.013543287Z",
-      "refresh_s": 20,
-      "polled_age_s": 69
-    },
-    {
-      "id": "206623037",
-      "home": "England (RossFCDK)",
-      "away": "Brazil (hotShot)",
-      "league": "Esoccer Battle - 8 mins play",
-      "region": "Esoccer",
-      "in_play": true,
-      "inplay_nav_id": "151427700492C1",
-      "inplay_fi": "206655799",
-      "entry_tab": "1",
-      "score": "2-3",
-      "clock": {
-        "min": 8,
-        "sec": 3,
-        "ticking": true,
-        "ref": "2026-12-22T01:17:19Z"
-      },
-      "last_live_seen": "2026-12-22T01:17:27.952003797Z",
-      "virtual": true,
-      "sport": "soccer",
-      "last_seen": "2026-12-22T01:14:53.247161801Z",
-      "discovery_source": "prematch-list",
-      "kickoff_utc": "2026-12-22T01:08:00Z",
-      "quotes": [],
-      "market_count": 0,
-      "polled_at": "2026-12-22T01:17:38.029016226Z",
-      "refresh_s": 20,
-      "polled_age_s": 69
-    },
-    {
-      "id": "206624437",
-      "home": "Brazil (FORCE)",
-      "away": "Mexico (DUSK)",
-      "league": "Esoccer H2H GG League - 8 mins play",
-      "region": "Esoccer",
-      "in_play": true,
-      "inplay_nav_id": "151427480152C1",
-      "inplay_fi": "206625393",
-      "entry_tab": "1",
-      "score": "1-1",
-      "clock": {
-        "min": 8,
-        "sec": 0,
-        "ticking": false,
-        "ref": "2026-12-22T01:17:22Z"
-      },
-      "last_live_seen": "2026-12-22T01:17:27.952003797Z",
-      "virtual": true,
-      "sport": "soccer",
-      "last_seen": "2026-12-22T01:14:53.247161801Z",
-      "discovery_source": "prematch-list",
-      "kickoff_utc": "2026-12-22T01:08:00Z",
-      "quotes": [],
-      "market_count": 1,
-      "polled_at": "2026-12-22T01:17:21.443383403Z",
-      "refresh_s": 20,
-      "stale": true,
-      "polled_age_s": 86
-    },
-    {
-      "id": "206621694",
-      "home": "Man City (Uruchi)",
-      "away": "PSG (fantazer)",
-      "league": "Esoccer Battle Volta - 6 mins play",
-      "region": "Esoccer",
-      "in_play": true,
-      "inplay_nav_id": "151427701182C1",
-      "inplay_fi": "206655876",
-      "entry_tab": "1",
-      "score": "3-5",
-      "clock": {
-        "min": 6,
-        "sec": 0,
-        "ticking": false,
-        "ref": "2026-12-22T01:18:25Z"
-      },
-      "last_live_seen": "2026-12-22T01:18:27.93492051Z",
-      "virtual": true,
-      "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
-      "discovery_source": "prematch-list",
-      "kickoff_utc": "2026-12-22T01:11:00Z",
-      "quotes": [],
-      "market_count": 0,
-      "polled_at": "2026-12-22T01:18:25.830594891Z",
-      "refresh_s": 20,
-      "polled_age_s": 22
-    },
-    {
-      "id": "206621710",
-      "home": "Boca Juniors (Senya)",
-      "away": "Real Madrid (Koss)",
-      "league": "Esoccer Battle Volta - 6 mins play",
-      "region": "Esoccer",
-      "in_play": true,
-      "inplay_nav_id": "151427701212C1",
-      "inplay_fi": "206655879",
-      "entry_tab": "1",
-      "score": "0-1",
-      "clock": {
-        "min": 3,
-        "sec": 0,
-        "ticking": true,
-        "ref": "2026-12-22T01:14:17Z"
-      },
-      "last_live_seen": "2026-12-22T01:17:27.952003797Z",
-      "virtual": true,
-      "sport": "soccer",
-      "last_seen": "2026-12-22T01:14:53.247161801Z",
-      "discovery_source": "prematch-list",
-      "kickoff_utc": "2026-12-22T01:11:00Z",
-      "quotes": [],
-      "market_count": 0,
-      "polled_at": "2026-12-22T01:17:38.013772053Z",
-      "refresh_s": 20,
-      "polled_age_s": 69
-    },
-    {
-      "id": "206647178",
-      "home": "Vancouver Whitecaps (CHASER)",
-      "away": "LA Galaxy (DIRECTOR)",
-      "league": "Esoccer H2H GG League - 8 mins play",
-      "region": "Esoccer",
-      "in_play": true,
-      "inplay_nav_id": "151427701482C1",
-      "inplay_fi": "206655913",
-      "entry_tab": "1",
-      "score": "1-0",
-      "clock": {
-        "min": 5,
-        "sec": 0,
-        "ticking": true,
-        "ref": "2026-12-22T01:18:25Z"
-      },
-      "last_live_seen": "2026-12-22T01:18:27.93492051Z",
-      "virtual": true,
-      "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
-      "discovery_source": "prematch-list",
-      "kickoff_utc": "2026-12-22T01:12:00Z",
-      "quotes": [
-        {
-          "fixture_id": "206647178",
-          "group_id": "10115",
-          "group_name": "Double Chance",
-          "sel_id": "763838814",
-          "label": "Vancouver Whitecaps (CHASER) or Draw",
-          "n2": "1X",
-          "odds_dec": 1.02,
-          "odds_frac": "1/50",
-          "suspended": true,
-          "ts": "2026-12-22T01:18:25.8305137Z",
-          "phase": "inplay",
-          "inplay_fi": "206655913"
-        },
-        {
-          "fixture_id": "206647178",
-          "group_id": "10115",
-          "group_name": "Double Chance",
-          "sel_id": "763838815",
-          "label": "LA Galaxy (DIRECTOR) or Draw",
-          "n2": "X2",
-          "odds_dec": 3,
-          "odds_frac": "2/1",
-          "ts": "2026-12-22T01:18:36.203919406Z",
-          "phase": "inplay",
-          "inplay_fi": "206655913"
-        },
-        {
-          "fixture_id": "206647178",
-          "group_id": "10115",
-          "group_name": "Double Chance",
-          "sel_id": "763838816",
-          "label": "Vancouver Whitecaps (CHASER) or LA Galaxy (DIRECTOR)",
-          "n2": "12",
-          "odds_dec": 1.2,
-          "odds_frac": "1/5",
-          "ts": "2026-12-22T01:18:36.203919406Z",
-          "phase": "inplay",
-          "inplay_fi": "206655913"
-        },
-        {
-          "fixture_id": "206647178",
-          "group_id": "10565",
-          "group_name": "Both Teams to Score",
-          "sel_id": "763838867",
-          "label": "Yes",
-          "odds_dec": 2.375,
-          "odds_frac": "11/8",
-          "ts": "2026-12-22T01:18:45.674822516Z",
-          "phase": "inplay",
-          "inplay_fi": "206655913"
-        },
-        {
-          "fixture_id": "206647178",
-          "group_id": "10565",
-          "group_name": "Both Teams to Score",
-          "sel_id": "763838868",
-          "label": "No",
-          "odds_dec": 1.5,
-          "odds_frac": "1/2",
-          "ts": "2026-12-22T01:18:45.674822516Z",
-          "phase": "inplay",
-          "inplay_fi": "206655913"
-        },
-        {
-          "fixture_id": "206647178",
-          "group_id": "12",
-          "group_name": "Asian Handicap (1-0)",
-          "period": "1-0",
-          "market_key": "12|1-0",
-          "market_id": "10147",
-          "sel_id": "764105186",
-          "label": "0.0",
-          "handicap": "0",
-          "side": "Vancouver Whitecaps (CHASER)",
-          "line": "0",
-          "odds_dec": 2,
-          "odds_frac": "1/1",
-          "ts": "2026-12-22T01:18:36.203919406Z",
-          "phase": "inplay",
-          "inplay_fi": "206655913"
-        },
-        {
-          "fixture_id": "206647178",
-          "group_id": "12",
-          "group_name": "Asian Handicap (1-0)",
-          "period": "1-0",
-          "market_key": "12|1-0",
-          "market_id": "10147",
-          "sel_id": "764105187",
-          "label": "0.0",
-          "handicap": "0",
-          "side": "LA Galaxy (DIRECTOR)",
-          "line": "0",
-          "odds_dec": 1.7,
-          "odds_frac": "7/10",
-          "ts": "2026-12-22T01:18:36.203919406Z",
-          "phase": "inplay",
-          "inplay_fi": "206655913"
-        },
-        {
-          "fixture_id": "206647178",
-          "group_id": "15",
-          "group_name": "Goal Line (1-0)",
-          "period": "1-0",
-          "market_key": "15|1-0",
-          "sel_id": "764116529",
-          "label": "Over",
-          "handicap": "1.75",
-          "side": "Over",
-          "line": "1.75",
-          "odds_dec": 1.875,
-          "odds_frac": "7/8",
-          "ts": "2026-12-22T01:18:45.674822516Z",
-          "phase": "inplay",
-          "inplay_fi": "206655913"
-        },
-        {
-          "fixture_id": "206647178",
-          "group_id": "15",
-          "group_name": "Goal Line (1-0)",
-          "period": "1-0",
-          "market_key": "15|1-0",
-          "sel_id": "764116530",
-          "label": "Under",
-          "handicap": "1.75",
-          "side": "Under",
-          "line": "1.75",
-          "odds_dec": 1.825,
-          "odds_frac": "33/40",
-          "ts": "2026-12-22T01:18:45.674822516Z",
-          "phase": "inplay",
-          "inplay_fi": "206655913"
-        },
-        {
-          "fixture_id": "206647178",
-          "group_id": "1777",
-          "group_name": "Fulltime Result",
-          "sel_id": "763838776",
-          "label": "Vancouver Whitecaps (CHASER)",
-          "n2": "1",
-          "odds_dec": 1.3,
-          "odds_frac": "3/10",
-          "ts": "2026-12-22T01:18:36.203919406Z",
-          "phase": "inplay",
-          "inplay_fi": "206655913"
-        },
-        {
-          "fixture_id": "206647178",
-          "group_id": "1777",
-          "group_name": "Fulltime Result",
-          "sel_id": "763838779",
-          "label": "Draw",
-          "n2": "X",
-          "odds_dec": 3.75,
-          "odds_frac": "11/4",
-          "ts": "2026-12-22T01:18:36.203919406Z",
-          "phase": "inplay",
-          "inplay_fi": "206655913"
-        },
-        {
-          "fixture_id": "206647178",
-          "group_id": "1777",
-          "group_name": "Fulltime Result",
-          "sel_id": "763838780",
-          "label": "LA Galaxy (DIRECTOR)",
-          "n2": "2",
-          "odds_dec": 11,
-          "odds_frac": "10/1",
-          "ts": "2026-12-22T01:18:36.203919406Z",
-          "phase": "inplay",
-          "inplay_fi": "206655913"
-        },
-        {
-          "fixture_id": "206647178",
-          "group_id": "421",
-          "group_name": "Match Goals",
-          "sel_id": "763838781",
-          "label": "Over",
-          "handicap": "1.5",
-          "side": "Over",
-          "line": "1.5",
-          "odds_dec": 1.5714285714285714,
-          "odds_frac": "4/7",
-          "ts": "2026-12-22T01:18:45.674822516Z",
-          "phase": "inplay",
-          "inplay_fi": "206655913"
-        },
-        {
-          "fixture_id": "206647178",
-          "group_id": "421",
-          "group_name": "Match Goals",
-          "sel_id": "763838783",
-          "label": "Under",
-          "handicap": "1.5",
-          "side": "Under",
-          "line": "1.5",
-          "odds_dec": 2.2,
-          "odds_frac": "6/5",
-          "ts": "2026-12-22T01:18:45.674822516Z",
-          "phase": "inplay",
-          "inplay_fi": "206655913"
-        },
-        {
-          "fixture_id": "206647178",
-          "group_id": "50461",
-          "group_name": "Match Result/Both Teams To Score",
-          "sel_id": "206647178-50461-5",
-          "side": "No",
-          "line": "LA Galaxy (DIRECTOR)",
-          "odds_dec": 0,
-          "suspended": true,
-          "ts": "2026-12-22T01:14:27.751149799Z",
-          "phase": "inplay",
-          "inplay_fi": "206655913"
-        },
-        {
-          "fixture_id": "206647178",
-          "group_id": "50461",
-          "group_name": "Match Result/Both Teams To Score",
-          "sel_id": "206647178-50461-6",
-          "side": "No",
-          "line": "Draw",
-          "odds_dec": 0,
-          "suspended": true,
-          "ts": "2026-12-22T01:14:27.751149799Z",
-          "phase": "inplay",
-          "inplay_fi": "206655913"
-        },
-        {
-          "fixture_id": "206647178",
-          "group_id": "50461",
-          "group_name": "Match Result/Both Teams To Score",
-          "sel_id": "763838950",
-          "side": "Yes",
-          "line": "Vancouver Whitecaps (CHASER)",
-          "odds_dec": 8.5,
-          "odds_frac": "15/2",
-          "ts": "2026-12-22T01:18:45.674822516Z",
-          "phase": "inplay",
-          "inplay_fi": "206655913"
-        },
-        {
-          "fixture_id": "206647178",
-          "group_id": "50461",
-          "group_name": "Match Result/Both Teams To Score",
-          "sel_id": "763838951",
-          "side": "No",
-          "line": "Vancouver Whitecaps (CHASER)",
-          "odds_dec": 1.5,
-          "odds_frac": "1/2",
-          "ts": "2026-12-22T01:18:45.674822516Z",
-          "phase": "inplay",
-          "inplay_fi": "206655913"
-        },
-        {
-          "fixture_id": "206647178",
-          "group_id": "50461",
-          "group_name": "Match Result/Both Teams To Score",
-          "sel_id": "763838952",
-          "side": "Yes",
-          "line": "LA Galaxy (DIRECTOR)",
-          "odds_dec": 11,
-          "odds_frac": "10/1",
-          "ts": "2026-12-22T01:18:36.203919406Z",
-          "phase": "inplay",
-          "inplay_fi": "206655913"
-        },
-        {
-          "fixture_id": "206647178",
-          "group_id": "50461",
-          "group_name": "Match Result/Both Teams To Score",
-          "sel_id": "763838954",
-          "side": "Yes",
-          "line": "Draw",
-          "odds_dec": 3.75,
-          "odds_frac": "11/4",
-          "ts": "2026-12-22T01:18:36.203919406Z",
-          "phase": "inplay",
-          "inplay_fi": "206655913"
-        }
-      ],
-      "market_count": 14,
-      "polled_at": "2026-12-22T01:18:45.675331114Z",
-      "refresh_s": 20,
-      "polled_age_s": 2,
-      "group_status": {
-        "10115": {
-          "polled_at": "2026-12-22T01:18:36.206083807Z"
-        },
-        "10565": {
-          "polled_at": "2026-12-22T01:18:45.675269048Z"
-        },
-        "12": {
-          "polled_at": "2026-12-22T01:18:36.20632685Z"
-        },
-        "15": {
-          "polled_at": "2026-12-22T01:18:45.674936619Z"
-        },
-        "1777": {
-          "polled_at": "2026-12-22T01:18:36.206034705Z"
-        },
-        "421": {
-          "polled_at": "2026-12-22T01:18:45.675331114Z"
-        },
-        "50461": {
-          "polled_at": "2026-12-22T01:18:45.675031315Z"
-        }
-      }
-    },
     {
       "id": "206617762",
       "home": "Napoli (Marco)",
@@ -494,124 +14,89 @@
       "inplay_nav_id": "151427702182C1",
       "inplay_fi": "206655990",
       "entry_tab": "1",
-      "score": "2-1",
+      "score": "6-4",
       "clock": {
-        "min": 3,
-        "sec": 1,
+        "min": 11,
+        "sec": 17,
         "ticking": true,
-        "ref": "2026-12-22T01:18:27Z"
+        "ref": "2026-12-22T01:27:46Z"
       },
-      "last_live_seen": "2026-12-22T01:18:27.93492051Z",
+      "last_live_seen": "2026-12-22T01:27:46.891228406Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:15:00Z",
       "quotes": [
         {
           "fixture_id": "206617762",
-          "group_id": "10115",
-          "group_name": "Double Chance",
-          "sel_id": "763848676",
-          "label": "Napoli (Marco) or Draw",
-          "n2": "1X",
-          "odds_dec": 1.1666666666666667,
-          "odds_frac": "1/6",
-          "ts": "2026-12-22T01:18:19.970917624Z",
-          "phase": "inplay",
-          "inplay_fi": "206655990"
-        },
-        {
-          "fixture_id": "206617762",
-          "group_id": "10115",
-          "group_name": "Double Chance",
-          "sel_id": "763848677",
-          "label": "Dortmund (Dante) or Draw",
-          "n2": "X2",
-          "odds_dec": 2.6,
-          "odds_frac": "8/5",
-          "ts": "2026-12-22T01:18:19.970917624Z",
-          "phase": "inplay",
-          "inplay_fi": "206655990"
-        },
-        {
-          "fixture_id": "206617762",
-          "group_id": "10115",
-          "group_name": "Double Chance",
-          "sel_id": "763848678",
-          "label": "Napoli (Marco) or Dortmund (Dante)",
-          "n2": "12",
-          "odds_dec": 1.0625,
-          "odds_frac": "1/16",
-          "ts": "2026-12-22T01:18:19.970917624Z",
-          "phase": "inplay",
-          "inplay_fi": "206655990"
-        },
-        {
-          "fixture_id": "206617762",
           "group_id": "12",
-          "group_name": "Asian Handicap (2-1)",
-          "period": "2-1",
-          "market_key": "12|2-1",
-          "sel_id": "764117041",
-          "label": "-0.5,-1.0",
-          "handicap": "-0.75",
+          "group_name": "Asian Handicap (6-4)",
+          "period": "6-4",
+          "market_key": "12|6-4",
+          "market_id": "10147",
+          "sel_id": "764163370",
+          "label": "0.0",
+          "handicap": "0",
           "side": "Napoli (Marco)",
-          "line": "-0.75",
-          "odds_dec": 1.9,
-          "odds_frac": "9/10",
-          "ts": "2026-12-22T01:18:41.165961354Z",
+          "line": "0",
+          "odds_dec": 1.675,
+          "odds_frac": "27/40",
+          "ts": "2026-12-22T01:27:41.287841793Z",
           "phase": "inplay",
           "inplay_fi": "206655990"
         },
         {
           "fixture_id": "206617762",
           "group_id": "12",
-          "group_name": "Asian Handicap (2-1)",
-          "period": "2-1",
-          "market_key": "12|2-1",
-          "sel_id": "764117046",
-          "label": "+0.5,+1.0",
-          "handicap": "+0.75",
+          "group_name": "Asian Handicap (6-4)",
+          "period": "6-4",
+          "market_key": "12|6-4",
+          "market_id": "10147",
+          "sel_id": "764163371",
+          "label": "0.0",
+          "handicap": "0",
           "side": "Dortmund (Dante)",
-          "line": "+0.75",
-          "odds_dec": 1.8,
-          "odds_frac": "4/5",
-          "ts": "2026-12-22T01:18:41.165961354Z",
+          "line": "0",
+          "odds_dec": 2.05,
+          "odds_frac": "21/20",
+          "ts": "2026-12-22T01:27:41.287841793Z",
           "phase": "inplay",
           "inplay_fi": "206655990"
         },
         {
           "fixture_id": "206617762",
           "group_id": "15",
-          "group_name": "Goal Line (2-1)",
-          "period": "2-1",
-          "market_key": "15|2-1",
-          "sel_id": "764118719",
+          "group_name": "Goal Line (6-4)",
+          "period": "6-4",
+          "market_key": "15|6-4",
+          "market_id": "10148",
+          "sel_id": "764167538",
           "label": "Over",
-          "handicap": "9.25",
+          "handicap": "10.75",
           "side": "Over",
-          "line": "9.25",
-          "odds_dec": 1.8,
-          "odds_frac": "4/5",
-          "ts": "2026-12-22T01:18:41.165961354Z",
+          "line": "10.5,11.0",
+          "odds_dec": 1.85,
+          "odds_frac": "17/20",
+          "ts": "2026-12-22T01:27:43.988737633Z",
           "phase": "inplay",
           "inplay_fi": "206655990"
         },
         {
           "fixture_id": "206617762",
           "group_id": "15",
-          "group_name": "Goal Line (2-1)",
-          "period": "2-1",
-          "market_key": "15|2-1",
-          "sel_id": "764118721",
+          "group_name": "Goal Line (6-4)",
+          "period": "6-4",
+          "market_key": "15|6-4",
+          "market_id": "10148",
+          "sel_id": "764167540",
           "label": "Under",
-          "handicap": "9.25",
+          "handicap": "10.75",
           "side": "Under",
-          "line": "9.25",
-          "odds_dec": 1.9,
-          "odds_frac": "9/10",
-          "ts": "2026-12-22T01:18:41.165961354Z",
+          "line": "10.5,11.0",
+          "odds_dec": 1.85,
+          "odds_frac": "17/20",
+          "ts": "2026-12-22T01:27:43.988737633Z",
           "phase": "inplay",
           "inplay_fi": "206655990"
         },
@@ -622,9 +107,10 @@
           "sel_id": "763848652",
           "label": "Napoli (Marco)",
           "n2": "1",
-          "odds_dec": 1.4,
-          "odds_frac": "2/5",
-          "ts": "2026-12-22T01:18:19.970917624Z",
+          "odds_dec": 1.02,
+          "odds_frac": "1/50",
+          "suspended": true,
+          "ts": "2026-12-22T01:27:43.988737633Z",
           "phase": "inplay",
           "inplay_fi": "206655990"
         },
@@ -635,9 +121,9 @@
           "sel_id": "763848653",
           "label": "Draw",
           "n2": "X",
-          "odds_dec": 7,
-          "odds_frac": "6/1",
-          "ts": "2026-12-22T01:18:19.970917624Z",
+          "odds_dec": 19,
+          "odds_frac": "18/1",
+          "ts": "2026-12-22T01:27:43.988737633Z",
           "phase": "inplay",
           "inplay_fi": "206655990"
         },
@@ -648,41 +134,9 @@
           "sel_id": "763848654",
           "label": "Dortmund (Dante)",
           "n2": "2",
-          "odds_dec": 4,
-          "odds_frac": "3/1",
-          "ts": "2026-12-22T01:18:19.970917624Z",
-          "phase": "inplay",
-          "inplay_fi": "206655990"
-        },
-        {
-          "fixture_id": "206617762",
-          "group_id": "190957",
-          "group_name": "Handicap 2-Way",
-          "market_id": "178006",
-          "sel_id": "763849064",
-          "label": "-1.5",
-          "handicap": "-1.5",
-          "side": "Napoli (Marco)",
-          "line": "-1.5",
-          "odds_dec": 1.75,
-          "odds_frac": "3/4",
-          "ts": "2026-12-22T01:18:19.970917624Z",
-          "phase": "inplay",
-          "inplay_fi": "206655990"
-        },
-        {
-          "fixture_id": "206617762",
-          "group_id": "190957",
-          "group_name": "Handicap 2-Way",
-          "market_id": "178006",
-          "sel_id": "763849065",
-          "label": "+1.5",
-          "handicap": "+1.5",
-          "side": "Dortmund (Dante)",
-          "line": "+1.5",
-          "odds_dec": 1.9090909090909092,
-          "odds_frac": "10/11",
-          "ts": "2026-12-22T01:18:19.970917624Z",
+          "odds_dec": 34,
+          "odds_frac": "33/1",
+          "ts": "2026-12-22T01:27:43.988737633Z",
           "phase": "inplay",
           "inplay_fi": "206655990"
         },
@@ -692,12 +146,12 @@
           "group_name": "Match Goals",
           "sel_id": "763848655",
           "label": "Over",
-          "handicap": "9.5",
+          "handicap": "10.5",
           "side": "Over",
-          "line": "9.5",
-          "odds_dec": 1.9090909090909092,
-          "odds_frac": "10/11",
-          "ts": "2026-12-22T01:18:41.165961354Z",
+          "line": "10.5",
+          "odds_dec": 1.55,
+          "odds_frac": "11/20",
+          "ts": "2026-12-22T01:27:43.988737633Z",
           "phase": "inplay",
           "inplay_fi": "206655990"
         },
@@ -707,38 +161,32 @@
           "group_name": "Match Goals",
           "sel_id": "763848656",
           "label": "Under",
-          "handicap": "9.5",
+          "handicap": "10.5",
           "side": "Under",
-          "line": "9.5",
-          "odds_dec": 1.75,
-          "odds_frac": "3/4",
-          "ts": "2026-12-22T01:18:41.165961354Z",
+          "line": "10.5",
+          "odds_dec": 2.25,
+          "odds_frac": "5/4",
+          "ts": "2026-12-22T01:27:43.988737633Z",
           "phase": "inplay",
           "inplay_fi": "206655990"
         }
       ],
-      "market_count": 19,
-      "polled_at": "2026-12-22T01:18:41.166896927Z",
+      "market_count": 10,
+      "polled_at": "2026-12-22T01:27:43.98904245Z",
       "refresh_s": 20,
-      "polled_age_s": 6,
+      "polled_age_s": 3,
       "group_status": {
-        "10115": {
-          "polled_at": "2026-12-22T01:18:19.972475355Z"
-        },
         "12": {
-          "polled_at": "2026-12-22T01:18:41.166135989Z"
+          "polled_at": "2026-12-22T01:27:41.289355032Z"
         },
         "15": {
-          "polled_at": "2026-12-22T01:18:41.166896927Z"
+          "polled_at": "2026-12-22T01:27:43.988844041Z"
         },
         "1777": {
-          "polled_at": "2026-12-22T01:18:19.972606038Z"
-        },
-        "190957": {
-          "polled_at": "2026-12-22T01:18:19.971551354Z"
+          "polled_at": "2026-12-22T01:27:43.98904245Z"
         },
         "421": {
-          "polled_at": "2026-12-22T01:18:41.166785219Z"
+          "polled_at": "2026-12-22T01:27:43.989027132Z"
         }
       }
     },
@@ -752,1244 +200,24 @@
       "inplay_nav_id": "151427702222C1",
       "inplay_fi": "206655994",
       "entry_tab": "1",
-      "score": "0-0",
+      "score": "3-1",
       "clock": {
-        "min": 3,
-        "sec": 11,
+        "min": 11,
+        "sec": 43,
         "ticking": true,
-        "ref": "2026-12-22T01:18:27Z"
+        "ref": "2026-12-22T01:27:46Z"
       },
-      "last_live_seen": "2026-12-22T01:18:27.93492051Z",
+      "last_live_seen": "2026-12-22T01:27:46.891228406Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:15:00Z",
-      "quotes": [
-        {
-          "fixture_id": "206617764",
-          "group_id": "10115",
-          "group_name": "Double Chance",
-          "sel_id": "763849835",
-          "label": "Lille (Punch) or Draw",
-          "n2": "1X",
-          "odds_dec": 1.0833333333333333,
-          "odds_frac": "1/12",
-          "ts": "2026-12-22T01:18:46.576527536Z",
-          "phase": "inplay",
-          "inplay_fi": "206655994"
-        },
-        {
-          "fixture_id": "206617764",
-          "group_id": "10115",
-          "group_name": "Double Chance",
-          "sel_id": "763849836",
-          "label": "Real Madrid (Cash) or Draw",
-          "n2": "X2",
-          "odds_dec": 3.2,
-          "odds_frac": "11/5",
-          "ts": "2026-12-22T01:18:32.596110667Z",
-          "phase": "inplay",
-          "inplay_fi": "206655994"
-        },
-        {
-          "fixture_id": "206617764",
-          "group_id": "10115",
-          "group_name": "Double Chance",
-          "sel_id": "763849837",
-          "label": "Lille (Punch) or Real Madrid (Cash)",
-          "n2": "12",
-          "odds_dec": 1.0714285714285714,
-          "odds_frac": "1/14",
-          "ts": "2026-12-22T01:18:32.596110667Z",
-          "phase": "inplay",
-          "inplay_fi": "206655994"
-        },
-        {
-          "fixture_id": "206617764",
-          "group_id": "10565",
-          "group_name": "Both Teams to Score",
-          "sel_id": "763850128",
-          "label": "Yes",
-          "odds_dec": 1.1666666666666667,
-          "odds_frac": "1/6",
-          "ts": "2026-12-22T01:18:46.576527536Z",
-          "phase": "inplay",
-          "inplay_fi": "206655994"
-        },
-        {
-          "fixture_id": "206617764",
-          "group_id": "10565",
-          "group_name": "Both Teams to Score",
-          "sel_id": "763850132",
-          "label": "No",
-          "odds_dec": 4.5,
-          "odds_frac": "7/2",
-          "ts": "2026-12-22T01:18:46.576527536Z",
-          "phase": "inplay",
-          "inplay_fi": "206655994"
-        },
-        {
-          "fixture_id": "206617764",
-          "group_id": "12",
-          "group_name": "Asian Handicap (1-0)",
-          "period": "1-0",
-          "market_key": "12|1-0",
-          "sel_id": "764117705",
-          "label": "-0.5,-1.0",
-          "handicap": "-0.75",
-          "side": "Lille (Punch)",
-          "line": "-0.75",
-          "odds_dec": 1.85,
-          "odds_frac": "17/20",
-          "ts": "2026-12-22T01:18:32.596110667Z",
-          "phase": "inplay",
-          "inplay_fi": "206655994"
-        },
-        {
-          "fixture_id": "206617764",
-          "group_id": "12",
-          "group_name": "Asian Handicap (1-0)",
-          "period": "1-0",
-          "market_key": "12|1-0",
-          "sel_id": "764117712",
-          "label": "+0.5,+1.0",
-          "handicap": "+0.75",
-          "side": "Real Madrid (Cash)",
-          "line": "+0.75",
-          "odds_dec": 1.85,
-          "odds_frac": "17/20",
-          "ts": "2026-12-22T01:18:32.596110667Z",
-          "phase": "inplay",
-          "inplay_fi": "206655994"
-        },
-        {
-          "fixture_id": "206617764",
-          "group_id": "15",
-          "group_name": "Goal Line (1-0)",
-          "period": "1-0",
-          "market_key": "15|1-0",
-          "sel_id": "764117709",
-          "label": "Over",
-          "handicap": "5",
-          "side": "Over",
-          "line": "5",
-          "odds_dec": 1.925,
-          "odds_frac": "37/40",
-          "ts": "2026-12-22T01:18:46.576527536Z",
-          "phase": "inplay",
-          "inplay_fi": "206655994"
-        },
-        {
-          "fixture_id": "206617764",
-          "group_id": "15",
-          "group_name": "Goal Line (1-0)",
-          "period": "1-0",
-          "market_key": "15|1-0",
-          "sel_id": "764117713",
-          "label": "Under",
-          "handicap": "5",
-          "side": "Under",
-          "line": "5",
-          "odds_dec": 1.775,
-          "odds_frac": "31/40",
-          "ts": "2026-12-22T01:18:46.576527536Z",
-          "phase": "inplay",
-          "inplay_fi": "206655994"
-        },
-        {
-          "fixture_id": "206617764",
-          "group_id": "1777",
-          "group_name": "Fulltime Result",
-          "sel_id": "763849806",
-          "label": "Lille (Punch)",
-          "n2": "1",
-          "odds_dec": 1.2857142857142856,
-          "odds_frac": "2/7",
-          "ts": "2026-12-22T01:18:32.596110667Z",
-          "phase": "inplay",
-          "inplay_fi": "206655994"
-        },
-        {
-          "fixture_id": "206617764",
-          "group_id": "1777",
-          "group_name": "Fulltime Result",
-          "sel_id": "763849807",
-          "label": "Draw",
-          "n2": "X",
-          "odds_dec": 6.5,
-          "odds_frac": "11/2",
-          "ts": "2026-12-22T01:18:32.596110667Z",
-          "phase": "inplay",
-          "inplay_fi": "206655994"
-        },
-        {
-          "fixture_id": "206617764",
-          "group_id": "1777",
-          "group_name": "Fulltime Result",
-          "sel_id": "763849808",
-          "label": "Real Madrid (Cash)",
-          "n2": "2",
-          "odds_dec": 6,
-          "odds_frac": "5/1",
-          "ts": "2026-12-22T01:18:46.576527536Z",
-          "phase": "inplay",
-          "inplay_fi": "206655994"
-        },
-        {
-          "fixture_id": "206617764",
-          "group_id": "190957",
-          "group_name": "Handicap 2-Way",
-          "market_id": "178006",
-          "sel_id": "763850828",
-          "label": "-1.5",
-          "handicap": "-1.5",
-          "side": "Lille (Punch)",
-          "line": "-1.5",
-          "odds_dec": 1.6666666666666665,
-          "odds_frac": "4/6",
-          "ts": "2026-12-22T01:18:32.596110667Z",
-          "phase": "inplay",
-          "inplay_fi": "206655994"
-        },
-        {
-          "fixture_id": "206617764",
-          "group_id": "190957",
-          "group_name": "Handicap 2-Way",
-          "market_id": "178006",
-          "sel_id": "763850830",
-          "label": "+1.5",
-          "handicap": "+1.5",
-          "side": "Real Madrid (Cash)",
-          "line": "+1.5",
-          "odds_dec": 2.05,
-          "odds_frac": "21/20",
-          "ts": "2026-12-22T01:18:32.596110667Z",
-          "phase": "inplay",
-          "inplay_fi": "206655994"
-        },
-        {
-          "fixture_id": "206617764",
-          "group_id": "421",
-          "group_name": "Match Goals",
-          "sel_id": "763849810",
-          "label": "Over",
-          "handicap": "4.5",
-          "side": "Over",
-          "line": "4.5",
-          "odds_dec": 1.6,
-          "odds_frac": "6/10",
-          "ts": "2026-12-22T01:18:46.576527536Z",
-          "phase": "inplay",
-          "inplay_fi": "206655994"
-        },
-        {
-          "fixture_id": "206617764",
-          "group_id": "421",
-          "group_name": "Match Goals",
-          "sel_id": "763849814",
-          "label": "Under",
-          "handicap": "4.5",
-          "side": "Under",
-          "line": "4.5",
-          "odds_dec": 2.15,
-          "odds_frac": "23/20",
-          "ts": "2026-12-22T01:18:46.576527536Z",
-          "phase": "inplay",
-          "inplay_fi": "206655994"
-        },
-        {
-          "fixture_id": "206617764",
-          "group_id": "50461",
-          "group_name": "Match Result/Both Teams To Score",
-          "sel_id": "206617764-50461-5",
-          "side": "No",
-          "line": "Real Madrid (Cash)",
-          "odds_dec": 0,
-          "suspended": true,
-          "ts": "2026-12-22T01:18:32.596110667Z",
-          "phase": "inplay",
-          "inplay_fi": "206655994"
-        },
-        {
-          "fixture_id": "206617764",
-          "group_id": "50461",
-          "group_name": "Match Result/Both Teams To Score",
-          "sel_id": "206617764-50461-6",
-          "side": "No",
-          "line": "Draw",
-          "odds_dec": 0,
-          "suspended": true,
-          "ts": "2026-12-22T01:18:32.596110667Z",
-          "phase": "inplay",
-          "inplay_fi": "206655994"
-        },
-        {
-          "fixture_id": "206617764",
-          "group_id": "50461",
-          "group_name": "Match Result/Both Teams To Score",
-          "sel_id": "763850350",
-          "side": "Yes",
-          "line": "Lille (Punch)",
-          "odds_dec": 1.6666666666666665,
-          "odds_frac": "4/6",
-          "ts": "2026-12-22T01:18:32.596110667Z",
-          "phase": "inplay",
-          "inplay_fi": "206655994"
-        },
-        {
-          "fixture_id": "206617764",
-          "group_id": "50461",
-          "group_name": "Match Result/Both Teams To Score",
-          "sel_id": "763850354",
-          "side": "No",
-          "line": "Lille (Punch)",
-          "odds_dec": 4.5,
-          "odds_frac": "7/2",
-          "ts": "2026-12-22T01:18:46.576527536Z",
-          "phase": "inplay",
-          "inplay_fi": "206655994"
-        },
-        {
-          "fixture_id": "206617764",
-          "group_id": "50461",
-          "group_name": "Match Result/Both Teams To Score",
-          "sel_id": "763850358",
-          "side": "Yes",
-          "line": "Real Madrid (Cash)",
-          "odds_dec": 6,
-          "odds_frac": "5/1",
-          "ts": "2026-12-22T01:18:46.576527536Z",
-          "phase": "inplay",
-          "inplay_fi": "206655994"
-        },
-        {
-          "fixture_id": "206617764",
-          "group_id": "50461",
-          "group_name": "Match Result/Both Teams To Score",
-          "sel_id": "763850367",
-          "side": "Yes",
-          "line": "Draw",
-          "odds_dec": 6.5,
-          "odds_frac": "11/2",
-          "ts": "2026-12-22T01:18:32.596110667Z",
-          "phase": "inplay",
-          "inplay_fi": "206655994"
-        }
-      ],
-      "market_count": 22,
-      "polled_at": "2026-12-22T01:18:46.577321965Z",
+      "quotes": [],
+      "market_count": 1,
+      "polled_at": "2026-12-22T01:27:41.733515548Z",
       "refresh_s": 20,
-      "polled_age_s": 1,
-      "group_status": {
-        "10115": {
-          "polled_at": "2026-12-22T01:18:46.577206851Z"
-        },
-        "10565": {
-          "polled_at": "2026-12-22T01:18:46.577127623Z"
-        },
-        "12": {
-          "polled_at": "2026-12-22T01:18:32.598944996Z"
-        },
-        "15": {
-          "polled_at": "2026-12-22T01:18:46.576743147Z"
-        },
-        "1777": {
-          "polled_at": "2026-12-22T01:18:46.577321965Z"
-        },
-        "190957": {
-          "polled_at": "2026-12-22T01:18:32.59870563Z"
-        },
-        "421": {
-          "polled_at": "2026-12-22T01:18:46.577293092Z"
-        },
-        "50461": {
-          "polled_at": "2026-12-22T01:18:46.576778794Z"
-        }
-      }
-    },
-    {
-      "id": "206622611",
-      "home": "Dortmund (Kavviro)",
-      "away": "Arsenal (kkikus)",
-      "league": "Esoccer Battle - 8 mins play",
-      "region": "Esoccer",
-      "in_play": true,
-      "inplay_nav_id": "151427702312C1",
-      "inplay_fi": "206656003",
-      "entry_tab": "1",
-      "score": "1-0",
-      "clock": {
-        "min": 2,
-        "sec": 57,
-        "ticking": true,
-        "ref": "2026-12-22T01:18:16Z"
-      },
-      "last_live_seen": "2026-12-22T01:18:27.93492051Z",
-      "virtual": true,
-      "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
-      "discovery_source": "prematch-list",
-      "kickoff_utc": "2026-12-22T01:15:00Z",
-      "quotes": [
-        {
-          "fixture_id": "206622611",
-          "group_id": "10115",
-          "group_name": "Double Chance",
-          "sel_id": "763851857",
-          "label": "Dortmund (Kavviro) or Draw",
-          "n2": "1X",
-          "odds_dec": 1.0151515151515151,
-          "odds_frac": "1/66",
-          "suspended": true,
-          "ts": "2026-12-22T01:15:29.107509261Z",
-          "phase": "inplay",
-          "inplay_fi": "206656003"
-        },
-        {
-          "fixture_id": "206622611",
-          "group_id": "10115",
-          "group_name": "Double Chance",
-          "sel_id": "763851863",
-          "label": "Arsenal (kkikus) or Draw",
-          "n2": "X2",
-          "odds_dec": 5.5,
-          "odds_frac": "9/2",
-          "ts": "2026-12-22T01:18:27.183741487Z",
-          "phase": "inplay",
-          "inplay_fi": "206656003"
-        },
-        {
-          "fixture_id": "206622611",
-          "group_id": "10115",
-          "group_name": "Double Chance",
-          "sel_id": "763851868",
-          "label": "Dortmund (Kavviro) or Arsenal (kkikus)",
-          "n2": "12",
-          "odds_dec": 1.0555555555555556,
-          "odds_frac": "1/18",
-          "ts": "2026-12-22T01:18:01.03311047Z",
-          "phase": "inplay",
-          "inplay_fi": "206656003"
-        },
-        {
-          "fixture_id": "206622611",
-          "group_id": "10565",
-          "group_name": "Both Teams to Score",
-          "sel_id": "763852097",
-          "label": "Yes",
-          "odds_dec": 1.6153846153846154,
-          "odds_frac": "8/13",
-          "ts": "2026-12-22T01:18:37.556722732Z",
-          "phase": "inplay",
-          "inplay_fi": "206656003"
-        },
-        {
-          "fixture_id": "206622611",
-          "group_id": "10565",
-          "group_name": "Both Teams to Score",
-          "sel_id": "763852105",
-          "label": "No",
-          "odds_dec": 2.1,
-          "odds_frac": "11/10",
-          "ts": "2026-12-22T01:18:37.556722732Z",
-          "phase": "inplay",
-          "inplay_fi": "206656003"
-        },
-        {
-          "fixture_id": "206622611",
-          "group_id": "12",
-          "group_name": "Asian Handicap (1-0)",
-          "period": "1-0",
-          "market_key": "12|1-0",
-          "sel_id": "764113925",
-          "label": "-1.0,-1.5",
-          "handicap": "-1.25",
-          "side": "Dortmund (Kavviro)",
-          "line": "-1.25",
-          "odds_dec": 1.925,
-          "odds_frac": "37/40",
-          "ts": "2026-12-22T01:18:27.183741487Z",
-          "phase": "inplay",
-          "inplay_fi": "206656003"
-        },
-        {
-          "fixture_id": "206622611",
-          "group_id": "12",
-          "group_name": "Asian Handicap (1-0)",
-          "period": "1-0",
-          "market_key": "12|1-0",
-          "sel_id": "764113926",
-          "label": "+1.0,+1.5",
-          "handicap": "+1.25",
-          "side": "Arsenal (kkikus)",
-          "line": "+1.25",
-          "odds_dec": 1.775,
-          "odds_frac": "31/40",
-          "ts": "2026-12-22T01:18:27.183741487Z",
-          "phase": "inplay",
-          "inplay_fi": "206656003"
-        },
-        {
-          "fixture_id": "206622611",
-          "group_id": "15",
-          "group_name": "Goal Line (1-0)",
-          "period": "1-0",
-          "market_key": "15|1-0",
-          "sel_id": "764117421",
-          "label": "Over",
-          "handicap": "3.75",
-          "side": "Over",
-          "line": "3.75",
-          "odds_dec": 1.85,
-          "odds_frac": "17/20",
-          "ts": "2026-12-22T01:18:37.556722732Z",
-          "phase": "inplay",
-          "inplay_fi": "206656003"
-        },
-        {
-          "fixture_id": "206622611",
-          "group_id": "15",
-          "group_name": "Goal Line (1-0)",
-          "period": "1-0",
-          "market_key": "15|1-0",
-          "sel_id": "764117423",
-          "label": "Under",
-          "handicap": "3.75",
-          "side": "Under",
-          "line": "3.75",
-          "odds_dec": 1.85,
-          "odds_frac": "17/20",
-          "ts": "2026-12-22T01:18:37.556722732Z",
-          "phase": "inplay",
-          "inplay_fi": "206656003"
-        },
-        {
-          "fixture_id": "206622611",
-          "group_id": "1777",
-          "group_name": "Fulltime Result",
-          "sel_id": "763851728",
-          "label": "Dortmund (Kavviro)",
-          "n2": "1",
-          "odds_dec": 1.0909090909090908,
-          "odds_frac": "1/11",
-          "ts": "2026-12-22T01:18:27.183741487Z",
-          "phase": "inplay",
-          "inplay_fi": "206656003"
-        },
-        {
-          "fixture_id": "206622611",
-          "group_id": "1777",
-          "group_name": "Fulltime Result",
-          "sel_id": "763851734",
-          "label": "Draw",
-          "n2": "X",
-          "odds_dec": 7.5,
-          "odds_frac": "13/2",
-          "ts": "2026-12-22T01:18:01.03311047Z",
-          "phase": "inplay",
-          "inplay_fi": "206656003"
-        },
-        {
-          "fixture_id": "206622611",
-          "group_id": "1777",
-          "group_name": "Fulltime Result",
-          "sel_id": "763851737",
-          "label": "Arsenal (kkikus)",
-          "n2": "2",
-          "odds_dec": 12,
-          "odds_frac": "11/1",
-          "ts": "2026-12-22T01:15:29.107509261Z",
-          "phase": "inplay",
-          "inplay_fi": "206656003"
-        },
-        {
-          "fixture_id": "206622611",
-          "group_id": "190957",
-          "group_name": "Handicap 2-Way",
-          "market_id": "178006",
-          "sel_id": "763852983",
-          "label": "-2.5",
-          "handicap": "-2.5",
-          "side": "Dortmund (Kavviro)",
-          "line": "-2.5",
-          "odds_dec": 2.2,
-          "odds_frac": "6/5",
-          "ts": "2026-12-22T01:18:37.556722732Z",
-          "phase": "inplay",
-          "inplay_fi": "206656003"
-        },
-        {
-          "fixture_id": "206622611",
-          "group_id": "190957",
-          "group_name": "Handicap 2-Way",
-          "market_id": "178006",
-          "sel_id": "763852984",
-          "label": "+2.5",
-          "handicap": "+2.5",
-          "side": "Arsenal (kkikus)",
-          "line": "+2.5",
-          "odds_dec": 1.5714285714285714,
-          "odds_frac": "4/7",
-          "ts": "2026-12-22T01:18:37.556722732Z",
-          "phase": "inplay",
-          "inplay_fi": "206656003"
-        },
-        {
-          "fixture_id": "206622611",
-          "group_id": "421",
-          "group_name": "Match Goals",
-          "sel_id": "763851744",
-          "label": "Over",
-          "handicap": "3.5",
-          "side": "Over",
-          "line": "3.5",
-          "odds_dec": 1.6666666666666665,
-          "odds_frac": "4/6",
-          "ts": "2026-12-22T01:18:37.556722732Z",
-          "phase": "inplay",
-          "inplay_fi": "206656003"
-        },
-        {
-          "fixture_id": "206622611",
-          "group_id": "421",
-          "group_name": "Match Goals",
-          "sel_id": "763851753",
-          "label": "Under",
-          "handicap": "3.5",
-          "side": "Under",
-          "line": "3.5",
-          "odds_dec": 2.05,
-          "odds_frac": "21/20",
-          "ts": "2026-12-22T01:18:37.556722732Z",
-          "phase": "inplay",
-          "inplay_fi": "206656003"
-        },
-        {
-          "fixture_id": "206622611",
-          "group_id": "50461",
-          "group_name": "Match Result/Both Teams To Score",
-          "sel_id": "206622611-50461-5",
-          "side": "No",
-          "line": "Arsenal (kkikus)",
-          "odds_dec": 0,
-          "suspended": true,
-          "ts": "2026-12-22T01:15:29.107509261Z",
-          "phase": "inplay",
-          "inplay_fi": "206656003"
-        },
-        {
-          "fixture_id": "206622611",
-          "group_id": "50461",
-          "group_name": "Match Result/Both Teams To Score",
-          "sel_id": "206622611-50461-6",
-          "side": "No",
-          "line": "Draw",
-          "odds_dec": 0,
-          "suspended": true,
-          "ts": "2026-12-22T01:15:29.107509261Z",
-          "phase": "inplay",
-          "inplay_fi": "206656003"
-        },
-        {
-          "fixture_id": "206622611",
-          "group_id": "50461",
-          "group_name": "Match Result/Both Teams To Score",
-          "sel_id": "763852526",
-          "side": "Yes",
-          "line": "Dortmund (Kavviro)",
-          "odds_dec": 2.1,
-          "odds_frac": "11/10",
-          "ts": "2026-12-22T01:18:37.556722732Z",
-          "phase": "inplay",
-          "inplay_fi": "206656003"
-        },
-        {
-          "fixture_id": "206622611",
-          "group_id": "50461",
-          "group_name": "Match Result/Both Teams To Score",
-          "sel_id": "763852529",
-          "side": "No",
-          "line": "Dortmund (Kavviro)",
-          "odds_dec": 2.1,
-          "odds_frac": "11/10",
-          "ts": "2026-12-22T01:18:27.183741487Z",
-          "phase": "inplay",
-          "inplay_fi": "206656003"
-        },
-        {
-          "fixture_id": "206622611",
-          "group_id": "50461",
-          "group_name": "Match Result/Both Teams To Score",
-          "sel_id": "763852536",
-          "side": "Yes",
-          "line": "Arsenal (kkikus)",
-          "odds_dec": 12,
-          "odds_frac": "11/1",
-          "ts": "2026-12-22T01:15:29.107509261Z",
-          "phase": "inplay",
-          "inplay_fi": "206656003"
-        },
-        {
-          "fixture_id": "206622611",
-          "group_id": "50461",
-          "group_name": "Match Result/Both Teams To Score",
-          "sel_id": "763852549",
-          "side": "Yes",
-          "line": "Draw",
-          "odds_dec": 7.5,
-          "odds_frac": "13/2",
-          "ts": "2026-12-22T01:18:01.03311047Z",
-          "phase": "inplay",
-          "inplay_fi": "206656003"
-        }
-      ],
-      "market_count": 15,
-      "polled_at": "2026-12-22T01:18:37.557365149Z",
-      "refresh_s": 20,
-      "polled_age_s": 10,
-      "group_status": {
-        "10115": {
-          "polled_at": "2026-12-22T01:18:27.185159318Z"
-        },
-        "10565": {
-          "polled_at": "2026-12-22T01:18:37.557110034Z"
-        },
-        "12": {
-          "polled_at": "2026-12-22T01:18:27.184430441Z"
-        },
-        "15": {
-          "polled_at": "2026-12-22T01:18:37.556862392Z"
-        },
-        "1777": {
-          "polled_at": "2026-12-22T01:18:27.185297816Z"
-        },
-        "190957": {
-          "polled_at": "2026-12-22T01:18:37.556880717Z"
-        },
-        "421": {
-          "polled_at": "2026-12-22T01:18:37.557365149Z"
-        },
-        "50461": {
-          "polled_at": "2026-12-22T01:18:37.55688797Z"
-        }
-      }
-    },
-    {
-      "id": "206622613",
-      "home": "Sporting (RedDevil)",
-      "away": "Juventus (Nightxx)",
-      "league": "Esoccer Battle - 8 mins play",
-      "region": "Esoccer",
-      "in_play": true,
-      "inplay_nav_id": "151427702442C1",
-      "inplay_fi": "206656018",
-      "entry_tab": "1",
-      "score": "2-3",
-      "clock": {
-        "min": 2,
-        "sec": 35,
-        "ticking": true,
-        "ref": "2026-12-22T01:18:09Z"
-      },
-      "last_live_seen": "2026-12-22T01:18:27.93492051Z",
-      "virtual": true,
-      "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
-      "discovery_source": "prematch-list",
-      "kickoff_utc": "2026-12-22T01:15:00Z",
-      "quotes": [
-        {
-          "fixture_id": "206622613",
-          "group_id": "10115",
-          "group_name": "Double Chance",
-          "sel_id": "763853142",
-          "label": "Sporting (RedDevil) or Draw",
-          "n2": "1X",
-          "odds_dec": 4,
-          "odds_frac": "3/1",
-          "ts": "2026-12-22T01:18:41.615989328Z",
-          "phase": "inplay",
-          "inplay_fi": "206656018"
-        },
-        {
-          "fixture_id": "206622613",
-          "group_id": "10115",
-          "group_name": "Double Chance",
-          "sel_id": "763853143",
-          "label": "Juventus (Nightxx) or Draw",
-          "n2": "X2",
-          "odds_dec": 1.04,
-          "odds_frac": "1/25",
-          "ts": "2026-12-22T01:17:52.020660455Z",
-          "phase": "inplay",
-          "inplay_fi": "206656018"
-        },
-        {
-          "fixture_id": "206622613",
-          "group_id": "10115",
-          "group_name": "Double Chance",
-          "sel_id": "763853144",
-          "label": "Sporting (RedDevil) or Juventus (Nightxx)",
-          "n2": "12",
-          "odds_dec": 1.0625,
-          "odds_frac": "1/16",
-          "ts": "2026-12-22T01:18:30.791696979Z",
-          "phase": "inplay",
-          "inplay_fi": "206656018"
-        },
-        {
-          "fixture_id": "206622613",
-          "group_id": "12",
-          "group_name": "Asian Handicap (2-3)",
-          "period": "2-3",
-          "market_key": "12|2-3",
-          "sel_id": "764114016",
-          "label": "+1.0,+1.5",
-          "handicap": "+1.25",
-          "side": "Sporting (RedDevil)",
-          "line": "+1.25",
-          "odds_dec": 1.85,
-          "odds_frac": "17/20",
-          "ts": "2026-12-22T01:18:30.791696979Z",
-          "phase": "inplay",
-          "inplay_fi": "206656018"
-        },
-        {
-          "fixture_id": "206622613",
-          "group_id": "12",
-          "group_name": "Asian Handicap (2-3)",
-          "period": "2-3",
-          "market_key": "12|2-3",
-          "sel_id": "764114022",
-          "label": "-1.0,-1.5",
-          "handicap": "-1.25",
-          "side": "Juventus (Nightxx)",
-          "line": "-1.25",
-          "odds_dec": 1.85,
-          "odds_frac": "17/20",
-          "ts": "2026-12-22T01:18:30.791696979Z",
-          "phase": "inplay",
-          "inplay_fi": "206656018"
-        },
-        {
-          "fixture_id": "206622613",
-          "group_id": "15",
-          "group_name": "Goal Line (2-3)",
-          "period": "2-3",
-          "market_key": "15|2-3",
-          "sel_id": "764118737",
-          "label": "Over",
-          "handicap": "9.25",
-          "side": "Over",
-          "line": "9.25",
-          "odds_dec": 1.8,
-          "odds_frac": "4/5",
-          "ts": "2026-12-22T01:18:41.615989328Z",
-          "phase": "inplay",
-          "inplay_fi": "206656018"
-        },
-        {
-          "fixture_id": "206622613",
-          "group_id": "15",
-          "group_name": "Goal Line (2-3)",
-          "period": "2-3",
-          "market_key": "15|2-3",
-          "sel_id": "764118739",
-          "label": "Under",
-          "handicap": "9.25",
-          "side": "Under",
-          "line": "9.25",
-          "odds_dec": 1.9,
-          "odds_frac": "9/10",
-          "ts": "2026-12-22T01:18:41.615989328Z",
-          "phase": "inplay",
-          "inplay_fi": "206656018"
-        },
-        {
-          "fixture_id": "206622613",
-          "group_id": "1777",
-          "group_name": "Fulltime Result",
-          "sel_id": "763853099",
-          "label": "Sporting (RedDevil)",
-          "n2": "1",
-          "odds_dec": 8.5,
-          "odds_frac": "15/2",
-          "ts": "2026-12-22T01:17:52.020660455Z",
-          "phase": "inplay",
-          "inplay_fi": "206656018"
-        },
-        {
-          "fixture_id": "206622613",
-          "group_id": "1777",
-          "group_name": "Fulltime Result",
-          "sel_id": "763853100",
-          "label": "Draw",
-          "n2": "X",
-          "odds_dec": 7,
-          "odds_frac": "6/1",
-          "ts": "2026-12-22T01:18:30.791696979Z",
-          "phase": "inplay",
-          "inplay_fi": "206656018"
-        },
-        {
-          "fixture_id": "206622613",
-          "group_id": "1777",
-          "group_name": "Fulltime Result",
-          "sel_id": "763853101",
-          "label": "Juventus (Nightxx)",
-          "n2": "2",
-          "odds_dec": 1.1666666666666667,
-          "odds_frac": "1/6",
-          "ts": "2026-12-22T01:18:41.615989328Z",
-          "phase": "inplay",
-          "inplay_fi": "206656018"
-        },
-        {
-          "fixture_id": "206622613",
-          "group_id": "190957",
-          "group_name": "Handicap 2-Way",
-          "market_id": "178006",
-          "sel_id": "763853506",
-          "label": "+2.5",
-          "handicap": "+2.5",
-          "side": "Sporting (RedDevil)",
-          "line": "+2.5",
-          "odds_dec": 1.6666666666666665,
-          "odds_frac": "4/6",
-          "ts": "2026-12-22T01:18:30.791696979Z",
-          "phase": "inplay",
-          "inplay_fi": "206656018"
-        },
-        {
-          "fixture_id": "206622613",
-          "group_id": "190957",
-          "group_name": "Handicap 2-Way",
-          "market_id": "178006",
-          "sel_id": "763853508",
-          "label": "-2.5",
-          "handicap": "-2.5",
-          "side": "Juventus (Nightxx)",
-          "line": "-2.5",
-          "odds_dec": 2.05,
-          "odds_frac": "21/20",
-          "ts": "2026-12-22T01:18:30.791696979Z",
-          "phase": "inplay",
-          "inplay_fi": "206656018"
-        },
-        {
-          "fixture_id": "206622613",
-          "group_id": "421",
-          "group_name": "Match Goals",
-          "sel_id": "763853102",
-          "label": "Over",
-          "handicap": "9.5",
-          "side": "Over",
-          "line": "9.5",
-          "odds_dec": 1.95,
-          "odds_frac": "19/20",
-          "ts": "2026-12-22T01:18:41.615989328Z",
-          "phase": "inplay",
-          "inplay_fi": "206656018"
-        },
-        {
-          "fixture_id": "206622613",
-          "group_id": "421",
-          "group_name": "Match Goals",
-          "sel_id": "763853103",
-          "label": "Under",
-          "handicap": "9.5",
-          "side": "Under",
-          "line": "9.5",
-          "odds_dec": 1.7272727272727273,
-          "odds_frac": "8/11",
-          "ts": "2026-12-22T01:18:41.615989328Z",
-          "phase": "inplay",
-          "inplay_fi": "206656018"
-        }
-      ],
-      "market_count": 19,
-      "polled_at": "2026-12-22T01:18:41.616862765Z",
-      "refresh_s": 20,
-      "polled_age_s": 6,
-      "group_status": {
-        "10115": {
-          "polled_at": "2026-12-22T01:18:41.616733785Z"
-        },
-        "12": {
-          "polled_at": "2026-12-22T01:18:30.791909996Z"
-        },
-        "15": {
-          "polled_at": "2026-12-22T01:18:41.616862765Z"
-        },
-        "1777": {
-          "polled_at": "2026-12-22T01:18:41.616776254Z"
-        },
-        "190957": {
-          "polled_at": "2026-12-22T01:18:30.791958677Z"
-        },
-        "421": {
-          "polled_at": "2026-12-22T01:18:41.616768149Z"
-        }
-      }
-    },
-    {
-      "id": "206641141",
-      "home": "Arsenal (ODYSSEY)",
-      "away": "Man City (MARS)",
-      "league": "Esoccer H2H GG League - 8 mins play",
-      "region": "Esoccer",
-      "in_play": true,
-      "inplay_nav_id": "151427702452C1",
-      "inplay_fi": "206656019",
-      "entry_tab": "1",
-      "score": "0-1",
-      "clock": {
-        "min": 2,
-        "sec": 1,
-        "ticking": true,
-        "ref": "2026-12-22T01:18:27Z"
-      },
-      "last_live_seen": "2026-12-22T01:18:27.93492051Z",
-      "virtual": true,
-      "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
-      "discovery_source": "prematch-list",
-      "kickoff_utc": "2026-12-22T01:16:00Z",
-      "quotes": [
-        {
-          "fixture_id": "206641141",
-          "group_id": "10115",
-          "group_name": "Double Chance",
-          "sel_id": "763853605",
-          "label": "Arsenal (ODYSSEY) or Draw",
-          "n2": "1X",
-          "odds_dec": 1.4,
-          "odds_frac": "2/5",
-          "ts": "2026-12-22T01:18:38.459107648Z",
-          "phase": "inplay",
-          "inplay_fi": "206656019"
-        },
-        {
-          "fixture_id": "206641141",
-          "group_id": "10115",
-          "group_name": "Double Chance",
-          "sel_id": "763853606",
-          "label": "Man City (MARS) or Draw",
-          "n2": "X2",
-          "odds_dec": 1.2857142857142856,
-          "odds_frac": "2/7",
-          "ts": "2026-12-22T01:18:38.459107648Z",
-          "phase": "inplay",
-          "inplay_fi": "206656019"
-        },
-        {
-          "fixture_id": "206641141",
-          "group_id": "10115",
-          "group_name": "Double Chance",
-          "sel_id": "763853607",
-          "label": "Arsenal (ODYSSEY) or Man City (MARS)",
-          "n2": "12",
-          "odds_dec": 1.4,
-          "odds_frac": "2/5",
-          "ts": "2026-12-22T01:18:38.459107648Z",
-          "phase": "inplay",
-          "inplay_fi": "206656019"
-        },
-        {
-          "fixture_id": "206641141",
-          "group_id": "12",
-          "group_name": "Asian Handicap (1-1)",
-          "period": "1-1",
-          "market_key": "12|1-1",
-          "sel_id": "764118502",
-          "label": "0.0",
-          "handicap": "0",
-          "side": "Arsenal (ODYSSEY)",
-          "line": "0",
-          "odds_dec": 2,
-          "odds_frac": "1/1",
-          "ts": "2026-12-22T01:18:38.459107648Z",
-          "phase": "inplay",
-          "inplay_fi": "206656019"
-        },
-        {
-          "fixture_id": "206641141",
-          "group_id": "12",
-          "group_name": "Asian Handicap (1-1)",
-          "period": "1-1",
-          "market_key": "12|1-1",
-          "sel_id": "764118513",
-          "label": "0.0",
-          "handicap": "0",
-          "side": "Man City (MARS)",
-          "line": "0",
-          "odds_dec": 1.7,
-          "odds_frac": "7/10",
-          "ts": "2026-12-22T01:18:38.459107648Z",
-          "phase": "inplay",
-          "inplay_fi": "206656019"
-        },
-        {
-          "fixture_id": "206641141",
-          "group_id": "15",
-          "group_name": "Goal Line (1-1)",
-          "period": "1-1",
-          "market_key": "15|1-1",
-          "sel_id": "764118509",
-          "label": "Over",
-          "handicap": "3.5",
-          "side": "Over",
-          "line": "3.5",
-          "odds_dec": 1.85,
-          "odds_frac": "17/20",
-          "ts": "2026-12-22T01:18:38.459107648Z",
-          "phase": "inplay",
-          "inplay_fi": "206656019"
-        },
-        {
-          "fixture_id": "206641141",
-          "group_id": "15",
-          "group_name": "Goal Line (1-1)",
-          "period": "1-1",
-          "market_key": "15|1-1",
-          "sel_id": "764118512",
-          "label": "Under",
-          "handicap": "3.5",
-          "side": "Under",
-          "line": "3.5",
-          "odds_dec": 1.85,
-          "odds_frac": "17/20",
-          "ts": "2026-12-22T01:18:38.459107648Z",
-          "phase": "inplay",
-          "inplay_fi": "206656019"
-        },
-        {
-          "fixture_id": "206641141",
-          "group_id": "1777",
-          "group_name": "Fulltime Result",
-          "sel_id": "763853584",
-          "label": "Arsenal (ODYSSEY)",
-          "n2": "1",
-          "odds_dec": 3.1,
-          "odds_frac": "21/10",
-          "ts": "2026-12-22T01:18:38.459107648Z",
-          "phase": "inplay",
-          "inplay_fi": "206656019"
-        },
-        {
-          "fixture_id": "206641141",
-          "group_id": "1777",
-          "group_name": "Fulltime Result",
-          "sel_id": "763853585",
-          "label": "Draw",
-          "n2": "X",
-          "odds_dec": 2.5,
-          "odds_frac": "6/4",
-          "ts": "2026-12-22T01:18:38.459107648Z",
-          "phase": "inplay",
-          "inplay_fi": "206656019"
-        },
-        {
-          "fixture_id": "206641141",
-          "group_id": "1777",
-          "group_name": "Fulltime Result",
-          "sel_id": "763853586",
-          "label": "Man City (MARS)",
-          "n2": "2",
-          "odds_dec": 2.6,
-          "odds_frac": "8/5",
-          "ts": "2026-12-22T01:18:38.459107648Z",
-          "phase": "inplay",
-          "inplay_fi": "206656019"
-        },
-        {
-          "fixture_id": "206641141",
-          "group_id": "190957",
-          "group_name": "Handicap 2-Way",
-          "market_id": "178006",
-          "sel_id": "763854156",
-          "label": "+0.5",
-          "handicap": "+0.5",
-          "side": "Arsenal (ODYSSEY)",
-          "line": "+0.5",
-          "odds_dec": 1.4,
-          "odds_frac": "2/5",
-          "ts": "2026-12-22T01:18:38.459107648Z",
-          "phase": "inplay",
-          "inplay_fi": "206656019"
-        },
-        {
-          "fixture_id": "206641141",
-          "group_id": "190957",
-          "group_name": "Handicap 2-Way",
-          "market_id": "178006",
-          "sel_id": "763854160",
-          "label": "-0.5",
-          "handicap": "-0.5",
-          "side": "Man City (MARS)",
-          "line": "-0.5",
-          "odds_dec": 2.6,
-          "odds_frac": "8/5",
-          "ts": "2026-12-22T01:18:38.459107648Z",
-          "phase": "inplay",
-          "inplay_fi": "206656019"
-        },
-        {
-          "fixture_id": "206641141",
-          "group_id": "421",
-          "group_name": "Match Goals",
-          "sel_id": "763853587",
-          "label": "Over",
-          "handicap": "3.5",
-          "side": "Over",
-          "line": "3.5",
-          "odds_dec": 1.8333333333333335,
-          "odds_frac": "5/6",
-          "ts": "2026-12-22T01:18:38.459107648Z",
-          "phase": "inplay",
-          "inplay_fi": "206656019"
-        },
-        {
-          "fixture_id": "206641141",
-          "group_id": "421",
-          "group_name": "Match Goals",
-          "sel_id": "763853588",
-          "label": "Under",
-          "handicap": "3.5",
-          "side": "Under",
-          "line": "3.5",
-          "odds_dec": 1.8333333333333335,
-          "odds_frac": "5/6",
-          "ts": "2026-12-22T01:18:38.459107648Z",
-          "phase": "inplay",
-          "inplay_fi": "206656019"
-        }
-      ],
-      "market_count": 19,
-      "polled_at": "2026-12-22T01:18:46.125699712Z",
-      "refresh_s": 20,
-      "polled_age_s": 1,
-      "group_status": {
-        "10115": {
-          "polled_at": "2026-12-22T01:18:38.46138533Z"
-        },
-        "12": {
-          "polled_at": "2026-12-22T01:18:38.46169653Z"
-        },
-        "15": {
-          "polled_at": "2026-12-22T01:18:38.461670692Z"
-        },
-        "1777": {
-          "polled_at": "2026-12-22T01:18:38.461254196Z"
-        },
-        "190957": {
-          "polled_at": "2026-12-22T01:18:38.461609728Z"
-        },
-        "421": {
-          "polled_at": "2026-12-22T01:18:38.46150349Z"
-        }
-      }
+      "polled_age_s": 5
     },
     {
       "id": "206624444",
@@ -1997,187 +225,367 @@
       "away": "Brazil (FORCE)",
       "league": "Esoccer H2H GG League - 8 mins play",
       "region": "Esoccer",
-      "in_play": false,
+      "in_play": true,
+      "inplay_nav_id": "151427704002C1",
+      "inplay_fi": "206656190",
       "entry_tab": "1",
-      "last_live_seen": "0001-01-01T00:00:00Z",
+      "score": "0-1",
+      "clock": {
+        "min": 3,
+        "sec": 54,
+        "ticking": true,
+        "ref": "2026-12-22T01:27:45Z"
+      },
+      "last_live_seen": "2026-12-22T01:27:46.891228406Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:23:00Z",
       "quotes": [
         {
           "fixture_id": "206624444",
-          "group_id": "10114",
+          "group_id": "10115",
           "group_name": "Double Chance",
-          "market_id": "10114",
-          "sel_id": "759348044",
-          "label": "Draw or Brazil (FORCE)",
-          "n2": "X2",
-          "odds_dec": 1.7,
-          "odds_frac": "7/10",
-          "ts": "2026-12-22T01:09:42.861676007Z"
-        },
-        {
-          "fixture_id": "206624444",
-          "group_id": "10114",
-          "group_name": "Double Chance",
-          "market_id": "10114",
-          "sel_id": "759348049",
-          "label": "Argentina (CASTLE) or Brazil (FORCE)",
-          "n2": "12",
-          "odds_dec": 1.1666666666666667,
-          "odds_frac": "1/6",
-          "ts": "2026-12-22T01:09:42.861676007Z"
-        },
-        {
-          "fixture_id": "206624444",
-          "group_id": "10114",
-          "group_name": "Double Chance",
-          "market_id": "10114",
-          "sel_id": "759348051",
+          "sel_id": "763878504",
           "label": "Argentina (CASTLE) or Draw",
           "n2": "1X",
-          "odds_dec": 1.3636363636363638,
-          "odds_frac": "4/11",
-          "ts": "2026-12-22T01:09:42.861676007Z"
+          "odds_dec": 2.25,
+          "odds_frac": "5/4",
+          "ts": "2026-12-22T01:27:41.298216917Z",
+          "phase": "inplay",
+          "inplay_fi": "206656190"
         },
         {
           "fixture_id": "206624444",
-          "group_id": "10143",
-          "group_name": "Goal Line",
-          "market_id": "10143",
-          "sel_id": "758366338",
-          "handicap": "3.25",
-          "side": "Over",
-          "line": "3.0, 3.5",
-          "odds_dec": 1.875,
-          "odds_frac": "7/8",
-          "ts": "2026-12-22T00:27:26.308705054Z"
+          "group_id": "10115",
+          "group_name": "Double Chance",
+          "sel_id": "763878505",
+          "label": "Brazil (FORCE) or Draw",
+          "n2": "X2",
+          "odds_dec": 1.1,
+          "odds_frac": "1/10",
+          "ts": "2026-12-22T01:27:41.298216917Z",
+          "phase": "inplay",
+          "inplay_fi": "206656190"
         },
         {
           "fixture_id": "206624444",
-          "group_id": "10143",
-          "group_name": "Goal Line",
-          "market_id": "10143",
-          "sel_id": "758366340",
-          "handicap": "3.25",
-          "side": "Under",
-          "line": "3.0, 3.5",
-          "odds_dec": 1.825,
-          "odds_frac": "33/40",
-          "ts": "2026-12-22T00:27:26.301983068Z"
+          "group_id": "10115",
+          "group_name": "Double Chance",
+          "sel_id": "763878506",
+          "label": "Argentina (CASTLE) or Brazil (FORCE)",
+          "n2": "12",
+          "odds_dec": 1.2,
+          "odds_frac": "1/5",
+          "ts": "2026-12-22T01:27:41.298216917Z",
+          "phase": "inplay",
+          "inplay_fi": "206656190"
         },
         {
           "fixture_id": "206624444",
-          "group_id": "40",
-          "group_name": "Full Time Result",
-          "market_id": "40",
-          "sel_id": "758366326",
-          "label": "Argentina (CASTLE)",
-          "n2": "1",
-          "odds_dec": 2,
-          "odds_frac": "1/1",
-          "ts": "2026-12-22T01:17:28.007407778Z"
+          "group_id": "10565",
+          "group_name": "Both Teams to Score",
+          "sel_id": "763878580",
+          "label": "Yes",
+          "odds_dec": 1.48,
+          "odds_frac": "12/25",
+          "ts": "2026-12-22T01:27:41.298216917Z",
+          "phase": "inplay",
+          "inplay_fi": "206656190"
         },
         {
           "fixture_id": "206624444",
-          "group_id": "40",
-          "group_name": "Full Time Result",
-          "market_id": "40",
-          "sel_id": "758366327",
-          "label": "Draw",
-          "n2": "X",
-          "odds_dec": 4.1,
-          "odds_frac": "31/10",
-          "ts": "2026-12-22T00:27:08.949743277Z"
+          "group_id": "10565",
+          "group_name": "Both Teams to Score",
+          "sel_id": "763878581",
+          "label": "No",
+          "odds_dec": 2.4,
+          "odds_frac": "7/5",
+          "ts": "2026-12-22T01:27:41.298216917Z",
+          "phase": "inplay",
+          "inplay_fi": "206656190"
         },
         {
           "fixture_id": "206624444",
-          "group_id": "40",
-          "group_name": "Full Time Result",
-          "market_id": "40",
-          "sel_id": "758366328",
-          "label": "Brazil (FORCE)",
-          "n2": "2",
-          "odds_dec": 2.7,
-          "odds_frac": "17/10",
-          "ts": "2026-12-22T01:17:28.007407778Z"
-        },
-        {
-          "fixture_id": "206624444",
-          "group_id": "938",
-          "group_name": "Asian Handicap",
-          "market_id": "938",
-          "sel_id": "758366334",
-          "label": "0.0, -0.5",
+          "group_id": "12",
+          "group_name": "Asian Handicap (0-1)",
+          "period": "0-1",
+          "market_key": "12|0-1",
+          "market_id": "10147",
+          "sel_id": "764151224",
+          "label": "0.0,-0.5",
           "handicap": "-0.25",
           "side": "Argentina (CASTLE)",
           "line": "-0.25",
-          "odds_dec": 1.825,
-          "odds_frac": "33/40",
-          "ts": "2026-12-22T01:17:26.654594542Z"
+          "odds_dec": 1.975,
+          "odds_frac": "39/40",
+          "ts": "2026-12-22T01:27:41.298216917Z",
+          "phase": "inplay",
+          "inplay_fi": "206656190"
         },
         {
           "fixture_id": "206624444",
-          "group_id": "938",
-          "group_name": "Asian Handicap",
-          "market_id": "938",
-          "sel_id": "758366336",
-          "label": "0.0, +0.5",
-          "handicap": "0.25",
+          "group_id": "12",
+          "group_name": "Asian Handicap (0-1)",
+          "period": "0-1",
+          "market_key": "12|0-1",
+          "market_id": "10147",
+          "sel_id": "764151235",
+          "label": "0.0,+0.5",
+          "handicap": "+0.25",
           "side": "Brazil (FORCE)",
-          "line": "0.25",
-          "odds_dec": 1.875,
-          "odds_frac": "7/8",
-          "ts": "2026-12-22T01:17:26.654594542Z"
+          "line": "+0.25",
+          "odds_dec": 1.725,
+          "odds_frac": "29/40",
+          "ts": "2026-12-22T01:27:41.298216917Z",
+          "phase": "inplay",
+          "inplay_fi": "206656190"
         },
         {
           "fixture_id": "206624444",
-          "group_id": "981",
-          "group_name": "Goals Over/Under",
-          "market_id": "981",
-          "sel_id": "758366329",
+          "group_id": "15",
+          "group_name": "Goal Line (0-1)",
+          "period": "0-1",
+          "market_key": "15|0-1",
+          "market_id": "10148",
+          "sel_id": "764164391",
+          "label": "Over",
+          "handicap": "2.75",
+          "side": "Over",
+          "line": "2.5,3.0",
+          "odds_dec": 1.95,
+          "odds_frac": "19/20",
+          "ts": "2026-12-22T01:27:41.298216917Z",
+          "phase": "inplay",
+          "inplay_fi": "206656190"
+        },
+        {
+          "fixture_id": "206624444",
+          "group_id": "15",
+          "group_name": "Goal Line (0-1)",
+          "period": "0-1",
+          "market_key": "15|0-1",
+          "market_id": "10148",
+          "sel_id": "764164394",
+          "label": "Under",
+          "handicap": "2.75",
+          "side": "Under",
+          "line": "2.5,3.0",
+          "odds_dec": 1.75,
+          "odds_frac": "3/4",
+          "ts": "2026-12-22T01:27:41.298216917Z",
+          "phase": "inplay",
+          "inplay_fi": "206656190"
+        },
+        {
+          "fixture_id": "206624444",
+          "group_id": "1777",
+          "group_name": "Fulltime Result",
+          "sel_id": "763878484",
+          "label": "Argentina (CASTLE)",
+          "n2": "1",
+          "odds_dec": 5.5,
+          "odds_frac": "9/2",
+          "ts": "2026-12-22T01:27:41.298216917Z",
+          "phase": "inplay",
+          "inplay_fi": "206656190"
+        },
+        {
+          "fixture_id": "206624444",
+          "group_id": "1777",
+          "group_name": "Fulltime Result",
+          "sel_id": "763878485",
+          "label": "Draw",
+          "n2": "X",
+          "odds_dec": 3.6,
+          "odds_frac": "13/5",
+          "ts": "2026-12-22T01:27:41.298216917Z",
+          "phase": "inplay",
+          "inplay_fi": "206656190"
+        },
+        {
+          "fixture_id": "206624444",
+          "group_id": "1777",
+          "group_name": "Fulltime Result",
+          "sel_id": "763878486",
+          "label": "Brazil (FORCE)",
+          "n2": "2",
+          "odds_dec": 1.5333333333333332,
+          "odds_frac": "8/15",
+          "ts": "2026-12-22T01:27:41.298216917Z",
+          "phase": "inplay",
+          "inplay_fi": "206656190"
+        },
+        {
+          "fixture_id": "206624444",
+          "group_id": "190957",
+          "group_name": "Handicap 2-Way",
+          "market_id": "178006",
+          "sel_id": "763878837",
+          "label": "+0.5",
+          "handicap": "+0.5",
+          "side": "Argentina (CASTLE)",
+          "line": "+0.5",
+          "odds_dec": 2.25,
+          "odds_frac": "5/4",
+          "ts": "2026-12-22T01:27:41.298216917Z",
+          "phase": "inplay",
+          "inplay_fi": "206656190"
+        },
+        {
+          "fixture_id": "206624444",
+          "group_id": "190957",
+          "group_name": "Handicap 2-Way",
+          "market_id": "178006",
+          "sel_id": "763878838",
+          "label": "-0.5",
+          "handicap": "-0.5",
+          "side": "Brazil (FORCE)",
+          "line": "-0.5",
+          "odds_dec": 1.5333333333333332,
+          "odds_frac": "8/15",
+          "ts": "2026-12-22T01:27:41.298216917Z",
+          "phase": "inplay",
+          "inplay_fi": "206656190"
+        },
+        {
+          "fixture_id": "206624444",
+          "group_id": "421",
+          "group_name": "Match Goals",
+          "sel_id": "763878487",
+          "label": "Over",
           "handicap": "2.5",
           "side": "Over",
           "line": "2.5",
-          "odds_dec": 1.4166666666666667,
-          "odds_frac": "5/12",
-          "ts": "2026-12-22T00:27:09.501105304Z"
+          "odds_dec": 1.7272727272727273,
+          "odds_frac": "8/11",
+          "ts": "2026-12-22T01:27:41.298216917Z",
+          "phase": "inplay",
+          "inplay_fi": "206656190"
         },
         {
           "fixture_id": "206624444",
-          "group_id": "981",
-          "group_name": "Goals Over/Under",
-          "market_id": "981",
-          "sel_id": "758366331",
+          "group_id": "421",
+          "group_name": "Match Goals",
+          "sel_id": "763878488",
+          "label": "Under",
           "handicap": "2.5",
           "side": "Under",
           "line": "2.5",
-          "odds_dec": 2.6,
-          "odds_frac": "8/5",
-          "ts": "2026-12-22T00:27:09.501105304Z"
+          "odds_dec": 1.95,
+          "odds_frac": "19/20",
+          "ts": "2026-12-22T01:27:41.298216917Z",
+          "phase": "inplay",
+          "inplay_fi": "206656190"
+        },
+        {
+          "fixture_id": "206624444",
+          "group_id": "50461",
+          "group_name": "Match Result/Both Teams To Score",
+          "sel_id": "206624444-50461-4",
+          "side": "No",
+          "line": "Argentina (CASTLE)",
+          "odds_dec": 0,
+          "suspended": true,
+          "ts": "2026-12-22T01:24:43.176369884Z",
+          "phase": "inplay",
+          "inplay_fi": "206656190"
+        },
+        {
+          "fixture_id": "206624444",
+          "group_id": "50461",
+          "group_name": "Match Result/Both Teams To Score",
+          "sel_id": "206624444-50461-6",
+          "side": "No",
+          "line": "Draw",
+          "odds_dec": 0,
+          "suspended": true,
+          "ts": "2026-12-22T01:24:43.176369884Z",
+          "phase": "inplay",
+          "inplay_fi": "206656190"
+        },
+        {
+          "fixture_id": "206624444",
+          "group_id": "50461",
+          "group_name": "Match Result/Both Teams To Score",
+          "sel_id": "763878665",
+          "side": "Yes",
+          "line": "Argentina (CASTLE)",
+          "odds_dec": 5.5,
+          "odds_frac": "9/2",
+          "ts": "2026-12-22T01:27:41.298216917Z",
+          "phase": "inplay",
+          "inplay_fi": "206656190"
+        },
+        {
+          "fixture_id": "206624444",
+          "group_id": "50461",
+          "group_name": "Match Result/Both Teams To Score",
+          "sel_id": "763878667",
+          "side": "Yes",
+          "line": "Brazil (FORCE)",
+          "odds_dec": 3.6,
+          "odds_frac": "13/5",
+          "ts": "2026-12-22T01:27:41.298216917Z",
+          "phase": "inplay",
+          "inplay_fi": "206656190"
+        },
+        {
+          "fixture_id": "206624444",
+          "group_id": "50461",
+          "group_name": "Match Result/Both Teams To Score",
+          "sel_id": "763878668",
+          "side": "No",
+          "line": "Brazil (FORCE)",
+          "odds_dec": 2.4,
+          "odds_frac": "7/5",
+          "ts": "2026-12-22T01:27:41.298216917Z",
+          "phase": "inplay",
+          "inplay_fi": "206656190"
+        },
+        {
+          "fixture_id": "206624444",
+          "group_id": "50461",
+          "group_name": "Match Result/Both Teams To Score",
+          "sel_id": "763878669",
+          "side": "Yes",
+          "line": "Draw",
+          "odds_dec": 3.6,
+          "odds_frac": "13/5",
+          "ts": "2026-12-22T01:27:41.298216917Z",
+          "phase": "inplay",
+          "inplay_fi": "206656190"
         }
       ],
-      "market_count": 9,
-      "polled_at": "2026-12-22T01:18:47.894466267Z",
-      "refresh_s": 5,
-      "polled_age_s": 0,
+      "market_count": 15,
+      "polled_at": "2026-12-22T01:27:41.303177086Z",
+      "refresh_s": 20,
+      "polled_age_s": 6,
       "group_status": {
-        "10114": {
-          "polled_at": "2026-12-22T01:18:28.074965546Z"
+        "10115": {
+          "polled_at": "2026-12-22T01:27:41.303177086Z"
         },
-        "10143": {
-          "polled_at": "2026-12-22T01:18:47.894466267Z"
+        "10565": {
+          "polled_at": "2026-12-22T01:27:41.303177086Z"
         },
-        "40": {
-          "polled_at": "2026-12-22T01:18:47.894466267Z"
+        "12": {
+          "polled_at": "2026-12-22T01:27:41.303177086Z"
         },
-        "938": {
-          "polled_at": "2026-12-22T01:18:47.894466267Z"
+        "15": {
+          "polled_at": "2026-12-22T01:27:41.303177086Z"
         },
-        "981": {
-          "polled_at": "2026-12-22T01:18:47.894466267Z"
+        "1777": {
+          "polled_at": "2026-12-22T01:27:41.303177086Z"
+        },
+        "190957": {
+          "polled_at": "2026-12-22T01:27:41.303177086Z"
+        },
+        "421": {
+          "polled_at": "2026-12-22T01:27:41.303177086Z"
+        },
+        "50461": {
+          "polled_at": "2026-12-22T01:27:41.303177086Z"
         }
       }
     },
@@ -2187,12 +595,21 @@
       "away": "Dortmund (Kavviro)",
       "league": "Esoccer Battle - 8 mins play",
       "region": "Esoccer",
-      "in_play": false,
+      "in_play": true,
+      "inplay_nav_id": "151427704972C1",
+      "inplay_fi": "206656315",
       "entry_tab": "1",
-      "last_live_seen": "0001-01-01T00:00:00Z",
+      "score": "0-1",
+      "clock": {
+        "min": 0,
+        "sec": 26,
+        "ticking": true,
+        "ref": "2026-12-22T01:27:30Z"
+      },
+      "last_live_seen": "2026-12-22T01:27:46.891228406Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:27:00Z",
       "quotes": [
@@ -2204,9 +621,9 @@
           "sel_id": "759350103",
           "label": "Draw or Dortmund (Kavviro)",
           "n2": "X2",
-          "odds_dec": 1.25,
-          "odds_frac": "1/4",
-          "ts": "2026-12-22T01:18:08.001455228Z"
+          "odds_dec": 1.2222222222222223,
+          "odds_frac": "2/9",
+          "ts": "2026-12-22T01:18:57.612113472Z"
         },
         {
           "fixture_id": "206622616",
@@ -2216,9 +633,9 @@
           "sel_id": "759350126",
           "label": "Juventus (Nightxx) or Dortmund (Kavviro)",
           "n2": "12",
-          "odds_dec": 1.1428571428571428,
-          "odds_frac": "1/7",
-          "ts": "2026-12-22T01:18:08.001455228Z"
+          "odds_dec": 1.125,
+          "odds_frac": "1/8",
+          "ts": "2026-12-22T01:18:57.612113472Z"
         },
         {
           "fixture_id": "206622616",
@@ -2228,9 +645,9 @@
           "sel_id": "759350129",
           "label": "Juventus (Nightxx) or Draw",
           "n2": "1X",
-          "odds_dec": 1.95,
-          "odds_frac": "19/20",
-          "ts": "2026-12-22T01:18:08.001455228Z"
+          "odds_dec": 2.1,
+          "odds_frac": "11/10",
+          "ts": "2026-12-22T01:18:57.612113472Z"
         },
         {
           "fixture_id": "206622616",
@@ -2266,9 +683,9 @@
           "sel_id": "758140494",
           "label": "Juventus (Nightxx)",
           "n2": "1",
-          "odds_dec": 3.6,
-          "odds_frac": "13/5",
-          "ts": "2026-12-22T00:51:07.667813156Z"
+          "odds_dec": 3.4,
+          "odds_frac": "12/5",
+          "ts": "2026-12-22T01:27:02.227382115Z"
         },
         {
           "fixture_id": "206622616",
@@ -2278,9 +695,9 @@
           "sel_id": "758140497",
           "label": "Draw",
           "n2": "X",
-          "odds_dec": 4.5,
-          "odds_frac": "7/2",
-          "ts": "2026-12-22T00:51:07.667813156Z"
+          "odds_dec": 4.333333333333334,
+          "odds_frac": "10/3",
+          "ts": "2026-12-22T01:27:02.227382115Z"
         },
         {
           "fixture_id": "206622616",
@@ -2290,9 +707,9 @@
           "sel_id": "758140499",
           "label": "Dortmund (Kavviro)",
           "n2": "2",
-          "odds_dec": 1.65,
-          "odds_frac": "13/20",
-          "ts": "2026-12-22T00:51:07.667813156Z"
+          "odds_dec": 1.7,
+          "odds_frac": "7/10",
+          "ts": "2026-12-22T01:27:02.227382115Z"
         },
         {
           "fixture_id": "206622616",
@@ -2331,9 +748,9 @@
           "handicap": "2.5",
           "side": "Over",
           "line": "2.5",
-          "odds_dec": 1.1,
-          "odds_frac": "1/10",
-          "ts": "2026-12-22T01:18:38.534239062Z"
+          "odds_dec": 1.1111111111111112,
+          "odds_frac": "1/9",
+          "ts": "2026-12-22T01:27:02.227382115Z"
         },
         {
           "fixture_id": "206622616",
@@ -2344,30 +761,30 @@
           "handicap": "2.5",
           "side": "Under",
           "line": "2.5",
-          "odds_dec": 6,
-          "odds_frac": "5/1",
-          "ts": "2026-12-22T01:18:38.534239062Z"
+          "odds_dec": 5.75,
+          "odds_frac": "19/4",
+          "ts": "2026-12-22T01:27:02.227382115Z"
         }
       ],
       "market_count": 9,
-      "polled_at": "2026-12-22T01:18:47.705928723Z",
-      "refresh_s": 5,
-      "polled_age_s": 0,
+      "polled_at": "2026-12-22T01:27:42.530910518Z",
+      "refresh_s": 20,
+      "polled_age_s": 4,
       "group_status": {
         "10114": {
-          "polled_at": "2026-12-22T01:18:22.783970197Z"
+          "polled_at": "2026-12-22T01:27:37.696665613Z"
         },
         "10143": {
-          "polled_at": "2026-12-22T01:18:47.705928723Z"
+          "polled_at": "2026-12-22T01:27:42.530910518Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:47.705928723Z"
+          "polled_at": "2026-12-22T01:27:42.530910518Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:47.705928723Z"
+          "polled_at": "2026-12-22T01:27:42.530910518Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:47.705928723Z"
+          "polled_at": "2026-12-22T01:27:42.530910518Z"
         }
       }
     },
@@ -2377,15 +794,60 @@
       "away": "Man City (tizzy)",
       "league": "Esoccer Battle - 8 mins play",
       "region": "Esoccer",
-      "in_play": false,
+      "in_play": true,
+      "inplay_nav_id": "151427705002C1",
+      "inplay_fi": "206656318",
       "entry_tab": "1",
-      "last_live_seen": "0001-01-01T00:00:00Z",
+      "score": "0-0",
+      "clock": {
+        "min": 0,
+        "sec": 1,
+        "ticking": true,
+        "ref": "2026-12-22T01:27:08Z"
+      },
+      "last_live_seen": "2026-12-22T01:27:46.891228406Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:27:00Z",
       "quotes": [
+        {
+          "fixture_id": "206622618",
+          "group_id": "10114",
+          "group_name": "Double Chance",
+          "market_id": "10114",
+          "sel_id": "759351972",
+          "label": "Draw or Man City (tizzy)",
+          "n2": "X2",
+          "odds_dec": 1.02,
+          "odds_frac": "1/50",
+          "ts": "2026-12-22T01:18:57.602599071Z"
+        },
+        {
+          "fixture_id": "206622618",
+          "group_id": "10114",
+          "group_name": "Double Chance",
+          "market_id": "10114",
+          "sel_id": "759351980",
+          "label": "Arsenal (kkikus) or Man City (tizzy)",
+          "n2": "12",
+          "odds_dec": 1.0714285714285714,
+          "odds_frac": "1/14",
+          "ts": "2026-12-22T01:18:57.602599071Z"
+        },
+        {
+          "fixture_id": "206622618",
+          "group_id": "10114",
+          "group_name": "Double Chance",
+          "market_id": "10114",
+          "sel_id": "759351983",
+          "label": "Arsenal (kkikus) or Draw",
+          "n2": "1X",
+          "odds_dec": 4.5,
+          "odds_frac": "7/2",
+          "ts": "2026-12-22T01:18:57.602599071Z"
+        },
         {
           "fixture_id": "206622618",
           "group_id": "10143",
@@ -2420,9 +882,9 @@
           "sel_id": "758140773",
           "label": "Arsenal (kkikus)",
           "n2": "1",
-          "odds_dec": 11,
-          "odds_frac": "10/1",
-          "ts": "2026-12-22T00:47:56.145713406Z"
+          "odds_dec": 15,
+          "odds_frac": "14/1",
+          "ts": "2026-12-22T01:25:59.751388759Z"
         },
         {
           "fixture_id": "206622618",
@@ -2432,9 +894,9 @@
           "sel_id": "758140781",
           "label": "Draw",
           "n2": "X",
-          "odds_dec": 6.5,
-          "odds_frac": "11/2",
-          "ts": "2026-12-22T00:47:56.145713406Z"
+          "odds_dec": 7,
+          "odds_frac": "6/1",
+          "ts": "2026-12-22T01:25:59.751388759Z"
         },
         {
           "fixture_id": "206622618",
@@ -2444,9 +906,9 @@
           "sel_id": "758140782",
           "label": "Man City (tizzy)",
           "n2": "2",
-          "odds_dec": 1.125,
-          "odds_frac": "1/8",
-          "ts": "2026-12-22T00:47:56.145713406Z"
+          "odds_dec": 1.1428571428571428,
+          "odds_frac": "1/7",
+          "ts": "2026-12-22T01:25:59.751388759Z"
         },
         {
           "fixture_id": "206622618",
@@ -2455,12 +917,12 @@
           "market_id": "938",
           "sel_id": "758140795",
           "label": "+3.0",
-          "handicap": "3",
+          "handicap": "2.75",
           "side": "Arsenal (kkikus)",
-          "line": "3",
-          "odds_dec": 1.825,
-          "odds_frac": "33/40",
-          "ts": "2026-12-22T00:47:57.228061499Z"
+          "line": "2.75",
+          "odds_dec": 1.85,
+          "odds_frac": "17/20",
+          "ts": "2026-12-22T01:26:00.648903884Z"
         },
         {
           "fixture_id": "206622618",
@@ -2469,12 +931,12 @@
           "market_id": "938",
           "sel_id": "758140798",
           "label": "-3.0",
-          "handicap": "-3",
+          "handicap": "-2.75",
           "side": "Man City (tizzy)",
-          "line": "-3",
-          "odds_dec": 1.875,
-          "odds_frac": "7/8",
-          "ts": "2026-12-22T00:47:57.228061499Z"
+          "line": "-2.75",
+          "odds_dec": 1.85,
+          "odds_frac": "17/20",
+          "ts": "2026-12-22T01:26:00.648903884Z"
         },
         {
           "fixture_id": "206622618",
@@ -2503,22 +965,25 @@
           "ts": "2026-12-22T00:47:56.145713406Z"
         }
       ],
-      "market_count": 7,
-      "polled_at": "2026-12-22T01:18:47.650535782Z",
-      "refresh_s": 5,
-      "polled_age_s": 0,
+      "market_count": 10,
+      "polled_at": "2026-12-22T01:27:42.528217662Z",
+      "refresh_s": 20,
+      "polled_age_s": 4,
       "group_status": {
+        "10114": {
+          "polled_at": "2026-12-22T01:27:37.890296444Z"
+        },
         "10143": {
-          "polled_at": "2026-12-22T01:18:47.650535782Z"
+          "polled_at": "2026-12-22T01:27:42.528217662Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:47.650535782Z"
+          "polled_at": "2026-12-22T01:26:53.116759151Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:47.650535782Z"
+          "polled_at": "2026-12-22T01:27:42.528217662Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:47.650535782Z"
+          "polled_at": "2026-12-22T01:27:42.528217662Z"
         }
       }
     },
@@ -2528,12 +993,21 @@
       "away": "Atlanta United (EXECUTIONER)",
       "league": "Esoccer H2H GG League - 8 mins play",
       "region": "Esoccer",
-      "in_play": false,
+      "in_play": true,
+      "inplay_nav_id": "151427705122C1",
+      "inplay_fi": "206656330",
       "entry_tab": "1",
-      "last_live_seen": "0001-01-01T00:00:00Z",
+      "score": "0-0",
+      "clock": {
+        "min": 0,
+        "sec": 15,
+        "ticking": true,
+        "ref": "2026-12-22T01:27:46Z"
+      },
+      "last_live_seen": "2026-12-22T01:27:46.891228406Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:27:00Z",
       "quotes": [
@@ -2546,9 +1020,9 @@
           "handicap": "2.25",
           "side": "Over",
           "line": "2.0, 2.5",
-          "odds_dec": 1.8,
-          "odds_frac": "4/5",
-          "ts": "2026-12-22T01:06:25.859004567Z"
+          "odds_dec": 1.85,
+          "odds_frac": "17/20",
+          "ts": "2026-12-22T01:21:56.632019063Z"
         },
         {
           "fixture_id": "206647181",
@@ -2559,9 +1033,9 @@
           "handicap": "2.25",
           "side": "Under",
           "line": "2.0, 2.5",
-          "odds_dec": 1.9,
-          "odds_frac": "9/10",
-          "ts": "2026-12-22T01:06:25.859004567Z"
+          "odds_dec": 1.85,
+          "odds_frac": "17/20",
+          "ts": "2026-12-22T01:21:56.632019063Z"
         },
         {
           "fixture_id": "206647181",
@@ -2571,9 +1045,9 @@
           "sel_id": "762619873",
           "label": "LA Galaxy (DIRECTOR)",
           "n2": "1",
-          "odds_dec": 2.45,
-          "odds_frac": "29/20",
-          "ts": "2026-12-22T01:06:28.114005966Z"
+          "odds_dec": 2.5,
+          "odds_frac": "6/4",
+          "ts": "2026-12-22T01:27:03.039574916Z"
         },
         {
           "fixture_id": "206647181",
@@ -2583,9 +1057,9 @@
           "sel_id": "762619876",
           "label": "Draw",
           "n2": "X",
-          "odds_dec": 3.25,
-          "odds_frac": "9/4",
-          "ts": "2026-12-22T01:06:28.114005966Z"
+          "odds_dec": 3.2,
+          "odds_frac": "11/5",
+          "ts": "2026-12-22T01:21:57.555540095Z"
         },
         {
           "fixture_id": "206647181",
@@ -2595,9 +1069,9 @@
           "sel_id": "762619878",
           "label": "Atlanta United (EXECUTIONER)",
           "n2": "2",
-          "odds_dec": 2.55,
-          "odds_frac": "31/20",
-          "ts": "2026-12-22T01:06:28.114005966Z"
+          "odds_dec": 2.5,
+          "odds_frac": "6/4",
+          "ts": "2026-12-22T01:27:03.039574916Z"
         },
         {
           "fixture_id": "206647181",
@@ -2638,7 +1112,7 @@
           "line": "2.5",
           "odds_dec": 2.1,
           "odds_frac": "11/10",
-          "ts": "2026-12-22T01:18:03.040048383Z"
+          "ts": "2026-12-22T01:23:03.035778232Z"
         },
         {
           "fixture_id": "206647181",
@@ -2651,25 +1125,25 @@
           "line": "2.5",
           "odds_dec": 1.6153846153846154,
           "odds_frac": "8/13",
-          "ts": "2026-12-22T01:18:03.040048383Z"
+          "ts": "2026-12-22T01:23:03.035778232Z"
         }
       ],
       "market_count": 8,
-      "polled_at": "2026-12-22T01:18:43.311537432Z",
-      "refresh_s": 5,
+      "polled_at": "2026-12-22T01:27:43.301893625Z",
+      "refresh_s": 20,
       "polled_age_s": 4,
       "group_status": {
         "10143": {
-          "polled_at": "2026-12-22T01:18:43.311537432Z"
+          "polled_at": "2026-12-22T01:27:43.301893625Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:43.311537432Z"
+          "polled_at": "2026-12-22T01:27:43.301893625Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:43.311537432Z"
+          "polled_at": "2026-12-22T01:27:43.301893625Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:43.311537432Z"
+          "polled_at": "2026-12-22T01:27:43.301893625Z"
         }
       }
     },
@@ -2684,10 +1158,46 @@
       "last_live_seen": "0001-01-01T00:00:00Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:30:00Z",
       "quotes": [
+        {
+          "fixture_id": "206617766",
+          "group_id": "10114",
+          "group_name": "Double Chance",
+          "market_id": "10114",
+          "sel_id": "757692419",
+          "label": "Draw or Dortmund (Dante)",
+          "n2": "X2",
+          "odds_dec": 2.15,
+          "odds_frac": "23/20",
+          "ts": "2026-12-22T01:25:51.919600574Z"
+        },
+        {
+          "fixture_id": "206617766",
+          "group_id": "10114",
+          "group_name": "Double Chance",
+          "market_id": "10114",
+          "sel_id": "757692421",
+          "label": "Man City (Bond) or Dortmund (Dante)",
+          "n2": "12",
+          "odds_dec": 1.1111111111111112,
+          "odds_frac": "1/9",
+          "ts": "2026-12-22T01:25:51.919600574Z"
+        },
+        {
+          "fixture_id": "206617766",
+          "group_id": "10114",
+          "group_name": "Double Chance",
+          "market_id": "10114",
+          "sel_id": "757692422",
+          "label": "Man City (Bond) or Draw",
+          "n2": "1X",
+          "odds_dec": 1.2222222222222223,
+          "odds_frac": "2/9",
+          "ts": "2026-12-22T01:25:51.919600574Z"
+        },
         {
           "fixture_id": "206617766",
           "group_id": "10143",
@@ -2789,7 +1299,7 @@
           "line": "2.5",
           "odds_dec": 1.0625,
           "odds_frac": "1/16",
-          "ts": "2026-12-22T01:18:27.516053424Z"
+          "ts": "2026-12-22T01:25:36.042330127Z"
         },
         {
           "fixture_id": "206617766",
@@ -2802,25 +1312,28 @@
           "line": "2.5",
           "odds_dec": 7.5,
           "odds_frac": "13/2",
-          "ts": "2026-12-22T01:18:27.516053424Z"
+          "ts": "2026-12-22T01:25:36.042330127Z"
         }
       ],
-      "market_count": 7,
-      "polled_at": "2026-12-22T01:18:46.780026426Z",
+      "market_count": 8,
+      "polled_at": "2026-12-22T01:27:46.823151181Z",
       "refresh_s": 5,
-      "polled_age_s": 1,
+      "polled_age_s": 0,
       "group_status": {
+        "10114": {
+          "polled_at": "2026-12-22T01:27:27.481457663Z"
+        },
         "10143": {
-          "polled_at": "2026-12-22T01:18:46.780026426Z"
+          "polled_at": "2026-12-22T01:27:46.823151181Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:46.780026426Z"
+          "polled_at": "2026-12-22T01:27:46.823151181Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:46.780026426Z"
+          "polled_at": "2026-12-22T01:27:46.823151181Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:46.780026426Z"
+          "polled_at": "2026-12-22T01:27:46.823151181Z"
         }
       }
     },
@@ -2835,7 +1348,7 @@
       "last_live_seen": "0001-01-01T00:00:00Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:30:00Z",
       "quotes": [
@@ -2953,25 +1466,25 @@
           "line": "2.5",
           "odds_dec": 9.5,
           "odds_frac": "17/2",
-          "ts": "2026-12-22T01:16:01.529086651Z"
+          "ts": "2026-12-22T01:25:41.689385944Z"
         }
       ],
       "market_count": 7,
-      "polled_at": "2026-12-22T01:18:46.80006075Z",
+      "polled_at": "2026-12-22T01:27:46.821667347Z",
       "refresh_s": 5,
-      "polled_age_s": 1,
+      "polled_age_s": 0,
       "group_status": {
         "10143": {
-          "polled_at": "2026-12-22T01:18:46.80006075Z"
+          "polled_at": "2026-12-22T01:27:46.821667347Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:46.80006075Z"
+          "polled_at": "2026-12-22T01:27:46.821667347Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:46.80006075Z"
+          "polled_at": "2026-12-22T01:27:46.821667347Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:46.80006075Z"
+          "polled_at": "2026-12-22T01:27:46.821667347Z"
         }
       }
     },
@@ -2986,7 +1499,7 @@
       "last_live_seen": "0001-01-01T00:00:00Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:31:00Z",
       "quotes": [
@@ -2999,9 +1512,9 @@
           "handicap": "2.25",
           "side": "Over",
           "line": "2.0, 2.5",
-          "odds_dec": 1.9,
-          "odds_frac": "9/10",
-          "ts": "2026-12-22T00:55:06.599848961Z"
+          "odds_dec": 1.875,
+          "odds_frac": "7/8",
+          "ts": "2026-12-22T01:25:52.169672627Z"
         },
         {
           "fixture_id": "206641144",
@@ -3012,9 +1525,9 @@
           "handicap": "2.25",
           "side": "Under",
           "line": "2.0, 2.5",
-          "odds_dec": 1.8,
-          "odds_frac": "4/5",
-          "ts": "2026-12-22T00:55:06.599848961Z"
+          "odds_dec": 1.825,
+          "odds_frac": "33/40",
+          "ts": "2026-12-22T01:25:52.169672627Z"
         },
         {
           "fixture_id": "206641144",
@@ -3091,7 +1604,7 @@
           "line": "2.5",
           "odds_dec": 2.15,
           "odds_frac": "23/20",
-          "ts": "2026-12-22T01:18:01.538293802Z"
+          "ts": "2026-12-22T01:23:18.007831989Z"
         },
         {
           "fixture_id": "206641144",
@@ -3104,25 +1617,25 @@
           "line": "2.5",
           "odds_dec": 1.6,
           "odds_frac": "6/10",
-          "ts": "2026-12-22T01:18:01.538293802Z"
+          "ts": "2026-12-22T01:23:18.007831989Z"
         }
       ],
       "market_count": 7,
-      "polled_at": "2026-12-22T01:18:43.240232295Z",
+      "polled_at": "2026-12-22T01:27:43.80150537Z",
       "refresh_s": 5,
-      "polled_age_s": 4,
+      "polled_age_s": 3,
       "group_status": {
         "10143": {
-          "polled_at": "2026-12-22T01:18:38.270533285Z"
+          "polled_at": "2026-12-22T01:27:43.80150537Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:43.240232295Z"
+          "polled_at": "2026-12-22T01:27:43.80150537Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:38.270533285Z"
+          "polled_at": "2026-12-22T01:27:43.80150537Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:43.240232295Z"
+          "polled_at": "2026-12-22T01:27:43.80150537Z"
         }
       }
     },
@@ -3137,7 +1650,7 @@
       "last_live_seen": "0001-01-01T00:00:00Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:38:00Z",
       "quotes": [
@@ -3242,7 +1755,7 @@
           "line": "2.5",
           "odds_dec": 1.8695652173913042,
           "odds_frac": "20/23",
-          "ts": "2026-12-22T01:15:14.511201678Z"
+          "ts": "2026-12-22T01:24:50.528502933Z"
         },
         {
           "fixture_id": "206624456",
@@ -3255,25 +1768,25 @@
           "line": "2.5",
           "odds_dec": 1.8,
           "odds_frac": "4/5",
-          "ts": "2026-12-22T01:15:14.511201678Z"
+          "ts": "2026-12-22T01:24:50.528502933Z"
         }
       ],
       "market_count": 7,
-      "polled_at": "2026-12-22T01:18:42.92681994Z",
+      "polled_at": "2026-12-22T01:27:42.962824674Z",
       "refresh_s": 5,
       "polled_age_s": 4,
       "group_status": {
         "10143": {
-          "polled_at": "2026-12-22T01:18:42.92681994Z"
+          "polled_at": "2026-12-22T01:27:42.962824674Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:42.92681994Z"
+          "polled_at": "2026-12-22T01:27:42.962824674Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:42.92681994Z"
+          "polled_at": "2026-12-22T01:27:42.962824674Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:42.92681994Z"
+          "polled_at": "2026-12-22T01:27:42.962824674Z"
         }
       }
     },
@@ -3288,7 +1801,7 @@
       "last_live_seen": "0001-01-01T00:00:00Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:39:00Z",
       "quotes": [
@@ -3409,22 +1922,22 @@
           "ts": "2026-12-22T00:50:56.063140511Z"
         }
       ],
-      "market_count": 7,
-      "polled_at": "2026-12-22T01:18:47.669212458Z",
+      "market_count": 9,
+      "polled_at": "2026-12-22T01:27:42.549862245Z",
       "refresh_s": 5,
-      "polled_age_s": 0,
+      "polled_age_s": 4,
       "group_status": {
         "10143": {
-          "polled_at": "2026-12-22T01:18:47.669212458Z"
+          "polled_at": "2026-12-22T01:27:42.549862245Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:47.669212458Z"
+          "polled_at": "2026-12-22T01:27:06.422845509Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:47.669212458Z"
+          "polled_at": "2026-12-22T01:27:42.549862245Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:47.669212458Z"
+          "polled_at": "2026-12-22T01:26:43.339221859Z"
         }
       }
     },
@@ -3439,7 +1952,7 @@
       "last_live_seen": "0001-01-01T00:00:00Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:39:00Z",
       "quotes": [
@@ -3560,22 +2073,22 @@
           "ts": "2026-12-22T00:50:56.046314496Z"
         }
       ],
-      "market_count": 7,
-      "polled_at": "2026-12-22T01:18:47.688936895Z",
+      "market_count": 9,
+      "polled_at": "2026-12-22T01:27:42.75168322Z",
       "refresh_s": 5,
-      "polled_age_s": 0,
+      "polled_age_s": 4,
       "group_status": {
         "10143": {
-          "polled_at": "2026-12-22T01:18:47.688936895Z"
+          "polled_at": "2026-12-22T01:27:42.75168322Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:47.688936895Z"
+          "polled_at": "2026-12-22T01:27:42.75168322Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:47.688936895Z"
+          "polled_at": "2026-12-22T01:27:42.75168322Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:47.688936895Z"
+          "polled_at": "2026-12-22T01:27:42.75168322Z"
         }
       }
     },
@@ -3590,7 +2103,7 @@
       "last_live_seen": "0001-01-01T00:00:00Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:40:00Z",
       "quotes": [
@@ -3693,9 +2206,9 @@
           "handicap": "2.5",
           "side": "Over",
           "line": "2.5",
-          "odds_dec": 1.0625,
-          "odds_frac": "1/16",
-          "ts": "2026-12-22T00:56:56.112291759Z"
+          "odds_dec": 1.0714285714285714,
+          "odds_frac": "1/14",
+          "ts": "2026-12-22T01:24:45.036528407Z"
         },
         {
           "fixture_id": "206621716",
@@ -3706,27 +2219,27 @@
           "handicap": "2.5",
           "side": "Under",
           "line": "2.5",
-          "odds_dec": 7.5,
-          "odds_frac": "13/2",
-          "ts": "2026-12-22T00:56:56.112291759Z"
+          "odds_dec": 7,
+          "odds_frac": "6/1",
+          "ts": "2026-12-22T01:24:45.036528407Z"
         }
       ],
       "market_count": 7,
-      "polled_at": "2026-12-22T01:18:47.316901774Z",
+      "polled_at": "2026-12-22T01:27:47.253158586Z",
       "refresh_s": 5,
       "polled_age_s": 0,
       "group_status": {
         "10143": {
-          "polled_at": "2026-12-22T01:18:47.316901774Z"
+          "polled_at": "2026-12-22T01:27:47.253158586Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:47.316901774Z"
+          "polled_at": "2026-12-22T01:27:47.253158586Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:47.316901774Z"
+          "polled_at": "2026-12-22T01:27:47.253158586Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:47.316901774Z"
+          "polled_at": "2026-12-22T01:27:47.253158586Z"
         }
       }
     },
@@ -3741,7 +2254,7 @@
       "last_live_seen": "0001-01-01T00:00:00Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:40:00Z",
       "quotes": [
@@ -3863,21 +2376,21 @@
         }
       ],
       "market_count": 8,
-      "polled_at": "2026-12-22T01:18:47.292521475Z",
+      "polled_at": "2026-12-22T01:27:47.434830673Z",
       "refresh_s": 5,
       "polled_age_s": 0,
       "group_status": {
         "10143": {
-          "polled_at": "2026-12-22T01:18:47.292521475Z"
+          "polled_at": "2026-12-22T01:27:47.434830673Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:47.292521475Z"
+          "polled_at": "2026-12-22T01:27:47.434830673Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:47.292521475Z"
+          "polled_at": "2026-12-22T01:27:47.434830673Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:47.292521475Z"
+          "polled_at": "2026-12-22T01:27:47.434830673Z"
         }
       }
     },
@@ -3892,10 +2405,46 @@
       "last_live_seen": "0001-01-01T00:00:00Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:40:00Z",
       "quotes": [
+        {
+          "fixture_id": "206623039",
+          "group_id": "10114",
+          "group_name": "Double Chance",
+          "market_id": "10114",
+          "sel_id": "759405732",
+          "label": "Draw or Bayern (DangerDim77)",
+          "n2": "X2",
+          "odds_dec": 1.4444444444444444,
+          "odds_frac": "4/9",
+          "ts": "2026-12-22T01:24:47.813803555Z"
+        },
+        {
+          "fixture_id": "206623039",
+          "group_id": "10114",
+          "group_name": "Double Chance",
+          "market_id": "10114",
+          "sel_id": "759405739",
+          "label": "PSG (RossFCDK) or Bayern (DangerDim77)",
+          "n2": "12",
+          "odds_dec": 1.1111111111111112,
+          "odds_frac": "1/9",
+          "ts": "2026-12-22T01:22:07.828615073Z"
+        },
+        {
+          "fixture_id": "206623039",
+          "group_id": "10114",
+          "group_name": "Double Chance",
+          "market_id": "10114",
+          "sel_id": "759405741",
+          "label": "PSG (RossFCDK) or Draw",
+          "n2": "1X",
+          "odds_dec": 1.7,
+          "odds_frac": "7/10",
+          "ts": "2026-12-22T01:24:47.813803555Z"
+        },
         {
           "fixture_id": "206623039",
           "group_id": "10143",
@@ -4013,22 +2562,25 @@
           "ts": "2026-12-22T00:50:56.144830232Z"
         }
       ],
-      "market_count": 7,
-      "polled_at": "2026-12-22T01:18:47.763692809Z",
+      "market_count": 8,
+      "polled_at": "2026-12-22T01:27:42.732809117Z",
       "refresh_s": 5,
-      "polled_age_s": 0,
+      "polled_age_s": 4,
       "group_status": {
+        "10114": {
+          "polled_at": "2026-12-22T01:27:33.003670699Z"
+        },
         "10143": {
-          "polled_at": "2026-12-22T01:18:47.763692809Z"
+          "polled_at": "2026-12-22T01:27:42.732809117Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:47.763692809Z"
+          "polled_at": "2026-12-22T01:27:42.732809117Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:47.763692809Z"
+          "polled_at": "2026-12-22T01:27:42.732809117Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:47.763692809Z"
+          "polled_at": "2026-12-22T01:27:42.732809117Z"
         }
       }
     },
@@ -4043,7 +2595,7 @@
       "last_live_seen": "0001-01-01T00:00:00Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:40:00Z",
       "quotes": [
@@ -4201,24 +2753,24 @@
         }
       ],
       "market_count": 8,
-      "polled_at": "2026-12-22T01:18:47.811653216Z",
+      "polled_at": "2026-12-22T01:27:43.556092294Z",
       "refresh_s": 5,
-      "polled_age_s": 0,
+      "polled_age_s": 3,
       "group_status": {
         "10114": {
-          "polled_at": "2026-12-22T01:18:32.947157217Z"
+          "polled_at": "2026-12-22T01:27:43.556092294Z"
         },
         "10143": {
-          "polled_at": "2026-12-22T01:18:47.811653216Z"
+          "polled_at": "2026-12-22T01:27:43.556092294Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:47.811653216Z"
+          "polled_at": "2026-12-22T01:27:43.556092294Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:47.811653216Z"
+          "polled_at": "2026-12-22T01:27:43.556092294Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:47.811653216Z"
+          "polled_at": "2026-12-22T01:27:43.556092294Z"
         }
       }
     },
@@ -4233,7 +2785,7 @@
       "last_live_seen": "0001-01-01T00:00:00Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:42:00Z",
       "quotes": [
@@ -4338,7 +2890,7 @@
           "line": "2.5",
           "odds_dec": 2.2,
           "odds_frac": "6/5",
-          "ts": "2026-12-22T01:15:16.013113126Z"
+          "ts": "2026-12-22T01:24:52.50929062Z"
         },
         {
           "fixture_id": "206647183",
@@ -4351,25 +2903,25 @@
           "line": "2.5",
           "odds_dec": 1.5714285714285714,
           "odds_frac": "4/7",
-          "ts": "2026-12-22T01:15:16.013113126Z"
+          "ts": "2026-12-22T01:24:52.50929062Z"
         }
       ],
       "market_count": 7,
-      "polled_at": "2026-12-22T01:18:43.350565603Z",
+      "polled_at": "2026-12-22T01:27:43.536311102Z",
       "refresh_s": 5,
-      "polled_age_s": 4,
+      "polled_age_s": 3,
       "group_status": {
         "10143": {
-          "polled_at": "2026-12-22T01:18:43.350565603Z"
+          "polled_at": "2026-12-22T01:27:43.536311102Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:43.350565603Z"
+          "polled_at": "2026-12-22T01:27:43.536311102Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:43.350565603Z"
+          "polled_at": "2026-12-22T01:27:43.536311102Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:43.350565603Z"
+          "polled_at": "2026-12-22T01:27:43.536311102Z"
         }
       }
     },
@@ -4384,7 +2936,7 @@
       "last_live_seen": "0001-01-01T00:00:00Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:45:00Z",
       "quotes": [
@@ -4489,7 +3041,7 @@
           "line": "2.5",
           "odds_dec": 1.2222222222222223,
           "odds_frac": "2/9",
-          "ts": "2026-12-22T01:18:42.923589784Z"
+          "ts": "2026-12-22T01:24:22.027333763Z"
         },
         {
           "fixture_id": "206617778",
@@ -4502,25 +3054,25 @@
           "line": "2.5",
           "odds_dec": 3.75,
           "odds_frac": "11/4",
-          "ts": "2026-12-22T01:18:42.923589784Z"
+          "ts": "2026-12-22T01:24:22.027333763Z"
         }
       ],
       "market_count": 7,
-      "polled_at": "2026-12-22T01:18:46.792477566Z",
+      "polled_at": "2026-12-22T01:27:46.850148735Z",
       "refresh_s": 5,
-      "polled_age_s": 1,
+      "polled_age_s": 0,
       "group_status": {
         "10143": {
-          "polled_at": "2026-12-22T01:18:46.792477566Z"
+          "polled_at": "2026-12-22T01:27:46.850148735Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:46.792477566Z"
+          "polled_at": "2026-12-22T01:27:46.850148735Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:46.792477566Z"
+          "polled_at": "2026-12-22T01:27:46.850148735Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:46.792477566Z"
+          "polled_at": "2026-12-22T01:27:46.850148735Z"
         }
       }
     },
@@ -4535,7 +3087,7 @@
       "last_live_seen": "0001-01-01T00:00:00Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:45:00Z",
       "quotes": [
@@ -4549,7 +3101,7 @@
           "n2": "X2",
           "odds_dec": 1.5,
           "odds_frac": "1/2",
-          "ts": "2026-12-22T01:18:44.026453805Z"
+          "ts": "2026-12-22T01:24:23.522078097Z"
         },
         {
           "fixture_id": "206617781",
@@ -4573,7 +3125,7 @@
           "n2": "1X",
           "odds_dec": 1.7,
           "odds_frac": "7/10",
-          "ts": "2026-12-22T01:18:44.026453805Z"
+          "ts": "2026-12-22T01:24:23.522078097Z"
         },
         {
           "fixture_id": "206617781",
@@ -4693,24 +3245,24 @@
         }
       ],
       "market_count": 8,
-      "polled_at": "2026-12-22T01:18:41.839679214Z",
+      "polled_at": "2026-12-22T01:27:47.054489783Z",
       "refresh_s": 5,
-      "polled_age_s": 6,
+      "polled_age_s": 0,
       "group_status": {
         "10114": {
-          "polled_at": "2026-12-22T01:18:26.999685801Z"
+          "polled_at": "2026-12-22T01:27:27.116838064Z"
         },
         "10143": {
-          "polled_at": "2026-12-22T01:18:41.839679214Z"
+          "polled_at": "2026-12-22T01:27:47.054489783Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:41.839679214Z"
+          "polled_at": "2026-12-22T01:27:47.054489783Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:41.839679214Z"
+          "polled_at": "2026-12-22T01:27:47.054489783Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:41.839679214Z"
+          "polled_at": "2026-12-22T01:27:47.054489783Z"
         }
       }
     },
@@ -4725,7 +3277,7 @@
       "last_live_seen": "0001-01-01T00:00:00Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:49:00Z",
       "quotes": [
@@ -4847,21 +3399,21 @@
         }
       ],
       "market_count": 7,
-      "polled_at": "2026-12-22T01:18:47.362749847Z",
+      "polled_at": "2026-12-22T01:27:47.321722147Z",
       "refresh_s": 5,
       "polled_age_s": 0,
       "group_status": {
         "10143": {
-          "polled_at": "2026-12-22T01:18:47.362749847Z"
+          "polled_at": "2026-12-22T01:27:47.321722147Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:47.362749847Z"
+          "polled_at": "2026-12-22T01:27:47.321722147Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:47.362749847Z"
+          "polled_at": "2026-12-22T01:27:47.321722147Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:47.362749847Z"
+          "polled_at": "2026-12-22T01:27:47.321722147Z"
         }
       }
     },
@@ -4876,7 +3428,7 @@
       "last_live_seen": "0001-01-01T00:00:00Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:49:00Z",
       "quotes": [
@@ -4916,7 +3468,7 @@
           "n2": "1",
           "odds_dec": 1.3,
           "odds_frac": "3/10",
-          "ts": "2026-12-22T01:13:30.059491719Z"
+          "ts": "2026-12-22T01:25:27.814353716Z"
         },
         {
           "fixture_id": "206621745",
@@ -4928,7 +3480,7 @@
           "n2": "X",
           "odds_dec": 5.75,
           "odds_frac": "19/4",
-          "ts": "2026-12-22T01:13:30.059491719Z"
+          "ts": "2026-12-22T01:25:27.814353716Z"
         },
         {
           "fixture_id": "206621745",
@@ -4940,7 +3492,7 @@
           "n2": "2",
           "odds_dec": 5.5,
           "odds_frac": "9/2",
-          "ts": "2026-12-22T01:13:30.059491719Z"
+          "ts": "2026-12-22T01:25:27.814353716Z"
         },
         {
           "fixture_id": "206621745",
@@ -4998,21 +3550,565 @@
         }
       ],
       "market_count": 7,
-      "polled_at": "2026-12-22T01:18:42.402105081Z",
+      "polled_at": "2026-12-22T01:27:47.329530571Z",
       "refresh_s": 5,
-      "polled_age_s": 5,
+      "polled_age_s": 0,
       "group_status": {
         "10143": {
-          "polled_at": "2026-12-22T01:18:42.402105081Z"
+          "polled_at": "2026-12-22T01:27:47.329530571Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:42.402105081Z"
+          "polled_at": "2026-12-22T01:27:47.329530571Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:42.402105081Z"
+          "polled_at": "2026-12-22T01:27:47.329530571Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:42.402105081Z"
+          "polled_at": "2026-12-22T01:27:47.329530571Z"
+        }
+      }
+    },
+    {
+      "id": "206622637",
+      "home": "Sporting (RedDevil)",
+      "away": "Man City (tizzy)",
+      "league": "Esoccer Battle - 8 mins play",
+      "region": "Esoccer",
+      "in_play": false,
+      "entry_tab": "1",
+      "last_live_seen": "0001-01-01T00:00:00Z",
+      "virtual": true,
+      "sport": "soccer",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
+      "discovery_source": "prematch-list",
+      "kickoff_utc": "2026-12-22T01:51:00Z",
+      "quotes": [
+        {
+          "fixture_id": "206622637",
+          "group_id": "10143",
+          "group_name": "Goal Line",
+          "market_id": "10143",
+          "sel_id": "758142883",
+          "handicap": "7",
+          "side": "Over",
+          "line": "7",
+          "odds_dec": 1.8,
+          "odds_frac": "4/5",
+          "ts": "2026-12-22T01:27:46.287559484Z"
+        },
+        {
+          "fixture_id": "206622637",
+          "group_id": "10143",
+          "group_name": "Goal Line",
+          "market_id": "10143",
+          "sel_id": "758142890",
+          "handicap": "7",
+          "side": "Under",
+          "line": "7",
+          "odds_dec": 1.9,
+          "odds_frac": "9/10",
+          "ts": "2026-12-22T01:27:46.287884469Z"
+        },
+        {
+          "fixture_id": "206622637",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758142842",
+          "label": "Sporting (RedDevil)",
+          "n2": "1",
+          "odds_dec": 13,
+          "odds_frac": "12/1",
+          "ts": "2026-12-22T01:26:56.640144219Z"
+        },
+        {
+          "fixture_id": "206622637",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758142849",
+          "label": "Draw",
+          "n2": "X",
+          "odds_dec": 9,
+          "odds_frac": "8/1",
+          "ts": "2026-12-22T01:26:56.640144219Z"
+        },
+        {
+          "fixture_id": "206622637",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758142852",
+          "label": "Man City (tizzy)",
+          "n2": "2",
+          "odds_dec": 1.0555555555555556,
+          "odds_frac": "1/18",
+          "ts": "2026-12-22T01:26:56.640144219Z"
+        },
+        {
+          "fixture_id": "206622637",
+          "group_id": "938",
+          "group_name": "Asian Handicap",
+          "market_id": "938",
+          "sel_id": "758142874",
+          "label": "+4.0",
+          "handicap": "4",
+          "side": "Sporting (RedDevil)",
+          "line": "4",
+          "odds_dec": 1.8,
+          "odds_frac": "4/5",
+          "ts": "2026-12-22T01:27:37.366693706Z"
+        },
+        {
+          "fixture_id": "206622637",
+          "group_id": "938",
+          "group_name": "Asian Handicap",
+          "market_id": "938",
+          "sel_id": "758142880",
+          "label": "-4.0",
+          "handicap": "-4",
+          "side": "Man City (tizzy)",
+          "line": "-4",
+          "odds_dec": 1.9,
+          "odds_frac": "9/10",
+          "ts": "2026-12-22T01:27:37.366693706Z"
+        },
+        {
+          "fixture_id": "206622637",
+          "group_id": "981",
+          "group_name": "Goals Over/Under",
+          "market_id": "981",
+          "sel_id": "758142854",
+          "handicap": "2.5",
+          "side": "Over",
+          "line": "2.5",
+          "odds_dec": 1.01,
+          "odds_frac": "1/100",
+          "ts": "2026-12-22T01:26:56.640144219Z"
+        },
+        {
+          "fixture_id": "206622637",
+          "group_id": "981",
+          "group_name": "Goals Over/Under",
+          "market_id": "981",
+          "sel_id": "758142862",
+          "handicap": "2.5",
+          "side": "Under",
+          "line": "2.5",
+          "odds_dec": 13,
+          "odds_frac": "12/1",
+          "ts": "2026-12-22T01:26:56.640144219Z"
+        }
+      ],
+      "market_count": 7,
+      "polled_at": "2026-12-22T01:27:46.28794974Z",
+      "refresh_s": 5,
+      "polled_age_s": 1,
+      "group_status": {
+        "10143": {
+          "polled_at": "2026-12-22T01:27:46.28794974Z"
+        },
+        "40": {
+          "polled_at": "2026-12-22T01:27:42.621953376Z"
+        },
+        "938": {
+          "polled_at": "2026-12-22T01:27:46.287908233Z"
+        },
+        "981": {
+          "polled_at": "2026-12-22T01:27:42.621953376Z"
+        }
+      }
+    },
+    {
+      "id": "206622640",
+      "home": "Juventus (Nightxx)",
+      "away": "Arsenal (kkikus)",
+      "league": "Esoccer Battle - 8 mins play",
+      "region": "Esoccer",
+      "in_play": false,
+      "entry_tab": "1",
+      "last_live_seen": "0001-01-01T00:00:00Z",
+      "virtual": true,
+      "sport": "soccer",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
+      "discovery_source": "prematch-list",
+      "kickoff_utc": "2026-12-22T01:51:00Z",
+      "quotes": [
+        {
+          "fixture_id": "206622640",
+          "group_id": "10143",
+          "group_name": "Goal Line",
+          "market_id": "10143",
+          "sel_id": "758143564",
+          "handicap": "6.25",
+          "side": "Over",
+          "line": "6.0, 6.5",
+          "odds_dec": 1.85,
+          "odds_frac": "17/20",
+          "ts": "2026-12-22T01:27:46.287884469Z"
+        },
+        {
+          "fixture_id": "206622640",
+          "group_id": "10143",
+          "group_name": "Goal Line",
+          "market_id": "10143",
+          "sel_id": "758143573",
+          "handicap": "6.25",
+          "side": "Under",
+          "line": "6.0, 6.5",
+          "odds_dec": 1.85,
+          "odds_frac": "17/20",
+          "ts": "2026-12-22T01:27:46.287559484Z"
+        },
+        {
+          "fixture_id": "206622640",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758143528",
+          "label": "Juventus (Nightxx)",
+          "n2": "1",
+          "odds_dec": 1.5333333333333332,
+          "odds_frac": "8/15",
+          "ts": "2026-12-22T01:26:56.073919737Z"
+        },
+        {
+          "fixture_id": "206622640",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758143535",
+          "label": "Draw",
+          "n2": "X",
+          "odds_dec": 5.25,
+          "odds_frac": "17/4",
+          "ts": "2026-12-22T01:26:56.073919737Z"
+        },
+        {
+          "fixture_id": "206622640",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758143538",
+          "label": "Arsenal (kkikus)",
+          "n2": "2",
+          "odds_dec": 3.75,
+          "odds_frac": "11/4",
+          "ts": "2026-12-22T01:26:56.073919737Z"
+        },
+        {
+          "fixture_id": "206622640",
+          "group_id": "938",
+          "group_name": "Asian Handicap",
+          "market_id": "938",
+          "sel_id": "758143555",
+          "label": "-1.0, -1.5",
+          "handicap": "-1.25",
+          "side": "Juventus (Nightxx)",
+          "line": "-1.25",
+          "odds_dec": 1.9,
+          "odds_frac": "9/10",
+          "ts": "2026-12-22T01:27:32.377377659Z"
+        },
+        {
+          "fixture_id": "206622640",
+          "group_id": "938",
+          "group_name": "Asian Handicap",
+          "market_id": "938",
+          "sel_id": "758143561",
+          "label": "+1.0, +1.5",
+          "handicap": "1.25",
+          "side": "Arsenal (kkikus)",
+          "line": "1.25",
+          "odds_dec": 1.8,
+          "odds_frac": "4/5",
+          "ts": "2026-12-22T01:27:32.377377659Z"
+        },
+        {
+          "fixture_id": "206622640",
+          "group_id": "981",
+          "group_name": "Goals Over/Under",
+          "market_id": "981",
+          "sel_id": "758143540",
+          "handicap": "2.5",
+          "side": "Over",
+          "line": "2.5",
+          "odds_dec": 1.025,
+          "odds_frac": "1/40",
+          "ts": "2026-12-22T01:26:56.073919737Z"
+        },
+        {
+          "fixture_id": "206622640",
+          "group_id": "981",
+          "group_name": "Goals Over/Under",
+          "market_id": "981",
+          "sel_id": "758143548",
+          "handicap": "2.5",
+          "side": "Under",
+          "line": "2.5",
+          "odds_dec": 10,
+          "odds_frac": "9/1",
+          "ts": "2026-12-22T01:26:56.073919737Z"
+        }
+      ],
+      "market_count": 7,
+      "polled_at": "2026-12-22T01:27:46.287935684Z",
+      "refresh_s": 5,
+      "polled_age_s": 1,
+      "group_status": {
+        "10143": {
+          "polled_at": "2026-12-22T01:27:46.287935684Z"
+        },
+        "40": {
+          "polled_at": "2026-12-22T01:27:42.714902375Z"
+        },
+        "938": {
+          "polled_at": "2026-12-22T01:27:46.287862999Z"
+        },
+        "981": {
+          "polled_at": "2026-12-22T01:27:42.714902375Z"
+        }
+      }
+    },
+    {
+      "id": "206623043",
+      "home": "A.Madrid (R0ge)",
+      "away": "PSG (RossFCDK)",
+      "league": "Esoccer Battle - 8 mins play",
+      "region": "Esoccer",
+      "in_play": false,
+      "entry_tab": "1",
+      "last_live_seen": "0001-01-01T00:00:00Z",
+      "virtual": true,
+      "sport": "soccer",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
+      "discovery_source": "prematch-list",
+      "kickoff_utc": "2026-12-22T01:52:00Z",
+      "quotes": [
+        {
+          "fixture_id": "206623043",
+          "group_id": "10143",
+          "group_name": "Goal Line",
+          "market_id": "10143",
+          "sel_id": "758183716",
+          "handicap": "4.5",
+          "side": "Over",
+          "line": "4.5",
+          "odds_dec": 1.8,
+          "odds_frac": "4/5",
+          "ts": "2026-12-22T01:27:37.549830972Z"
+        },
+        {
+          "fixture_id": "206623043",
+          "group_id": "10143",
+          "group_name": "Goal Line",
+          "market_id": "10143",
+          "sel_id": "758183720",
+          "handicap": "4.5",
+          "side": "Under",
+          "line": "4.5",
+          "odds_dec": 1.9,
+          "odds_frac": "9/10",
+          "ts": "2026-12-22T01:27:37.549830972Z"
+        },
+        {
+          "fixture_id": "206623043",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758183694",
+          "label": "A.Madrid (R0ge)",
+          "n2": "1",
+          "odds_dec": 2.1,
+          "odds_frac": "11/10",
+          "ts": "2026-12-22T01:26:56.112408313Z"
+        },
+        {
+          "fixture_id": "206623043",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758183702",
+          "label": "Draw",
+          "n2": "X",
+          "odds_dec": 3.75,
+          "odds_frac": "11/4",
+          "ts": "2026-12-22T01:26:56.112408313Z"
+        },
+        {
+          "fixture_id": "206623043",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758183704",
+          "label": "PSG (RossFCDK)",
+          "n2": "2",
+          "odds_dec": 2.7,
+          "odds_frac": "17/10",
+          "ts": "2026-12-22T01:26:56.112408313Z"
+        },
+        {
+          "fixture_id": "206623043",
+          "group_id": "938",
+          "group_name": "Asian Handicap",
+          "market_id": "938",
+          "sel_id": "758183712",
+          "label": "0.0, -0.5",
+          "handicap": "-0.25",
+          "side": "A.Madrid (R0ge)",
+          "line": "-0.25",
+          "odds_dec": 1.875,
+          "odds_frac": "7/8",
+          "ts": "2026-12-22T01:27:37.549830972Z"
+        },
+        {
+          "fixture_id": "206623043",
+          "group_id": "938",
+          "group_name": "Asian Handicap",
+          "market_id": "938",
+          "sel_id": "758183715",
+          "label": "0.0, +0.5",
+          "handicap": "0.25",
+          "side": "PSG (RossFCDK)",
+          "line": "0.25",
+          "odds_dec": 1.825,
+          "odds_frac": "33/40",
+          "ts": "2026-12-22T01:27:37.549830972Z"
+        },
+        {
+          "fixture_id": "206623043",
+          "group_id": "981",
+          "group_name": "Goals Over/Under",
+          "market_id": "981",
+          "sel_id": "758183705",
+          "handicap": "2.5",
+          "side": "Over",
+          "line": "2.5",
+          "odds_dec": 1.125,
+          "odds_frac": "1/8",
+          "ts": "2026-12-22T01:26:56.112408313Z"
+        },
+        {
+          "fixture_id": "206623043",
+          "group_id": "981",
+          "group_name": "Goals Over/Under",
+          "market_id": "981",
+          "sel_id": "758183709",
+          "handicap": "2.5",
+          "side": "Under",
+          "line": "2.5",
+          "odds_dec": 5.5,
+          "odds_frac": "9/2",
+          "ts": "2026-12-22T01:26:56.112408313Z"
+        }
+      ],
+      "market_count": 7,
+      "polled_at": "2026-12-22T01:27:46.297831966Z",
+      "refresh_s": 5,
+      "polled_age_s": 1,
+      "group_status": {
+        "10143": {
+          "polled_at": "2026-12-22T01:27:46.297831966Z"
+        },
+        "40": {
+          "polled_at": "2026-12-22T01:27:42.79081308Z"
+        },
+        "938": {
+          "polled_at": "2026-12-22T01:27:46.287920616Z"
+        },
+        "981": {
+          "polled_at": "2026-12-22T01:27:42.79081308Z"
+        }
+      }
+    },
+    {
+      "id": "206623045",
+      "home": "Bayern (DangerDim77)",
+      "away": "Real Madrid (hotShot)",
+      "league": "Esoccer Battle - 8 mins play",
+      "region": "Esoccer",
+      "in_play": false,
+      "entry_tab": "1",
+      "last_live_seen": "0001-01-01T00:00:00Z",
+      "virtual": true,
+      "sport": "soccer",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
+      "discovery_source": "prematch-list",
+      "kickoff_utc": "2026-12-22T01:52:00Z",
+      "quotes": [
+        {
+          "fixture_id": "206623045",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758183987",
+          "label": "Bayern (DangerDim77)",
+          "n2": "1",
+          "odds_dec": 2.875,
+          "odds_frac": "15/8",
+          "ts": "2026-12-22T01:26:56.120616471Z"
+        },
+        {
+          "fixture_id": "206623045",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758183990",
+          "label": "Draw",
+          "n2": "X",
+          "odds_dec": 3.4,
+          "odds_frac": "12/5",
+          "ts": "2026-12-22T01:26:56.120616471Z"
+        },
+        {
+          "fixture_id": "206623045",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758183991",
+          "label": "Real Madrid (hotShot)",
+          "n2": "2",
+          "odds_dec": 2.1,
+          "odds_frac": "11/10",
+          "ts": "2026-12-22T01:26:56.120616471Z"
+        },
+        {
+          "fixture_id": "206623045",
+          "group_id": "981",
+          "group_name": "Goals Over/Under",
+          "market_id": "981",
+          "sel_id": "758183992",
+          "handicap": "2.5",
+          "side": "Over",
+          "line": "2.5",
+          "odds_dec": 1.0625,
+          "odds_frac": "1/16",
+          "ts": "2026-12-22T01:26:56.120616471Z"
+        },
+        {
+          "fixture_id": "206623045",
+          "group_id": "981",
+          "group_name": "Goals Over/Under",
+          "market_id": "981",
+          "sel_id": "758183995",
+          "handicap": "2.5",
+          "side": "Under",
+          "line": "2.5",
+          "odds_dec": 7.5,
+          "odds_frac": "13/2",
+          "ts": "2026-12-22T01:26:56.120616471Z"
+        }
+      ],
+      "market_count": 5,
+      "polled_at": "2026-12-22T01:27:42.699706823Z",
+      "refresh_s": 5,
+      "polled_age_s": 4,
+      "group_status": {
+        "40": {
+          "polled_at": "2026-12-22T01:27:42.699706823Z"
+        },
+        "981": {
+          "polled_at": "2026-12-22T01:27:42.699706823Z"
         }
       }
     },
@@ -5027,7 +4123,7 @@
       "last_live_seen": "0001-01-01T00:00:00Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:53:00Z",
       "quotes": [
@@ -5130,9 +4226,9 @@
           "handicap": "2.5",
           "side": "Over",
           "line": "2.5",
-          "odds_dec": 1.6,
-          "odds_frac": "6/10",
-          "ts": "2026-12-22T01:18:18.008739657Z"
+          "odds_dec": 1.6153846153846154,
+          "odds_frac": "8/13",
+          "ts": "2026-12-22T01:19:37.691907717Z"
         },
         {
           "fixture_id": "206624460",
@@ -5143,27 +4239,27 @@
           "handicap": "2.5",
           "side": "Under",
           "line": "2.5",
-          "odds_dec": 2.15,
-          "odds_frac": "23/20",
-          "ts": "2026-12-22T01:18:18.008739657Z"
+          "odds_dec": 2.1,
+          "odds_frac": "11/10",
+          "ts": "2026-12-22T01:19:37.691907717Z"
         }
       ],
       "market_count": 8,
-      "polled_at": "2026-12-22T01:18:43.022050358Z",
+      "polled_at": "2026-12-22T01:27:43.042084838Z",
       "refresh_s": 5,
       "polled_age_s": 4,
       "group_status": {
         "10143": {
-          "polled_at": "2026-12-22T01:18:43.022050358Z"
+          "polled_at": "2026-12-22T01:27:43.042084838Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:43.022050358Z"
+          "polled_at": "2026-12-22T01:27:43.042084838Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:43.022050358Z"
+          "polled_at": "2026-12-22T01:27:43.042084838Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:43.022050358Z"
+          "polled_at": "2026-12-22T01:27:43.042084838Z"
         }
       }
     },
@@ -5178,7 +4274,7 @@
       "last_live_seen": "0001-01-01T00:00:00Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:57:00Z",
       "quotes": [
@@ -5218,7 +4314,7 @@
           "n2": "1",
           "odds_dec": 2.7,
           "odds_frac": "17/10",
-          "ts": "2026-12-22T01:06:03.100417742Z"
+          "ts": "2026-12-22T01:21:57.409565695Z"
         },
         {
           "fixture_id": "206647185",
@@ -5230,7 +4326,7 @@
           "n2": "X",
           "odds_dec": 3.3,
           "odds_frac": "23/10",
-          "ts": "2026-12-22T01:06:03.100417742Z"
+          "ts": "2026-12-22T01:21:57.409565695Z"
         },
         {
           "fixture_id": "206647185",
@@ -5300,21 +4396,21 @@
         }
       ],
       "market_count": 7,
-      "polled_at": "2026-12-22T01:18:43.389996022Z",
+      "polled_at": "2026-12-22T01:27:43.360952524Z",
       "refresh_s": 5,
       "polled_age_s": 4,
       "group_status": {
         "10143": {
-          "polled_at": "2026-12-22T01:18:43.389996022Z"
+          "polled_at": "2026-12-22T01:27:43.360952524Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:43.389996022Z"
+          "polled_at": "2026-12-22T01:27:43.360952524Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:43.389996022Z"
+          "polled_at": "2026-12-22T01:27:43.360952524Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:43.389996022Z"
+          "polled_at": "2026-12-22T01:27:43.360952524Z"
         }
       }
     },
@@ -5329,7 +4425,7 @@
       "last_live_seen": "0001-01-01T00:00:00Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:58:00Z",
       "quotes": [
@@ -5451,21 +4547,21 @@
         }
       ],
       "market_count": 7,
-      "polled_at": "2026-12-22T01:18:47.450306553Z",
+      "polled_at": "2026-12-22T01:27:47.35086161Z",
       "refresh_s": 5,
       "polled_age_s": 0,
       "group_status": {
         "10143": {
-          "polled_at": "2026-12-22T01:18:47.450306553Z"
+          "polled_at": "2026-12-22T01:27:47.35086161Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:47.450306553Z"
+          "polled_at": "2026-12-22T01:27:47.35086161Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:47.450306553Z"
+          "polled_at": "2026-12-22T01:27:47.35086161Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:47.450306553Z"
+          "polled_at": "2026-12-22T01:27:47.35086161Z"
         }
       }
     },
@@ -5480,7 +4576,7 @@
       "last_live_seen": "0001-01-01T00:00:00Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T01:58:00Z",
       "quotes": [
@@ -5602,21 +4698,596 @@
         }
       ],
       "market_count": 7,
-      "polled_at": "2026-12-22T01:18:47.459086044Z",
+      "polled_at": "2026-12-22T01:27:47.373078018Z",
       "refresh_s": 5,
       "polled_age_s": 0,
       "group_status": {
         "10143": {
-          "polled_at": "2026-12-22T01:18:47.459086044Z"
+          "polled_at": "2026-12-22T01:27:47.373078018Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:47.459086044Z"
+          "polled_at": "2026-12-22T01:27:47.373078018Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:47.459086044Z"
+          "polled_at": "2026-12-22T01:27:47.373078018Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:47.459086044Z"
+          "polled_at": "2026-12-22T01:27:47.373078018Z"
+        }
+      }
+    },
+    {
+      "id": "206641146",
+      "home": "Man City (MARS)",
+      "away": "Arsenal (ODYSSEY)",
+      "league": "Esoccer H2H GG League - 8 mins play",
+      "region": "Esoccer",
+      "in_play": false,
+      "entry_tab": "1",
+      "last_live_seen": "0001-01-01T00:00:00Z",
+      "virtual": true,
+      "sport": "soccer",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
+      "discovery_source": "prematch-list",
+      "kickoff_utc": "2026-12-22T02:01:00Z",
+      "quotes": [
+        {
+          "fixture_id": "206641146",
+          "group_id": "10143",
+          "group_name": "Goal Line",
+          "market_id": "10143",
+          "sel_id": "761187990",
+          "handicap": "2.25",
+          "side": "Over",
+          "line": "2.0, 2.5",
+          "odds_dec": 1.95,
+          "odds_frac": "19/20",
+          "ts": "2026-12-22T01:27:08.976303904Z"
+        },
+        {
+          "fixture_id": "206641146",
+          "group_id": "10143",
+          "group_name": "Goal Line",
+          "market_id": "10143",
+          "sel_id": "761187991",
+          "handicap": "2.25",
+          "side": "Under",
+          "line": "2.0, 2.5",
+          "odds_dec": 1.75,
+          "odds_frac": "3/4",
+          "ts": "2026-12-22T01:27:08.976303904Z"
+        },
+        {
+          "fixture_id": "206641146",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "761187983",
+          "label": "Man City (MARS)",
+          "n2": "1",
+          "odds_dec": 2.4,
+          "odds_frac": "7/5",
+          "ts": "2026-12-22T01:27:03.009599596Z"
+        },
+        {
+          "fixture_id": "206641146",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "761187984",
+          "label": "Draw",
+          "n2": "X",
+          "odds_dec": 2.9,
+          "odds_frac": "19/10",
+          "ts": "2026-12-22T01:27:03.009599596Z"
+        },
+        {
+          "fixture_id": "206641146",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "761187985",
+          "label": "Arsenal (ODYSSEY)",
+          "n2": "2",
+          "odds_dec": 2.8,
+          "odds_frac": "9/5",
+          "ts": "2026-12-22T01:27:03.009599596Z"
+        },
+        {
+          "fixture_id": "206641146",
+          "group_id": "938",
+          "group_name": "Asian Handicap",
+          "market_id": "938",
+          "sel_id": "761187988",
+          "label": "0.0",
+          "handicap": "0",
+          "side": "Man City (MARS)",
+          "line": "0",
+          "odds_dec": 1.725,
+          "odds_frac": "29/40",
+          "ts": "2026-12-22T01:27:03.009599596Z"
+        },
+        {
+          "fixture_id": "206641146",
+          "group_id": "938",
+          "group_name": "Asian Handicap",
+          "market_id": "938",
+          "sel_id": "761187989",
+          "label": "0.0",
+          "handicap": "0",
+          "side": "Arsenal (ODYSSEY)",
+          "line": "0",
+          "odds_dec": 1.975,
+          "odds_frac": "39/40",
+          "ts": "2026-12-22T01:27:03.009599596Z"
+        },
+        {
+          "fixture_id": "206641146",
+          "group_id": "981",
+          "group_name": "Goals Over/Under",
+          "market_id": "981",
+          "sel_id": "761187986",
+          "handicap": "2.5",
+          "side": "Over",
+          "line": "2.5",
+          "odds_dec": 2.25,
+          "odds_frac": "5/4",
+          "ts": "2026-12-22T01:27:03.009599596Z"
+        },
+        {
+          "fixture_id": "206641146",
+          "group_id": "981",
+          "group_name": "Goals Over/Under",
+          "market_id": "981",
+          "sel_id": "761187987",
+          "handicap": "2.5",
+          "side": "Under",
+          "line": "2.5",
+          "odds_dec": 1.55,
+          "odds_frac": "11/20",
+          "ts": "2026-12-22T01:27:03.009599596Z"
+        }
+      ],
+      "market_count": 8,
+      "polled_at": "2026-12-22T01:27:38.559160203Z",
+      "refresh_s": 5,
+      "polled_age_s": 8,
+      "group_status": {
+        "10143": {
+          "polled_at": "2026-12-22T01:27:38.559160203Z"
+        },
+        "40": {
+          "polled_at": "2026-12-22T01:27:38.559160203Z"
+        },
+        "938": {
+          "polled_at": "2026-12-22T01:27:38.559160203Z"
+        },
+        "981": {
+          "polled_at": "2026-12-22T01:27:38.559160203Z"
+        }
+      }
+    },
+    {
+      "id": "206622654",
+      "home": "Arsenal (kkikus)",
+      "away": "Sporting (RedDevil)",
+      "league": "Esoccer Battle - 8 mins play",
+      "region": "Esoccer",
+      "in_play": false,
+      "entry_tab": "1",
+      "last_live_seen": "0001-01-01T00:00:00Z",
+      "virtual": true,
+      "sport": "soccer",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
+      "discovery_source": "prematch-list",
+      "kickoff_utc": "2026-12-22T02:03:00Z",
+      "quotes": [
+        {
+          "fixture_id": "206622654",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758144803",
+          "label": "Arsenal (kkikus)",
+          "n2": "1",
+          "odds_dec": 1.6666666666666665,
+          "odds_frac": "4/6",
+          "ts": "2026-12-22T01:26:56.278964687Z"
+        },
+        {
+          "fixture_id": "206622654",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758144820",
+          "label": "Draw",
+          "n2": "X",
+          "odds_dec": 5.5,
+          "odds_frac": "9/2",
+          "ts": "2026-12-22T01:26:56.278964687Z"
+        },
+        {
+          "fixture_id": "206622654",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758144822",
+          "label": "Sporting (RedDevil)",
+          "n2": "2",
+          "odds_dec": 3,
+          "odds_frac": "2/1",
+          "ts": "2026-12-22T01:26:56.278964687Z"
+        },
+        {
+          "fixture_id": "206622654",
+          "group_id": "981",
+          "group_name": "Goals Over/Under",
+          "market_id": "981",
+          "sel_id": "758144824",
+          "handicap": "2.5",
+          "side": "Over",
+          "line": "2.5",
+          "odds_dec": 1.02,
+          "odds_frac": "1/50",
+          "ts": "2026-12-22T01:26:56.278964687Z"
+        },
+        {
+          "fixture_id": "206622654",
+          "group_id": "981",
+          "group_name": "Goals Over/Under",
+          "market_id": "981",
+          "sel_id": "758144838",
+          "handicap": "2.5",
+          "side": "Under",
+          "line": "2.5",
+          "odds_dec": 11,
+          "odds_frac": "10/1",
+          "ts": "2026-12-22T01:26:56.278964687Z"
+        }
+      ],
+      "market_count": 5,
+      "polled_at": "2026-12-22T01:27:42.540018592Z",
+      "refresh_s": 5,
+      "polled_age_s": 4,
+      "group_status": {
+        "40": {
+          "polled_at": "2026-12-22T01:27:42.540018592Z"
+        },
+        "981": {
+          "polled_at": "2026-12-22T01:27:42.540018592Z"
+        }
+      }
+    },
+    {
+      "id": "206622665",
+      "home": "Man City (tizzy)",
+      "away": "Dortmund (Kavviro)",
+      "league": "Esoccer Battle - 8 mins play",
+      "region": "Esoccer",
+      "in_play": false,
+      "entry_tab": "1",
+      "last_live_seen": "0001-01-01T00:00:00Z",
+      "virtual": true,
+      "sport": "soccer",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
+      "discovery_source": "prematch-list",
+      "kickoff_utc": "2026-12-22T02:03:00Z",
+      "quotes": [
+        {
+          "fixture_id": "206622665",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758146022",
+          "label": "Man City (tizzy)",
+          "n2": "1",
+          "odds_dec": 1.8,
+          "odds_frac": "4/5",
+          "ts": "2026-12-22T01:26:56.298604797Z"
+        },
+        {
+          "fixture_id": "206622665",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758146038",
+          "label": "Draw",
+          "n2": "X",
+          "odds_dec": 3.6,
+          "odds_frac": "13/5",
+          "ts": "2026-12-22T01:26:56.298604797Z"
+        },
+        {
+          "fixture_id": "206622665",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758146043",
+          "label": "Dortmund (Kavviro)",
+          "n2": "2",
+          "odds_dec": 3.5,
+          "odds_frac": "5/2",
+          "ts": "2026-12-22T01:26:56.298604797Z"
+        },
+        {
+          "fixture_id": "206622665",
+          "group_id": "981",
+          "group_name": "Goals Over/Under",
+          "market_id": "981",
+          "sel_id": "758146045",
+          "handicap": "2.5",
+          "side": "Over",
+          "line": "2.5",
+          "odds_dec": 1.1,
+          "odds_frac": "1/10",
+          "ts": "2026-12-22T01:26:56.298604797Z"
+        },
+        {
+          "fixture_id": "206622665",
+          "group_id": "981",
+          "group_name": "Goals Over/Under",
+          "market_id": "981",
+          "sel_id": "758146057",
+          "handicap": "2.5",
+          "side": "Under",
+          "line": "2.5",
+          "odds_dec": 6,
+          "odds_frac": "5/1",
+          "ts": "2026-12-22T01:26:56.298604797Z"
+        }
+      ],
+      "market_count": 5,
+      "polled_at": "2026-12-22T01:27:42.579150606Z",
+      "refresh_s": 5,
+      "polled_age_s": 4,
+      "group_status": {
+        "40": {
+          "polled_at": "2026-12-22T01:27:42.579150606Z"
+        },
+        "981": {
+          "polled_at": "2026-12-22T01:27:42.579150606Z"
+        }
+      }
+    },
+    {
+      "id": "206623047",
+      "home": "Real Madrid (hotShot)",
+      "away": "A.Madrid (R0ge)",
+      "league": "Esoccer Battle - 8 mins play",
+      "region": "Esoccer",
+      "in_play": false,
+      "entry_tab": "1",
+      "last_live_seen": "0001-01-01T00:00:00Z",
+      "virtual": true,
+      "sport": "soccer",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
+      "discovery_source": "prematch-list",
+      "kickoff_utc": "2026-12-22T02:04:00Z",
+      "quotes": [
+        {
+          "fixture_id": "206623047",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758184214",
+          "label": "Real Madrid (hotShot)",
+          "n2": "1",
+          "odds_dec": 2.1,
+          "odds_frac": "11/10",
+          "ts": "2026-12-22T01:26:56.460873515Z"
+        },
+        {
+          "fixture_id": "206623047",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758184217",
+          "label": "Draw",
+          "n2": "X",
+          "odds_dec": 3.5,
+          "odds_frac": "5/2",
+          "ts": "2026-12-22T01:26:56.460873515Z"
+        },
+        {
+          "fixture_id": "206623047",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758184220",
+          "label": "A.Madrid (R0ge)",
+          "n2": "2",
+          "odds_dec": 2.875,
+          "odds_frac": "15/8",
+          "ts": "2026-12-22T01:26:56.460873515Z"
+        },
+        {
+          "fixture_id": "206623047",
+          "group_id": "981",
+          "group_name": "Goals Over/Under",
+          "market_id": "981",
+          "sel_id": "758184221",
+          "handicap": "2.5",
+          "side": "Over",
+          "line": "2.5",
+          "odds_dec": 1.1666666666666667,
+          "odds_frac": "1/6",
+          "ts": "2026-12-22T01:26:56.460873515Z"
+        },
+        {
+          "fixture_id": "206623047",
+          "group_id": "981",
+          "group_name": "Goals Over/Under",
+          "market_id": "981",
+          "sel_id": "758184223",
+          "handicap": "2.5",
+          "side": "Under",
+          "line": "2.5",
+          "odds_dec": 4.5,
+          "odds_frac": "7/2",
+          "ts": "2026-12-22T01:26:56.460873515Z"
+        }
+      ],
+      "market_count": 5,
+      "polled_at": "2026-12-22T01:27:42.733099618Z",
+      "refresh_s": 5,
+      "polled_age_s": 4,
+      "group_status": {
+        "40": {
+          "polled_at": "2026-12-22T01:27:42.733099618Z"
+        },
+        "981": {
+          "polled_at": "2026-12-22T01:27:42.733099618Z"
+        }
+      }
+    },
+    {
+      "id": "206623049",
+      "home": "PSG (RossFCDK)",
+      "away": "Liverpool (JKey)",
+      "league": "Esoccer Battle - 8 mins play",
+      "region": "Esoccer",
+      "in_play": false,
+      "entry_tab": "1",
+      "last_live_seen": "0001-01-01T00:00:00Z",
+      "virtual": true,
+      "sport": "soccer",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
+      "discovery_source": "prematch-list",
+      "kickoff_utc": "2026-12-22T02:04:00Z",
+      "quotes": [
+        {
+          "fixture_id": "206623049",
+          "group_id": "10143",
+          "group_name": "Goal Line",
+          "market_id": "10143",
+          "sel_id": "758184433",
+          "handicap": "5.25",
+          "side": "Over",
+          "line": "5.0, 5.5",
+          "odds_dec": 1.8,
+          "odds_frac": "4/5",
+          "ts": "2026-12-22T01:27:08.973849873Z"
+        },
+        {
+          "fixture_id": "206623049",
+          "group_id": "10143",
+          "group_name": "Goal Line",
+          "market_id": "10143",
+          "sel_id": "758184436",
+          "handicap": "5.25",
+          "side": "Under",
+          "line": "5.0, 5.5",
+          "odds_dec": 1.9,
+          "odds_frac": "9/10",
+          "ts": "2026-12-22T01:27:08.973849873Z"
+        },
+        {
+          "fixture_id": "206623049",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758184415",
+          "label": "PSG (RossFCDK)",
+          "n2": "1",
+          "odds_dec": 2.4,
+          "odds_frac": "7/5",
+          "ts": "2026-12-22T01:26:59.199791431Z"
+        },
+        {
+          "fixture_id": "206623049",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758184420",
+          "label": "Draw",
+          "n2": "X",
+          "odds_dec": 3.9,
+          "odds_frac": "29/10",
+          "ts": "2026-12-22T01:26:59.199791431Z"
+        },
+        {
+          "fixture_id": "206623049",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758184422",
+          "label": "Liverpool (JKey)",
+          "n2": "2",
+          "odds_dec": 2.3,
+          "odds_frac": "13/10",
+          "ts": "2026-12-22T01:26:59.199791431Z"
+        },
+        {
+          "fixture_id": "206623049",
+          "group_id": "938",
+          "group_name": "Asian Handicap",
+          "market_id": "938",
+          "sel_id": "758184429",
+          "label": "0.0",
+          "handicap": "0",
+          "side": "PSG (RossFCDK)",
+          "line": "0",
+          "odds_dec": 1.875,
+          "odds_frac": "7/8",
+          "ts": "2026-12-22T01:27:01.520640067Z"
+        },
+        {
+          "fixture_id": "206623049",
+          "group_id": "938",
+          "group_name": "Asian Handicap",
+          "market_id": "938",
+          "sel_id": "758184432",
+          "label": "0.0",
+          "handicap": "0",
+          "side": "Liverpool (JKey)",
+          "line": "0",
+          "odds_dec": 1.825,
+          "odds_frac": "33/40",
+          "ts": "2026-12-22T01:27:01.520640067Z"
+        },
+        {
+          "fixture_id": "206623049",
+          "group_id": "981",
+          "group_name": "Goals Over/Under",
+          "market_id": "981",
+          "sel_id": "758184423",
+          "handicap": "2.5",
+          "side": "Over",
+          "line": "2.5",
+          "odds_dec": 1.0625,
+          "odds_frac": "1/16",
+          "ts": "2026-12-22T01:26:59.925925086Z"
+        },
+        {
+          "fixture_id": "206623049",
+          "group_id": "981",
+          "group_name": "Goals Over/Under",
+          "market_id": "981",
+          "sel_id": "758184425",
+          "handicap": "2.5",
+          "side": "Under",
+          "line": "2.5",
+          "odds_dec": 7.5,
+          "odds_frac": "13/2",
+          "ts": "2026-12-22T01:26:59.925925086Z"
+        }
+      ],
+      "market_count": 8,
+      "polled_at": "2026-12-22T01:27:43.127076315Z",
+      "refresh_s": 5,
+      "polled_age_s": 4,
+      "group_status": {
+        "10143": {
+          "polled_at": "2026-12-22T01:27:43.127076315Z"
+        },
+        "40": {
+          "polled_at": "2026-12-22T01:27:43.127076315Z"
+        },
+        "938": {
+          "polled_at": "2026-12-22T01:27:43.127076315Z"
+        },
+        "981": {
+          "polled_at": "2026-12-22T01:27:43.127076315Z"
         }
       }
     },
@@ -5631,7 +5302,7 @@
       "last_live_seen": "0001-01-01T00:00:00Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T02:07:00Z",
       "quotes": [
@@ -5753,21 +5424,21 @@
         }
       ],
       "market_count": 7,
-      "polled_at": "2026-12-22T01:18:47.474886493Z",
+      "polled_at": "2026-12-22T01:27:47.412361554Z",
       "refresh_s": 5,
       "polled_age_s": 0,
       "group_status": {
         "10143": {
-          "polled_at": "2026-12-22T01:18:47.474886493Z"
+          "polled_at": "2026-12-22T01:27:47.412361554Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:47.474886493Z"
+          "polled_at": "2026-12-22T01:27:47.412361554Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:47.474886493Z"
+          "polled_at": "2026-12-22T01:27:47.412361554Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:47.474886493Z"
+          "polled_at": "2026-12-22T01:27:47.412361554Z"
         }
       }
     },
@@ -5782,7 +5453,7 @@
       "last_live_seen": "0001-01-01T00:00:00Z",
       "virtual": true,
       "sport": "soccer",
-      "last_seen": "2026-12-22T01:18:02.038097313Z",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
       "discovery_source": "prematch-list",
       "kickoff_utc": "2026-12-22T02:07:00Z",
       "quotes": [
@@ -5904,21 +5575,172 @@
         }
       ],
       "market_count": 7,
-      "polled_at": "2026-12-22T01:18:47.527243849Z",
+      "polled_at": "2026-12-22T01:27:47.459684113Z",
       "refresh_s": 5,
       "polled_age_s": 0,
       "group_status": {
         "10143": {
-          "polled_at": "2026-12-22T01:18:47.527243849Z"
+          "polled_at": "2026-12-22T01:27:47.459684113Z"
         },
         "40": {
-          "polled_at": "2026-12-22T01:18:47.527243849Z"
+          "polled_at": "2026-12-22T01:27:47.459684113Z"
         },
         "938": {
-          "polled_at": "2026-12-22T01:18:47.527243849Z"
+          "polled_at": "2026-12-22T01:27:47.459684113Z"
         },
         "981": {
-          "polled_at": "2026-12-22T01:18:47.527243849Z"
+          "polled_at": "2026-12-22T01:27:47.459684113Z"
+        }
+      }
+    },
+    {
+      "id": "206624466",
+      "home": "Argentina (CASTLE)",
+      "away": "Mexico (DUSK)",
+      "league": "Esoccer H2H GG League - 8 mins play",
+      "region": "Esoccer",
+      "in_play": false,
+      "entry_tab": "1",
+      "last_live_seen": "0001-01-01T00:00:00Z",
+      "virtual": true,
+      "sport": "soccer",
+      "last_seen": "2026-12-22T01:26:49.175975952Z",
+      "discovery_source": "prematch-list",
+      "kickoff_utc": "2026-12-22T02:08:00Z",
+      "quotes": [
+        {
+          "fixture_id": "206624466",
+          "group_id": "10143",
+          "group_name": "Goal Line",
+          "market_id": "10143",
+          "sel_id": "758368485",
+          "handicap": "2.75",
+          "side": "Over",
+          "line": "2.5, 3.0",
+          "odds_dec": 1.875,
+          "odds_frac": "7/8",
+          "ts": "2026-12-22T01:27:08.973849873Z"
+        },
+        {
+          "fixture_id": "206624466",
+          "group_id": "10143",
+          "group_name": "Goal Line",
+          "market_id": "10143",
+          "sel_id": "758368488",
+          "handicap": "2.75",
+          "side": "Under",
+          "line": "2.5, 3.0",
+          "odds_dec": 1.825,
+          "odds_frac": "33/40",
+          "ts": "2026-12-22T01:27:08.973849873Z"
+        },
+        {
+          "fixture_id": "206624466",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758368455",
+          "label": "Argentina (CASTLE)",
+          "n2": "1",
+          "odds_dec": 2,
+          "odds_frac": "1/1",
+          "ts": "2026-12-22T01:26:59.411917218Z"
+        },
+        {
+          "fixture_id": "206624466",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758368462",
+          "label": "Draw",
+          "n2": "X",
+          "odds_dec": 3.5,
+          "odds_frac": "5/2",
+          "ts": "2026-12-22T01:26:59.411917218Z"
+        },
+        {
+          "fixture_id": "206624466",
+          "group_id": "40",
+          "group_name": "Full Time Result",
+          "market_id": "40",
+          "sel_id": "758368463",
+          "label": "Mexico (DUSK)",
+          "n2": "2",
+          "odds_dec": 3,
+          "odds_frac": "2/1",
+          "ts": "2026-12-22T01:26:59.411917218Z"
+        },
+        {
+          "fixture_id": "206624466",
+          "group_id": "938",
+          "group_name": "Asian Handicap",
+          "market_id": "938",
+          "sel_id": "758368479",
+          "label": "0.0, -0.5",
+          "handicap": "-0.25",
+          "side": "Argentina (CASTLE)",
+          "line": "-0.25",
+          "odds_dec": 1.8,
+          "odds_frac": "4/5",
+          "ts": "2026-12-22T01:27:00.962497969Z"
+        },
+        {
+          "fixture_id": "206624466",
+          "group_id": "938",
+          "group_name": "Asian Handicap",
+          "market_id": "938",
+          "sel_id": "758368482",
+          "label": "0.0, +0.5",
+          "handicap": "0.25",
+          "side": "Mexico (DUSK)",
+          "line": "0.25",
+          "odds_dec": 1.9,
+          "odds_frac": "9/10",
+          "ts": "2026-12-22T01:27:00.962497969Z"
+        },
+        {
+          "fixture_id": "206624466",
+          "group_id": "981",
+          "group_name": "Goals Over/Under",
+          "market_id": "981",
+          "sel_id": "758368465",
+          "handicap": "2.5",
+          "side": "Over",
+          "line": "2.5",
+          "odds_dec": 1.7,
+          "odds_frac": "7/10",
+          "ts": "2026-12-22T01:26:59.875722583Z"
+        },
+        {
+          "fixture_id": "206624466",
+          "group_id": "981",
+          "group_name": "Goals Over/Under",
+          "market_id": "981",
+          "sel_id": "758368475",
+          "handicap": "2.5",
+          "side": "Under",
+          "line": "2.5",
+          "odds_dec": 2,
+          "odds_frac": "1/1",
+          "ts": "2026-12-22T01:26:59.875722583Z"
+        }
+      ],
+      "market_count": 8,
+      "polled_at": "2026-12-22T01:27:18.160011378Z",
+      "refresh_s": 5,
+      "polled_age_s": 29,
+      "group_status": {
+        "10143": {
+          "polled_at": "2026-12-22T01:27:08.975397565Z"
+        },
+        "40": {
+          "polled_at": "2026-12-22T01:27:08.975379061Z"
+        },
+        "938": {
+          "polled_at": "2026-12-22T01:27:08.975396313Z"
+        },
+        "981": {
+          "polled_at": "2026-12-22T01:27:18.160011378Z"
         }
       }
     }
