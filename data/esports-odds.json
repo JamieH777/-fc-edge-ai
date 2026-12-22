@@ -1,13 +1,13 @@
 {
   "source": "Esports Odds",
-  "updated_at": "2026-12-22T22:47:50.189182+00:00",
+  "updated_at": "2026-12-22T22:56:22.213060+00:00",
   "status": "ok",
   "matched_fixture_count": 0,
   "requests_used": 14,
   "diagnostics": {
-    "local_upcoming": 31,
-    "provider_fixtures": 321,
-    "team_matches": 49,
+    "local_upcoming": 29,
+    "provider_fixtures": 320,
+    "team_matches": 47,
     "time_matches": 13,
     "fixtures_with_bookmakers": 13,
     "fixtures_with_independent_sources": 0,
@@ -39,7 +39,7 @@
       ],
       "response": {
         "match_id": 98788,
-        "as_of": "2026-12-22T22:47:43.635373Z",
+        "as_of": "2026-12-22T22:56:16.293706Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": []
@@ -62,7 +62,7 @@
       ],
       "response": {
         "match_id": 98797,
-        "as_of": "2026-12-22T22:47:44.199573Z",
+        "as_of": "2026-12-22T22:56:16.821476Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": []
@@ -85,7 +85,7 @@
       ],
       "response": {
         "match_id": 98784,
-        "as_of": "2026-12-22T22:47:44.815888Z",
+        "as_of": "2026-12-22T22:56:17.316654Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": []
@@ -108,7 +108,7 @@
       ],
       "response": {
         "match_id": 98786,
-        "as_of": "2026-12-22T22:47:45.379661Z",
+        "as_of": "2026-12-22T22:56:17.791300Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": []
@@ -131,7 +131,7 @@
       ],
       "response": {
         "match_id": 98819,
-        "as_of": "2026-12-22T22:47:45.901797Z",
+        "as_of": "2026-12-22T22:56:18.321109Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": []
@@ -154,7 +154,7 @@
       ],
       "response": {
         "match_id": 98831,
-        "as_of": "2026-12-22T22:47:46.444734Z",
+        "as_of": "2026-12-22T22:56:18.861163Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": []
@@ -177,7 +177,7 @@
       ],
       "response": {
         "match_id": 98833,
-        "as_of": "2026-12-22T22:47:46.992527Z",
+        "as_of": "2026-12-22T22:56:19.407761Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": []
@@ -200,7 +200,7 @@
       ],
       "response": {
         "match_id": 98849,
-        "as_of": "2026-12-22T22:47:47.631530Z",
+        "as_of": "2026-12-22T22:56:19.974278Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": []
