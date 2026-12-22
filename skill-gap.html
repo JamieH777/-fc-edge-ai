@@ -1,0 +1,240 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FC EDGE Skill Gap</title>
+<style>
+:root{
+ --bg:#090d12;--panel:#111923;--panel2:#17222d;
+ --line:#24313d;--muted:#91a0ad;--green:#42e59a;
+ --white:#f4f7f8;--amber:#e9cf91;--red:#ff6b78
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+main{max-width:950px;margin:auto;padding:20px 14px 45px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:21px;font-weight:900;letter-spacing:1.5px}
+.brand span{color:var(--green)}
+h1{font-size:27px;margin:22px 0 4px}
+h2{font-size:17px;margin:24px 0 10px}
+.muted,small{color:var(--muted)}
+.card,.match{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:13px;padding:14px;margin:10px 0
+}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.metric small{display:block;font-size:11px}
+.metric strong{display:block;font-size:23px;margin-top:4px}
+.metric em{font-size:11px;color:var(--green);font-style:normal}
+button{
+ background:var(--panel2);color:white;border:1px solid var(--line);
+ padding:9px 13px;border-radius:9px
+}
+.league{color:var(--green);font-size:11px;font-weight:bold;text-transform:uppercase}
+.teams{font-weight:750;margin:8px 0}
+.pick{font-size:20px;color:var(--green);font-weight:850}
+.details{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.detail{background:var(--panel2);padding:9px;border-radius:8px}
+.detail small{display:block;font-size:10px}
+.detail b{font-size:15px}
+.notice,.empty{
+ padding:13px;background:#211b10;border:1px solid #6b5425;
+ color:var(--amber);border-radius:11px;font-size:12px;margin:12px 0
+}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--muted)}
+.good{color:var(--green)}
+footer{font-size:11px;color:var(--muted);margin-top:24px}
+@media(max-width:600px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ h1{font-size:23px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div>
+  <div class="brand">FC <span>EDGE</span> SKILL GAP</div>
+  <small id="updated">Loading model data…</small>
+ </div>
+ <button onclick="loadData()">Refresh</button>
+</header>
+
+<h1>High skill-gap matches</h1>
+<div class="muted">
+ Independent league-specific Elo ratings · Minimum 30 previous matches per player · Minimum 300 Elo gap
+</div>
+
+<div class="notice">
+ This is a separate experimental model. An Elo gap is not a guaranteed
+ win probability. Historical results are not a promise of future results.
+ Check the actual prematch odds and draw risk before considering any bet.
+</div>
+
+<h2>Current qualifying matches</h2>
+<div class="grid" id="summary"></div>
+<div id="predictions"><div class="empty">Loading predictions…</div></div>
+
+<h2>Historical chronological holdout test</h2>
+<div class="muted">
+ Final 30% of eligible historical matches. Draws count as non-wins for
+ the outright favourite. Ratings are updated after each historical match.
+</div>
+<div class="card" id="backtest">Loading backtest…</div>
+
+<h2>By competition — 300+ Elo gap</h2>
+<div class="card" id="competitions">Loading…</div>
+
+<footer>
+ FC EDGE Skill Gap · Independent of V2 · Historical Elo rating differences
+</footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+function pct(v){
+ return v===null||v===undefined?"—":Number(v).toFixed(2)+"%";
+}
+
+async function loadData(){
+ $("updated").textContent="Refreshing…";
+ try{
+  const response=await fetch("data/skill-gap.json?t="+Date.now(),{
+   cache:"no-store"
+  });
+  if(!response.ok)throw Error("Skill Gap data not available yet");
+  const data=await response.json();
+
+  $("updated").textContent=
+   "Last updated: "+new Date(data.updated_at).toLocaleString();
+
+  const settings=data.settings||{};
+  $("summary").innerHTML=`
+   <div class="card metric">
+    <small>Qualifying matches</small>
+    <strong>${data.prediction_count||0}</strong>
+    <em>Upcoming only</em>
+   </div>
+   <div class="card metric">
+    <small>Minimum Elo gap</small>
+    <strong>${settings.minimum_elo_gap||300}</strong>
+    <em>Rating points</em>
+   </div>
+   <div class="card metric">
+    <small>Player history</small>
+    <strong>${settings.minimum_player_matches||30}</strong>
+    <em>Matches each, in this league</em>
+   </div>`;
+
+  const picks=data.predictions||[];
+  if(!picks.length){
+   $("predictions").innerHTML=
+    '<div class="empty">No upcoming match currently meets the strict Skill Gap filters. This is expected when there are no large mismatches.</div>';
+  }else{
+   $("predictions").innerHTML=picks.map(p=>`
+    <article class="match">
+     <div class="league">${esc(p.league)}</div>
+     <div class="teams">
+      ${esc(p.home_player)} vs ${esc(p.away_player)}
+     </div>
+     <div class="pick">
+      Favourite: ${esc(p.favourite_player)}
+     </div>
+     <div class="details">
+      <div class="detail">
+       <small>Elo gap</small>
+       <b>${Number(p.elo_gap).toFixed(1)}</b>
+      </div>
+      <div class="detail">
+       <small>Favourite's rating</small>
+       <b>${Number(p.favourite==="HOME"?p.home_elo:p.away_elo).toFixed(1)}</b>
+      </div>
+      <div class="detail">
+       <small>Home player matches</small>
+       <b>${p.home_matches}</b>
+      </div>
+      <div class="detail">
+       <small>Away player matches</small>
+       <b>${p.away_matches}</b>
+      </div>
+     </div>
+     <small>
+      Kick-off: ${p.kickoff_utc?
+       new Date(p.kickoff_utc).toLocaleString():"Unavailable"}
+     </small>
+    </article>
+   `).join("");
+  }
+
+  const test=(data.historical_test||{});
+  const thresholds=test.thresholds||{};
+  $("backtest").innerHTML=`
+   <div class="muted">
+    ${Number(test.historical_eligible_matches||0).toLocaleString()}
+    eligible historical matches ·
+    ${Number(test.holdout_matches_before_threshold||0).toLocaleString()}
+    matches in holdout
+   </div>
+   <table>
+    <thead><tr>
+     <th>Minimum gap</th><th>Matches</th>
+     <th>Favourite wins</th><th>Win rate</th>
+     <th>95% interval</th>
+    </tr></thead>
+    <tbody>
+     ${[150,200,250,300,350].map(n=>{
+      const r=thresholds[String(n)]||{};
+      return `<tr>
+       <td>${n}+</td>
+       <td>${r.matches??0}</td>
+       <td>${r.outright_wins??0}</td>
+       <td class="good">${pct(r.outright_win_rate)}</td>
+       <td>${r.wilson_95_low===null||r.wilson_95_low===undefined?
+        "—":r.wilson_95_low+"%–"+r.wilson_95_high+"%"}</td>
+      </tr>`;
+     }).join("")}
+    </tbody>
+   </table>
+   <small>${esc(test.method||"")}</small>`;
+
+  const leagues=test.by_competition_at_300||{};
+  const names=Object.keys(leagues);
+  $("competitions").innerHTML=names.length?`
+   <table>
+    <thead><tr><th>Competition</th><th>Matches</th>
+    <th>Favourite win rate</th><th>95% interval</th></tr></thead>
+    <tbody>${names.map(name=>{
+     const r=leagues[name];
+     return `<tr>
+      <td>${esc(name)}</td>
+      <td>${r.matches}</td>
+      <td class="good">${pct(r.outright_win_rate)}</td>
+      <td>${r.wilson_95_low}%–${r.wilson_95_high}%</td>
+     </tr>`;
+    }).join("")}</tbody>
+   </table>`:'<small>No qualifying holdout samples by competition.</small>';
+
+ }catch(error){
+  $("updated").textContent="Could not load data";
+  $("predictions").innerHTML=
+   '<div class="empty">'+esc(error.message)+
+   '. Check that the GitHub workflow has completed successfully.</div>';
+ }
+}
+
+loadData();
+setInterval(loadData,15000);
+</script>
+</body>
+</html>
