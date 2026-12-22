@@ -179,10 +179,10 @@ footer{font-size:11px;color:var(--muted);margin-top:25px}
 </div>
 
 <div class="card" style="margin-bottom:10px">
- <label for="stakeAmount" class="muted" style="font-size:12px">
-  Stake per settled pick (€)
- </label>
- <input id="stakeAmount" type="number" min="0.01" step="0.50" value="10">
+ <small class="muted">
+  Quarter-Kelly simulation uses the bankroll entered above.
+  Only settled picks with positive estimated value and captured odds count toward simulated profit.
+ </small>
 </div>
 
 <div id="profitTracker">
@@ -301,12 +301,6 @@ function resultOdds(m){
  .slice(0,3);
 }
 
-/*
- Match the exact fixture and selected outcome.
- MoviOdds uses 1/X/2 codes.
- Esports Odds uses participant labels.
- Never use a price without a valid, fresh timestamp.
-*/
 function getSelectedOdds(p){
  if(!currentOddsData||!Array.isArray(currentOddsData.matches)){
   return {unavailable:true};
@@ -320,15 +314,11 @@ function getSelectedOdds(p){
  if(match.in_play)return {unavailable:true,inplay:true};
 
  const outcomeCode={
-  HOME:"1",
-  DRAW:"X",
-  AWAY:"2"
+  HOME:"1",DRAW:"X",AWAY:"2"
  }[p.recommended_pick];
 
  const selectedSide={
-  HOME:"home",
-  DRAW:"draw",
-  AWAY:"away"
+  HOME:"home",DRAW:"draw",AWAY:"away"
  }[p.recommended_pick];
 
  if(!outcomeCode)return {unavailable:true};
@@ -336,32 +326,23 @@ function getSelectedOdds(p){
  const isResultMarket=q=>
   /full\s*time\s*result|fulltime\s*result|match\s*result/i.test(q.group_name||"");
 
- const validQuote=q=>
-  isResultMarket(q)&&
-  Number(q.odds_dec)>1&&
-  !q.suspended&&
-  String(q.phase||"").toLowerCase()!=="inplay";
+ const quotes=(match.quotes||[]).filter(q=>
+  isResultMarket(q)&&Number(q.odds_dec)>1&&
+  !q.suspended&&String(q.phase||"").toLowerCase()!=="inplay"
+ );
 
- const quotes=(match.quotes||[]).filter(validQuote);
-
- // First try MoviOdds' explicit 1/X/2 outcome code.
  let quote=quotes.find(q=>
   String(q.n2||"").toUpperCase()===outcomeCode
  );
 
- // Fallback to Esports Odds participant labels.
  if(!quote){
   quote=quotes.find(q=>{
    if(q.source!=="Esports Odds")return false;
-
    const label=String(q.label||"").trim().toLowerCase();
-
    if(selectedSide==="draw")return label==="draw";
-
    const expected=String(
     selectedSide==="home"?match.home:match.away
    ).trim().toLowerCase();
-
    return label===expected;
   });
  }
@@ -369,15 +350,11 @@ function getSelectedOdds(p){
  if(!quote)return {unavailable:true};
 
  const odds=Number(quote.odds_dec);
-
- if(!Number.isFinite(odds)||odds<=1){
-  return {unavailable:true};
- }
+ if(!Number.isFinite(odds)||odds<=1)return {unavailable:true};
 
  const groupStatus=match.group_status||{};
  const marketStatus=groupStatus[String(quote.group_id)]||{};
 
- // Do not borrow the MoviOdds timestamp for another provider.
  const timestamp=Date.parse(
   quote.source==="Esports Odds"?
    (quote.ts||""):
@@ -389,7 +366,6 @@ function getSelectedOdds(p){
  }
 
  const age=Date.now()-timestamp;
-
  if(age<0||age>10*60*1000){
   return {unavailable:true,stale:true,odds};
  }
@@ -403,11 +379,6 @@ function getSelectedOdds(p){
  };
 }
 
-/*
- Quarter-Kelly:
- Full Kelly = (probability * decimal odds - 1) / (decimal odds - 1)
- Suggested stake = bankroll * Full Kelly * 0.25
-*/
 function quarterKellyStake(probabilityPct,odds,bankroll){
  const p=Number(probabilityPct)/100;
  const o=Number(odds);
@@ -416,7 +387,6 @@ function quarterKellyStake(probabilityPct,odds,bankroll){
  if(!(p>0&&p<1&&o>1&&b>0))return 0;
 
  const fullKelly=(p*o-1)/(o-1);
-
  if(fullKelly<=0)return 0;
 
  return b*fullKelly*0.25;
@@ -572,9 +542,7 @@ function renderPredictions(data){
   let valueText="—";
   let stakePerTen=0;
 
-  if(price.odds){
-   oddsText=price.odds.toFixed(2);
-  }
+  if(price.odds)oddsText=price.odds.toFixed(2);
 
   if(price.stale){
    stakeStatus="Market timestamp unavailable or stale. No stake calculated.";
@@ -662,23 +630,35 @@ function renderProfitTracker(data){
  const picks=data.picks||[];
  const settled=picks.filter(p=>p.status==="settled");
 
- const priced=settled.filter(p=>
-  p.profit_per_1_unit!==null&&
-  p.profit_per_1_unit!==undefined&&
-  Number.isFinite(Number(p.profit_per_1_unit))
+ const bankroll=Math.max(0,Number($("bankrollAmount").value||0));
+
+ const eligible=settled.filter(p=>
+  p.stake_eligible===true &&
+  Number(p.odds_decimal)>1 &&
+  Number(p.selected_probability)>0 &&
+  Number(p.quarter_kelly_fraction)>0
  );
 
  const wins=settled.filter(p=>p.correct===true).length;
  const losses=settled.filter(p=>p.correct===false).length;
+ const eligibleWins=eligible.filter(p=>p.correct===true).length;
+ const eligibleLosses=eligible.filter(p=>p.correct===false).length;
 
- const stake=Math.max(0,Number($("stakeAmount").value||10));
- const unitProfit=priced.reduce(
-  (sum,p)=>sum+Number(p.profit_per_1_unit),0
- );
+ let totalStaked=0;
+ let totalProfit=0;
 
- const totalProfit=unitProfit*stake;
- const totalStaked=priced.length*stake;
- const roi=totalStaked>0?(totalProfit/totalStaked)*100:null;
+ eligible.forEach(p=>{
+  const stake=bankroll*Number(p.quarter_kelly_fraction);
+  const odds=Number(p.odds_decimal);
+  totalStaked+=stake;
+  totalProfit+=p.correct===true?stake*(odds-1):-stake;
+ });
+
+ const roi=totalStaked>0?totalProfit/totalStaked*100:null;
+ const noOdds=settled.filter(p=>!(Number(p.odds_decimal)>1)).length;
+ const noValue=settled.filter(p=>
+  Number(p.odds_decimal)>1&&p.stake_eligible!==true
+ ).length;
 
  const moneyValue=v=>(v<0?"-€":"€")+Math.abs(v).toFixed(2);
 
@@ -687,7 +667,7 @@ function renderProfitTracker(data){
   <div class="card metric">
    <small>Predictions recorded</small>
    <strong>${picks.length}</strong>
-   <em>Saved permanently</em>
+   <em>All AI recommendations</em>
   </div>
   <div class="card metric">
    <small>Settled</small>
@@ -695,31 +675,44 @@ function renderProfitTracker(data){
    <em>${picks.length-settled.length} pending</em>
   </div>
   <div class="card metric">
-   <small>Wins / losses</small>
+   <small>All wins / losses</small>
    <strong>${wins} / ${losses}</strong>
-   <em>Settled picks</em>
+   <em>All settled predictions</em>
   </div>
   <div class="card metric">
-   <small>Strike rate</small>
+   <small>All-pick accuracy</small>
    <strong>${settled.length?pct(wins/settled.length*100):"—"}</strong>
-   <em>Settled picks</em>
+   <em>Not staking-filtered</em>
   </div>
   <div class="card metric">
-   <small>Simulated profit</small>
+   <small>Quarter-Kelly eligible</small>
+   <strong>${eligible.length}</strong>
+   <em>${eligibleWins} wins · ${eligibleLosses} losses</em>
+  </div>
+  <div class="card metric">
+   <small>Eligible accuracy</small>
+   <strong>${eligible.length?pct(eligibleWins/eligible.length*100):"—"}</strong>
+   <em>Positive value with captured odds</em>
+  </div>
+  <div class="card metric">
+   <small>Simulated Quarter-Kelly profit</small>
    <strong style="color:${totalProfit>=0?"var(--green)":"var(--red)"}">
-    ${priced.length?moneyValue(totalProfit):"—"}
+    ${eligible.length?moneyValue(totalProfit):"—"}
    </strong>
-   <em>${priced.length} settled picks with odds</em>
+   <em>Using €${bankroll.toFixed(2)} bankroll</em>
   </div>
   <div class="card metric">
    <small>Return on stake</small>
    <strong>${roi===null?"—":pct(roi)}</strong>
-   <em>Based on captured prices</em>
+   <em>Quarter-Kelly qualifying picks</em>
   </div>
  </div>
  <div class="muted" style="font-size:11px;margin-top:10px">
-  Assumes the same stake on every settled pick with recorded odds.
-  Uses captured prices, not your actual Bet365 bet slips.
+  Excluded: ${noOdds} settled picks without captured odds;
+  ${noValue} without positive estimated value.
+  Simulated stakes use the current bankroll and captured prices,
+  not actual bookmaker bet slips. Stakes are calculated independently
+  against the same bankroll; this is not a compounded bankroll history.
  </div>`;
 }
 
@@ -789,14 +782,11 @@ async function loadTrackerOnly(){
  }
 }
 
-$("stakeAmount").addEventListener("input",()=>{
- loadTrackerOnly();
-});
-
 $("bankrollAmount").addEventListener("input",()=>{
  if(currentPredictionsData){
   renderPredictions(currentPredictionsData);
  }
+ loadTrackerOnly();
 });
 
 loadAll();
