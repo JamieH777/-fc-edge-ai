@@ -1,3 +1,4 @@
+
 name: FC EDGE AI Data Engine
 
 on:
@@ -46,7 +47,7 @@ jobs:
 
           python - <<'PY'
           import json, os, re, subprocess
-          from datetime import datetime, timezone, timedelta
+          from datetime import datetime, timezone
           from collections import defaultdict
 
           NOW = datetime.now(timezone.utc)
@@ -88,62 +89,71 @@ jobs:
               "matches": matches
           })
 
+          # Fetch completed results on every five-minute workflow run.
           archive = read("data/esoccer-results.json", {"results": []})
-          previous = archive.get("updated_at")
-          due = True
+          archive.setdefault("results", [])
 
-          if previous:
-              try:
-                  dt = datetime.fromisoformat(previous.replace("Z", "+00:00"))
-                  due = NOW - dt >= timedelta(minutes=55)
-              except ValueError:
-                  due = True
+          response = subprocess.run([
+              "curl", "--compressed", "--fail", "--silent",
+              "--show-error", "--retry", "3",
+              "--retry-delay", "2", "--retry-all-errors",
+              "-H", "X-API-Key: " + os.environ["MOVIODDS_API_KEY"],
+              "https://moviodds.com/results?sport=soccer"
+          ], capture_output=True, text=True, check=True)
 
-          if due:
-              response = subprocess.run([
-                  "curl", "--compressed", "--fail", "--silent",
-                  "--show-error",
-                  "-H", "X-API-Key: " + os.environ["MOVIODDS_API_KEY"],
-                  "https://moviodds.com/results?sport=soccer"
-              ], capture_output=True, text=True, check=True)
+          payload = json.loads(response.stdout)
 
-              payload = json.loads(response.stdout)
-              known = {str(x.get("fixture_id")) for x in archive["results"]}
-              added = 0
+          known = {
+              str(x.get("fixture_id"))
+              for x in archive["results"]
+              if x.get("fixture_id") is not None
+          }
 
-              for item in payload.get("results", []):
-                  if item.get("status") != "finished" or not is_esoccer(item):
-                      continue
-                  fid = str(item.get("fixture_id") or "")
-                  if not fid or fid in known or not score_pair(item.get("final_score")):
-                      continue
+          added = 0
 
-                  archive["results"].append({
-                      "fixture_id": fid,
-                      "league": item.get("league"),
-                      "home": item.get("home"),
-                      "away": item.get("away"),
-                      "home_player": item.get("home_player") or player_name(item.get("home")),
-                      "away_player": item.get("away_player") or player_name(item.get("away")),
-                      "final_score": item.get("final_score"),
-                      "finished_at": item.get("finished_at"),
-                      "status": "finished"
-                  })
-                  known.add(fid)
-                  added += 1
+          for item in payload.get("results", []):
+              if item.get("status") != "finished" or not is_esoccer(item):
+                  continue
 
-              archive["updated_at"] = NOW.isoformat()
-              archive["source"] = "MoviOdds completed eSoccer results"
-              archive["match_count"] = len(archive["results"])
-              print("New completed results:", added)
+              fid = str(item.get("fixture_id") or "")
+
+              if not fid or fid in known or not score_pair(item.get("final_score")):
+                  continue
+
+              archive["results"].append({
+                  "fixture_id": fid,
+                  "league": item.get("league"),
+                  "home": item.get("home"),
+                  "away": item.get("away"),
+                  "home_player": item.get("home_player") or player_name(item.get("home")),
+                  "away_player": item.get("away_player") or player_name(item.get("away")),
+                  "final_score": item.get("final_score"),
+                  "finished_at": item.get("finished_at"),
+                  "status": "finished"
+              })
+
+              known.add(fid)
+              added += 1
+
+          archive["updated_at"] = NOW.isoformat()
+          archive["source"] = "MoviOdds completed eSoccer results"
+          archive["match_count"] = len(archive["results"])
+
+          print("New completed results:", added)
+          print("Total archived results:", len(archive["results"]))
 
           write("data/esoccer-results.json", archive)
 
-          results = sorted(archive["results"], key=lambda x: x.get("finished_at") or "")
+          results = sorted(
+              archive["results"],
+              key=lambda x: x.get("finished_at") or ""
+          )
+
           players = defaultdict(lambda: {
               "played": 0, "wins": 0, "draws": 0, "losses": 0,
               "form": [], "elo": 1500, "competitions": {}
           })
+
           h2h = {}
           K = 32
 
@@ -151,16 +161,21 @@ jobs:
               score = score_pair(match.get("final_score"))
               if not score:
                   continue
+
               home = match.get("home_player") or player_name(match.get("home"))
               away = match.get("away_player") or player_name(match.get("away"))
+
               if not home or not away or home == away:
                   continue
 
               league = match.get("league") or "Unknown"
               hs, aws = score
+
               h, a = players[home], players[away]
+
               expected = 1 / (1 + 10 ** ((a["elo"] - h["elo"]) / 400))
               actual = 1 if hs > aws else 0 if hs < aws else 0.5
+
               h["elo"] += K * (actual - expected)
               a["elo"] += K * ((1 - actual) - (1 - expected))
 
@@ -174,33 +189,49 @@ jobs:
                   p["draws"] += int(drawn)
                   p["losses"] += int(lost)
                   p["form"].append("W" if won else "D" if drawn else "L")
+
                   c = p["competitions"].setdefault(
-                      league, {"played": 0, "wins": 0, "draws": 0, "losses": 0}
+                      league,
+                      {"played": 0, "wins": 0, "draws": 0, "losses": 0}
                   )
+
                   c["played"] += 1
                   c["wins"] += int(won)
                   c["draws"] += int(drawn)
                   c["losses"] += int(lost)
 
               key = "|".join(sorted([home, away]))
+
               pair = h2h.setdefault(key, {
-                  "player_1": min(home, away), "player_2": max(home, away),
-                  "played": 0, "player_1_wins": 0,
-                  "player_2_wins": 0, "draws": 0
+                  "player_1": min(home, away),
+                  "player_2": max(home, away),
+                  "played": 0,
+                  "player_1_wins": 0,
+                  "player_2_wins": 0,
+                  "draws": 0
               })
+
               pair["played"] += 1
+
               if hs == aws:
                   pair["draws"] += 1
-              elif (hs > aws and home == pair["player_1"]) or (aws > hs and away == pair["player_1"]):
+              elif (
+                  (hs > aws and home == pair["player_1"])
+                  or (aws > hs and away == pair["player_1"])
+              ):
                   pair["player_1_wins"] += 1
               else:
                   pair["player_2_wins"] += 1
 
           player_output = {}
+
           for name, p in players.items():
               n = p["played"]
+
               player_output[name] = {
-                  "played": n, "wins": p["wins"], "draws": p["draws"],
+                  "played": n,
+                  "wins": p["wins"],
+                  "draws": p["draws"],
                   "losses": p["losses"],
                   "win_rate": round(100 * p["wins"] / n, 1),
                   "elo": round(p["elo"], 1),
@@ -211,96 +242,158 @@ jobs:
               }
 
           write("data/player-stats.json", {
-              "updated_at": NOW.isoformat(), "source": "Completed eSoccer results",
-              "player_count": len(player_output), "match_count": len(results),
+              "updated_at": NOW.isoformat(),
+              "source": "Completed eSoccer results",
+              "player_count": len(player_output),
+              "match_count": len(results),
               "players": player_output
           })
+
           write("data/head-to-head.json", {
-              "updated_at": NOW.isoformat(), "pair_count": len(h2h), "pairs": h2h
+              "updated_at": NOW.isoformat(),
+              "pair_count": len(h2h),
+              "pairs": h2h
           })
 
           def form_score(p):
               form = p["form"][-10:]
+
               if not form:
                   return 0
-              points = sum(1 if x == "W" else 0.5 if x == "D" else 0 for x in form)
+
+              points = sum(
+                  1 if x == "W" else 0.5 if x == "D" else 0
+                  for x in form
+              )
+
               return (points / len(form) - 0.5) * 120
 
           def competition_score(p, league):
               c = p["competitions"].get(league)
+
               if not c or c["played"] < 3:
                   return 0
+
               points = c["wins"] + 0.5 * c["draws"]
+
               return (points / c["played"] - 0.5) * 100
 
           def market_probabilities(match):
               quotes = [
                   q for q in match.get("quotes", [])
-                  if re.search(r"full\s*time\s*result|fulltime\s*result", q.get("group_name", ""), re.I)
+                  if re.search(
+                      r"full\s*time\s*result|fulltime\s*result",
+                      q.get("group_name", ""),
+                      re.I
+                  )
                   and not q.get("suspended")
                   and float(q.get("odds_dec") or 0) > 1
               ]
+
               probs = {}
+
               for q in quotes:
-                  label = str(q.get("label") or q.get("side") or "").lower()
+                  label = str(
+                      q.get("label") or q.get("side") or ""
+                  ).lower()
+
                   value = 1 / float(q["odds_dec"])
+
                   if label == "draw" or label == "x":
                       probs["draw"] = value
                   elif label and label in str(match.get("home") or "").lower():
                       probs["home"] = value
                   elif label and label in str(match.get("away") or "").lower():
                       probs["away"] = value
+
               if len(probs) != 3:
                   return None
-              total = sum(probs.values())
-              return {k: v / total for k, v in probs.items()} if total else None
 
-          pred_data = read("data/predictions.json", {"predictions": []})
+              total = sum(probs.values())
+
+              return {
+                  k: v / total for k, v in probs.items()
+              } if total else None
+
+          pred_data = read(
+              "data/predictions.json",
+              {"predictions": []}
+          )
+
           predictions = pred_data.get("predictions", [])
+
           prediction_by_fixture = {
-              str(p.get("fixture_id")): p for p in predictions
+              str(p.get("fixture_id")): p
+              for p in predictions
               if p.get("fixture_id") is not None
           }
 
           for match in matches:
               fid = str(match.get("id") or "")
+
               if not fid or match.get("in_play"):
                   continue
+
               previous_prediction = prediction_by_fixture.get(fid)
+
               if previous_prediction and previous_prediction.get("status") == "settled":
                   continue
 
               home = player_name(match.get("home"))
               away = player_name(match.get("away"))
+
               if home not in player_output or away not in player_output:
                   continue
 
               hp, ap = player_output[home], player_output[away]
+
               if hp["played"] < 5 or ap["played"] < 5:
                   continue
 
               league = match.get("league") or "Unknown"
+
               rating_diff = hp["elo"] - ap["elo"]
-              rating_diff += form_score(players[home]) - form_score(players[away])
-              rating_diff += competition_score(players[home], league) - competition_score(players[away], league)
+
+              rating_diff += (
+                  form_score(players[home])
+                  - form_score(players[away])
+              )
+
+              rating_diff += (
+                  competition_score(players[home], league)
+                  - competition_score(players[away], league)
+              )
 
               key = "|".join(sorted([home, away]))
               pair = h2h.get(key)
+
               if pair and pair["played"] >= 3:
                   if home == pair["player_1"]:
-                      h2h_diff = pair["player_1_wins"] - pair["player_2_wins"]
+                      h2h_diff = (
+                          pair["player_1_wins"] - pair["player_2_wins"]
+                      )
                   else:
-                      h2h_diff = pair["player_2_wins"] - pair["player_1_wins"]
+                      h2h_diff = (
+                          pair["player_2_wins"] - pair["player_1_wins"]
+                      )
+
                   rating_diff += max(-60, min(60, h2h_diff * 2))
 
               decisive_home = 1 / (1 + 10 ** (-rating_diff / 400))
+
               draw_rates = [
                   players[home]["draws"] / max(1, players[home]["played"]),
                   players[away]["draws"] / max(1, players[away]["played"])
               ]
+
               draw_rate = sum(draw_rates) / 2
+
               if pair and pair["played"] >= 3:
-                  draw_rate = (draw_rate * 2 + pair["draws"] / pair["played"]) / 3
+                  draw_rate = (
+                      draw_rate * 2
+                      + pair["draws"] / pair["played"]
+                  ) / 3
+
               draw_prob = max(0.10, min(0.35, draw_rate))
 
               model = {
@@ -310,11 +403,19 @@ jobs:
               }
 
               market = market_probabilities(match)
+
               if market:
-                  model = {k: 0.8 * model[k] + 0.2 * market[k] for k in model}
+                  model = {
+                      k: 0.8 * model[k] + 0.2 * market[k]
+                      for k in model
+                  }
 
               total = sum(model.values())
-              model = {k: round(v / total * 100, 1) for k, v in model.items()}
+
+              model = {
+                  k: round(v / total * 100, 1)
+                  for k, v in model.items()
+              }
 
               refreshed_prediction = {
                   "fixture_id": fid,
@@ -336,25 +437,46 @@ jobs:
                   predictions.append(refreshed_prediction)
                   prediction_by_fixture[fid] = refreshed_prediction
 
-          result_map = {str(r.get("fixture_id")): r for r in results}
+          result_map = {
+              str(r.get("fixture_id")): r
+              for r in results
+          }
+
           for p in predictions:
               result = result_map.get(str(p.get("fixture_id")))
+
               if not result or p.get("status") != "pending":
                   continue
+
               score = score_pair(result.get("final_score"))
+
               if not score:
                   continue
+
               hs, aws = score
-              actual = "home" if hs > aws else "away" if hs < aws else "draw"
-              p["actual"] = actual
-              p["status"] = "settled"
-              p["correct"] = p.get(actual + "_probability", 0) == max(
-                  p.get("home_probability", 0),
-                  p.get("draw_probability", 0),
-                  p.get("away_probability", 0)
+
+              actual = (
+                  "home" if hs > aws
+                  else "away" if hs < aws
+                  else "draw"
               )
 
-          settled = [p for p in predictions if p.get("status") == "settled"]
+              p["actual"] = actual
+              p["status"] = "settled"
+              p["correct"] = (
+                  p.get(actual + "_probability", 0)
+                  == max(
+                      p.get("home_probability", 0),
+                      p.get("draw_probability", 0),
+                      p.get("away_probability", 0)
+                  )
+              )
+
+          settled = [
+              p for p in predictions
+              if p.get("status") == "settled"
+          ]
+
           correct = sum(bool(p.get("correct")) for p in settled)
 
           write("data/predictions.json", {
@@ -362,7 +484,10 @@ jobs:
               "prediction_count": len(predictions),
               "settled_count": len(settled),
               "correct_count": correct,
-              "accuracy_percent": round(100 * correct / len(settled), 1) if settled else None,
+              "accuracy_percent": (
+                  round(100 * correct / len(settled), 1)
+                  if settled else None
+              ),
               "predictions": predictions
           })
 
