@@ -237,18 +237,20 @@
       "away_probability": 27.9,
       "selected_probability": 57.2,
       "model": "FC EDGE AI Independent Performance Model",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.65,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-21T23:20:59.894856286Z",
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null,
+      "actual_outcome": "HOME",
+      "correct": true,
+      "profit_per_1_unit": 0.65,
       "all_outcome_odds": {
         "home": 1.65,
         "draw": 5.5,
         "away": 3.1
-      }
+      },
+      "final_score": "5-2",
+      "finished_at": "2026-12-22T00:03:30.72862Z"
     },
     {
       "fixture_id": "206624390",
@@ -263,18 +265,20 @@
       "away_probability": 19.3,
       "selected_probability": 58.7,
       "model": "FC EDGE AI Independent Performance Model",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.65,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-21T23:24:32.600576837Z",
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null,
+      "actual_outcome": "HOME",
+      "correct": true,
+      "profit_per_1_unit": 0.65,
       "all_outcome_odds": {
         "home": 1.65,
         "draw": 3.7,
         "away": 4.333333333333334
-      }
+      },
+      "final_score": "2-1",
+      "finished_at": "2026-12-22T00:02:30.201923Z"
     },
     {
       "fixture_id": "206621620",
@@ -289,18 +293,20 @@
       "away_probability": 11.3,
       "selected_probability": 74.5,
       "model": "FC EDGE AI Independent Performance Model",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.25,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-21T23:29:17.241919815Z",
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null,
+      "actual_outcome": "HOME",
+      "correct": true,
+      "profit_per_1_unit": 0.25,
       "all_outcome_odds": {
         "home": 1.25,
         "draw": 6.0,
         "away": 7.0
-      }
+      },
+      "final_score": "7-4",
+      "finished_at": "2026-12-22T00:06:30.135292Z"
     },
     {
       "fixture_id": "206621624",
@@ -315,18 +321,20 @@
       "away_probability": 18.5,
       "selected_probability": 67.0,
       "model": "FC EDGE AI Independent Performance Model",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.3333333333333333,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-21T23:20:56.393860479Z",
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null,
+      "actual_outcome": "HOME",
+      "correct": true,
+      "profit_per_1_unit": 0.3333,
       "all_outcome_odds": {
         "home": 1.3333333333333333,
         "draw": 5.75,
         "away": 5.5
-      }
+      },
+      "final_score": "4-3",
+      "finished_at": "2026-12-22T00:06:30.135292Z"
     },
     {
       "fixture_id": "206617732",
@@ -341,18 +349,20 @@
       "away_probability": 59.1,
       "selected_probability": 59.1,
       "model": "FC EDGE AI Independent Performance Model",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.48,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-21T23:23:56.104080961Z",
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null,
+      "actual_outcome": "AWAY",
+      "correct": true,
+      "profit_per_1_unit": 0.48,
       "all_outcome_odds": {
         "home": 3.3,
         "draw": 7.0,
         "away": 1.48
-      }
+      },
+      "final_score": "2-3",
+      "finished_at": "2026-12-22T00:13:30.12949Z"
     },
     {
       "fixture_id": "206622555",
@@ -367,18 +377,20 @@
       "away_probability": 72.4,
       "selected_probability": 72.4,
       "model": "FC EDGE AI Independent Performance Model",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.2222222222222223,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-21T23:21:02.145089965Z",
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null,
+      "actual_outcome": "AWAY",
+      "correct": true,
+      "profit_per_1_unit": 0.2222,
       "all_outcome_odds": {
         "home": 7.5,
         "draw": 6.25,
         "away": 1.2222222222222223
-      }
+      },
+      "final_score": "2-3",
+      "finished_at": "2026-12-22T00:14:30.132722Z"
     },
     {
       "fixture_id": "206622557",
@@ -393,18 +405,20 @@
       "away_probability": 14.4,
       "selected_probability": 70.9,
       "model": "FC EDGE AI Independent Performance Model",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.2857142857142856,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-21T23:26:42.822327455Z",
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null,
+      "actual_outcome": "HOME",
+      "correct": true,
+      "profit_per_1_unit": 0.2857,
       "all_outcome_odds": {
         "home": 1.2857142857142856,
         "draw": 7.0,
         "away": 5.25
-      }
+      },
+      "final_score": "4-1",
+      "finished_at": "2026-12-22T00:15:37.963282Z"
     },
     {
       "fixture_id": "206621628",
@@ -419,18 +433,20 @@
       "away_probability": 72.4,
       "selected_probability": 72.4,
       "model": "FC EDGE AI Independent Performance Model",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.3333333333333333,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-21T23:29:18.143886526Z",
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null,
+      "actual_outcome": "AWAY",
+      "correct": true,
+      "profit_per_1_unit": 0.3333,
       "all_outcome_odds": {
         "home": 5.75,
         "draw": 5.0,
         "away": 1.3333333333333333
-      }
+      },
+      "final_score": "0-3",
+      "finished_at": "2026-12-22T00:14:30.132722Z"
     },
     {
       "fixture_id": "206617735",
@@ -445,18 +461,20 @@
       "away_probability": 69.1,
       "selected_probability": 69.1,
       "model": "FC EDGE AI Independent Performance Model",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.5333333333333332,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-21T23:24:01.462457352Z",
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null,
+      "actual_outcome": "AWAY",
+      "correct": true,
+      "profit_per_1_unit": 0.5333,
       "all_outcome_odds": {
         "home": 3.5,
         "draw": 5.75,
         "away": 1.5333333333333332
-      }
+      },
+      "final_score": "1-3",
+      "finished_at": "2026-12-22T00:28:30.192633Z"
     },
     {
       "fixture_id": "206624416",
@@ -471,18 +489,20 @@
       "away_probability": 21.6,
       "selected_probability": 56.9,
       "model": "FC EDGE AI Independent Performance Model",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.5714285714285714,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-21T23:23:56.219108394Z",
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null,
+      "actual_outcome": "DRAW",
+      "correct": false,
+      "profit_per_1_unit": -1.0,
       "all_outcome_odds": {
         "home": 1.5714285714285714,
         "draw": 4.0,
         "away": 4.333333333333334
-      }
+      },
+      "final_score": "1-1",
+      "finished_at": "2026-12-22T00:32:30.202913Z"
     },
     {
       "fixture_id": "206621648",
@@ -497,7 +517,7 @@
       "away_probability": 19.3,
       "selected_probability": 66.1,
       "model": "FC EDGE AI Independent Performance Model",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.42,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-21T23:45:07.12892807Z",
@@ -506,9 +526,11 @@
         "draw": 5.0,
         "away": 4.75
       },
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null
+      "actual_outcome": "HOME",
+      "correct": true,
+      "profit_per_1_unit": 0.42,
+      "final_score": "3-1",
+      "finished_at": "2026-12-22T00:32:30.202913Z"
     },
     {
       "fixture_id": "206617741",
@@ -523,7 +545,7 @@
       "away_probability": 71.5,
       "selected_probability": 71.5,
       "model": "FC EDGE AI Independent Performance Model",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.2,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-22T00:13:56.540662877Z",
@@ -532,9 +554,11 @@
         "draw": 8.0,
         "away": 1.2
       },
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null
+      "actual_outcome": "AWAY",
+      "correct": true,
+      "profit_per_1_unit": 0.2,
+      "final_score": "1-2",
+      "finished_at": "2026-12-22T00:44:30.194809Z"
     },
     {
       "fixture_id": "206617743",
@@ -549,7 +573,7 @@
       "away_probability": 28.9,
       "selected_probability": 56.6,
       "model": "FC EDGE AI Independent Performance Model",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.75,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-22T00:00:56.718644797Z",
@@ -558,9 +582,11 @@
         "draw": 6.5,
         "away": 2.55
       },
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null
+      "actual_outcome": "DRAW",
+      "correct": false,
+      "profit_per_1_unit": -1.0,
+      "final_score": "3-3",
+      "finished_at": "2026-12-22T00:44:30.194809Z"
     },
     {
       "fixture_id": "206621656",
@@ -575,7 +601,7 @@
       "away_probability": 16.9,
       "selected_probability": 69.1,
       "model": "FC EDGE AI Independent Performance Model",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.38,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-21T23:45:03.562331841Z",
@@ -584,9 +610,11 @@
         "draw": 5.5,
         "away": 4.75
       },
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null
+      "actual_outcome": "HOME",
+      "correct": true,
+      "profit_per_1_unit": 0.38,
+      "final_score": "3-1",
+      "finished_at": "2026-12-22T00:41:30.182316Z"
     },
     {
       "fixture_id": "206621666",
@@ -601,7 +629,7 @@
       "away_probability": 13.4,
       "selected_probability": 71.9,
       "model": "FC EDGE AI Independent Performance Model",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.3333333333333333,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-21T23:45:07.223117665Z",
@@ -610,9 +638,11 @@
         "draw": 5.25,
         "away": 5.75
       },
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null
+      "actual_outcome": "HOME",
+      "correct": true,
+      "profit_per_1_unit": 0.3333,
+      "final_score": "3-2",
+      "finished_at": "2026-12-22T00:41:30.182316Z"
     },
     {
       "fixture_id": "206622561",
@@ -627,7 +657,7 @@
       "away_probability": 24.5,
       "selected_probability": 57.7,
       "model": "FC EDGE AI Independent Performance Model — Calibrated",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.7272727272727273,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-21T23:50:46.588888355Z",
@@ -636,9 +666,11 @@
         "draw": 4.2,
         "away": 3.3
       },
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null
+      "actual_outcome": "HOME",
+      "correct": true,
+      "profit_per_1_unit": 0.7273,
+      "final_score": "4-0",
+      "finished_at": "2026-12-22T00:27:37.965046Z"
     },
     {
       "fixture_id": "206622574",
@@ -653,7 +685,7 @@
       "away_probability": 5.0,
       "selected_probability": 84.8,
       "model": "FC EDGE AI Independent Performance Model — Calibrated",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.1111111111111112,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-21T23:48:03.894537584Z",
@@ -662,9 +694,11 @@
         "draw": 7.0,
         "away": 12.0
       },
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null
+      "actual_outcome": "HOME",
+      "correct": true,
+      "profit_per_1_unit": 0.1111,
+      "final_score": "6-2",
+      "finished_at": "2026-12-22T00:26:30.18287Z"
     },
     {
       "fixture_id": "206622580",
@@ -679,7 +713,7 @@
       "away_probability": 68.0,
       "selected_probability": 68.0,
       "model": "FC EDGE AI Independent Performance Model — Calibrated",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.25,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-21T23:51:27.011480176Z",
@@ -688,9 +722,11 @@
         "draw": 6.0,
         "away": 1.25
       },
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null
+      "actual_outcome": "AWAY",
+      "correct": true,
+      "profit_per_1_unit": 0.25,
+      "final_score": "2-5",
+      "finished_at": "2026-12-22T00:38:30.205057Z"
     },
     {
       "fixture_id": "206622583",
@@ -705,7 +741,7 @@
       "away_probability": 84.8,
       "selected_probability": 84.8,
       "model": "FC EDGE AI Independent Performance Model — Calibrated",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.1111111111111112,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-21T23:48:04.297010615Z",
@@ -714,9 +750,11 @@
         "draw": 9.5,
         "away": 1.1111111111111112
       },
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null
+      "actual_outcome": "AWAY",
+      "correct": true,
+      "profit_per_1_unit": 0.1111,
+      "final_score": "3-9",
+      "finished_at": "2026-12-22T00:38:30.205057Z"
     },
     {
       "fixture_id": "206621670",
@@ -731,7 +769,7 @@
       "away_probability": 73.2,
       "selected_probability": 73.2,
       "model": "FC EDGE AI Independent Performance Model — Calibrated",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.25,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-22T00:05:56.056071171Z",
@@ -740,9 +778,11 @@
         "draw": 6.0,
         "away": 1.25
       },
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null
+      "actual_outcome": "AWAY",
+      "correct": true,
+      "profit_per_1_unit": 0.25,
+      "final_score": "2-5",
+      "finished_at": "2026-12-22T00:52:38.042942Z"
     },
     {
       "fixture_id": "206621674",
@@ -757,7 +797,7 @@
       "away_probability": 66.4,
       "selected_probability": 66.4,
       "model": "FC EDGE AI Independent Performance Model — Calibrated",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.3333333333333333,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-22T00:05:56.066839193Z",
@@ -766,9 +806,11 @@
         "draw": 5.5,
         "away": 1.3333333333333333
       },
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null
+      "actual_outcome": "AWAY",
+      "correct": true,
+      "profit_per_1_unit": 0.3333,
+      "final_score": "0-3",
+      "finished_at": "2026-12-22T00:51:30.182822Z"
     },
     {
       "fixture_id": "206617745",
@@ -835,7 +877,7 @@
       "away_probability": 1.8,
       "selected_probability": 91.3,
       "model": "FC EDGE AI Independent Performance Model — Calibrated",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.0625,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-22T00:19:02.278644988Z",
@@ -844,9 +886,11 @@
         "draw": 10.0,
         "away": 12.0
       },
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null
+      "actual_outcome": "HOME",
+      "correct": true,
+      "profit_per_1_unit": 0.0625,
+      "final_score": "4-0",
+      "finished_at": "2026-12-22T00:50:30.187401Z"
     },
     {
       "fixture_id": "206622603",
@@ -861,7 +905,7 @@
       "away_probability": 59.3,
       "selected_probability": 59.3,
       "model": "FC EDGE AI Independent Performance Model — Calibrated",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.5333333333333332,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-22T00:20:56.063057283Z",
@@ -870,9 +914,11 @@
         "draw": 5.25,
         "away": 1.5333333333333332
       },
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null
+      "actual_outcome": "AWAY",
+      "correct": true,
+      "profit_per_1_unit": 0.5333,
+      "final_score": "2-3",
+      "finished_at": "2026-12-22T00:50:30.187401Z"
     },
     {
       "fixture_id": "206622606",
@@ -1107,17 +1153,225 @@
       "actual_outcome": null,
       "correct": null,
       "profit_per_1_unit": null
+    },
+    {
+      "fixture_id": "206647178",
+      "recorded_at": "2026-12-22T01:01:04.514364+00:00",
+      "league": "Esoccer H2H GG League - 8 mins play",
+      "home_player": "CHASER",
+      "away_player": "DIRECTOR",
+      "kickoff_utc": "2026-12-22T01:12:00Z",
+      "selection": "AWAY",
+      "home_probability": 19.4,
+      "draw_probability": 20.2,
+      "away_probability": 60.4,
+      "selected_probability": 60.4,
+      "model": "FC EDGE AI Independent Performance Model — Calibrated",
+      "status": "pending",
+      "odds_decimal": 2.25,
+      "odds_source": "MoviOdds",
+      "odds_recorded_at": "2026-12-22T00:27:09.834351376Z",
+      "all_outcome_odds": {
+        "home": 2.7,
+        "draw": 3.3,
+        "away": 2.25
+      },
+      "actual_outcome": null,
+      "correct": null,
+      "profit_per_1_unit": null
+    },
+    {
+      "fixture_id": "206624456",
+      "recorded_at": "2026-12-22T01:01:04.514364+00:00",
+      "league": "Esoccer H2H GG League - 8 mins play",
+      "home_player": "DUSK",
+      "away_player": "INFERNO",
+      "kickoff_utc": "2026-12-22T01:38:00Z",
+      "selection": "AWAY",
+      "home_probability": 18.5,
+      "draw_probability": 21.1,
+      "away_probability": 60.4,
+      "selected_probability": 60.4,
+      "model": "FC EDGE AI Independent Performance Model — Calibrated",
+      "status": "pending",
+      "odds_decimal": 1.6153846153846154,
+      "odds_source": "MoviOdds",
+      "odds_recorded_at": "2026-12-22T00:56:56.038779573Z",
+      "all_outcome_odds": {
+        "home": 4.333333333333334,
+        "draw": 3.7,
+        "away": 1.6153846153846154
+      },
+      "actual_outcome": null,
+      "correct": null,
+      "profit_per_1_unit": null
+    },
+    {
+      "fixture_id": "206622623",
+      "recorded_at": "2026-12-22T01:01:04.514364+00:00",
+      "league": "Esoccer Battle - 8 mins play",
+      "home_player": "tizzy",
+      "away_player": "Nightxx",
+      "kickoff_utc": "2026-12-22T01:39:00Z",
+      "selection": "HOME",
+      "home_probability": 68.0,
+      "draw_probability": 16.0,
+      "away_probability": 16.0,
+      "selected_probability": 68.0,
+      "model": "FC EDGE AI Independent Performance Model — Calibrated",
+      "status": "pending",
+      "odds_decimal": 1.2222222222222223,
+      "odds_source": "MoviOdds",
+      "odds_recorded_at": "2026-12-22T00:51:07.655299684Z",
+      "all_outcome_odds": {
+        "home": 1.2222222222222223,
+        "draw": 6.25,
+        "away": 7.0
+      },
+      "actual_outcome": null,
+      "correct": null,
+      "profit_per_1_unit": null
+    },
+    {
+      "fixture_id": "206622633",
+      "recorded_at": "2026-12-22T01:01:04.514364+00:00",
+      "league": "Esoccer Battle - 8 mins play",
+      "home_player": "Kavviro",
+      "away_player": "RedDevil",
+      "kickoff_utc": "2026-12-22T01:39:00Z",
+      "selection": "HOME",
+      "home_probability": 91.3,
+      "draw_probability": 6.4,
+      "away_probability": 2.3,
+      "selected_probability": 91.3,
+      "model": "FC EDGE AI Independent Performance Model — Calibrated",
+      "status": "pending",
+      "odds_decimal": 1.0833333333333333,
+      "odds_source": "MoviOdds",
+      "odds_recorded_at": "2026-12-22T00:50:56.046314496Z",
+      "all_outcome_odds": {
+        "home": 1.0833333333333333,
+        "draw": 9.0,
+        "away": 11.0
+      },
+      "actual_outcome": null,
+      "correct": null,
+      "profit_per_1_unit": null
+    },
+    {
+      "fixture_id": "206621716",
+      "recorded_at": "2026-12-22T01:01:04.514364+00:00",
+      "league": "Esoccer Battle Volta - 6 mins play",
+      "home_player": "Senya",
+      "away_player": "fantazer",
+      "kickoff_utc": "2026-12-22T01:40:00Z",
+      "selection": "AWAY",
+      "home_probability": 18.6,
+      "draw_probability": 14.9,
+      "away_probability": 66.5,
+      "selected_probability": 66.5,
+      "model": "FC EDGE AI Independent Performance Model — Calibrated",
+      "status": "pending",
+      "odds_decimal": 1.38,
+      "odds_source": "MoviOdds",
+      "odds_recorded_at": "2026-12-22T00:56:56.112291759Z",
+      "all_outcome_odds": {
+        "home": 4.75,
+        "draw": 5.5,
+        "away": 1.38
+      },
+      "actual_outcome": null,
+      "correct": null,
+      "profit_per_1_unit": null
+    },
+    {
+      "fixture_id": "206621722",
+      "recorded_at": "2026-12-22T01:01:04.514364+00:00",
+      "league": "Esoccer Battle Volta - 6 mins play",
+      "home_player": "Uruchi",
+      "away_player": "Sheva",
+      "kickoff_utc": "2026-12-22T01:40:00Z",
+      "selection": "AWAY",
+      "home_probability": 11.7,
+      "draw_probability": 15.1,
+      "away_probability": 73.3,
+      "selected_probability": 73.3,
+      "model": "FC EDGE AI Independent Performance Model — Calibrated",
+      "status": "pending",
+      "odds_decimal": 1.2857142857142856,
+      "odds_source": "MoviOdds",
+      "odds_recorded_at": "2026-12-22T01:00:03.468937925Z",
+      "all_outcome_odds": {
+        "home": 6.5,
+        "draw": 5.5,
+        "away": 1.2857142857142856
+      },
+      "actual_outcome": null,
+      "correct": null,
+      "profit_per_1_unit": null
+    },
+    {
+      "fixture_id": "206621730",
+      "recorded_at": "2026-12-22T01:01:04.514364+00:00",
+      "league": "Esoccer Battle Volta - 6 mins play",
+      "home_player": "Sheva",
+      "away_player": "Senya",
+      "kickoff_utc": "2026-12-22T01:49:00Z",
+      "selection": "HOME",
+      "home_probability": 73.3,
+      "draw_probability": 14.9,
+      "away_probability": 11.8,
+      "selected_probability": 73.3,
+      "model": "FC EDGE AI Independent Performance Model — Calibrated",
+      "status": "pending",
+      "odds_decimal": 1.2222222222222223,
+      "odds_source": "MoviOdds",
+      "odds_recorded_at": "2026-12-22T01:00:03.468937925Z",
+      "all_outcome_odds": {
+        "home": 1.2222222222222223,
+        "draw": 6.25,
+        "away": 7.0
+      },
+      "actual_outcome": null,
+      "correct": null,
+      "profit_per_1_unit": null
+    },
+    {
+      "fixture_id": "206621745",
+      "recorded_at": "2026-12-22T01:01:04.514364+00:00",
+      "league": "Esoccer Battle Volta - 6 mins play",
+      "home_player": "fantazer",
+      "away_player": "Koss",
+      "kickoff_utc": "2026-12-22T01:49:00Z",
+      "selection": "HOME",
+      "home_probability": 66.5,
+      "draw_probability": 15.6,
+      "away_probability": 17.9,
+      "selected_probability": 66.5,
+      "model": "FC EDGE AI Independent Performance Model — Calibrated",
+      "status": "pending",
+      "odds_decimal": 1.2222222222222223,
+      "odds_source": "MoviOdds",
+      "odds_recorded_at": "2026-12-22T00:59:33.705833941Z",
+      "all_outcome_odds": {
+        "home": 1.2222222222222223,
+        "draw": 6.5,
+        "away": 7.5
+      },
+      "actual_outcome": null,
+      "correct": null,
+      "profit_per_1_unit": null
     }
   ],
   "source_model": "FC EDGE AI Independent Performance Model",
-  "updated_at": "2026-12-22T00:49:37.211343+00:00",
-  "total_recorded": 42,
-  "pending_count": 34,
-  "settled_count": 8,
-  "wins": 6,
-  "losses": 2,
-  "accuracy_percent": 75.0,
-  "settled_with_odds_count": 8,
-  "profit_per_1_unit_stake": -0.2929,
-  "roi_percent_on_priced_picks": -3.66
+  "updated_at": "2026-12-22T01:01:04.514364+00:00",
+  "total_recorded": 50,
+  "pending_count": 19,
+  "settled_count": 31,
+  "wins": 27,
+  "losses": 4,
+  "accuracy_percent": 87.1,
+  "settled_with_odds_count": 31,
+  "profit_per_1_unit_stake": 5.1568,
+  "roi_percent_on_priced_picks": 16.63
 }
