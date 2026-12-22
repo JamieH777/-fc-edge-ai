@@ -965,7 +965,7 @@
       "away_probability": 60.1,
       "selected_probability": 60.1,
       "model": "FC EDGE AI Independent Performance Model — Calibrated",
-      "status": "pending",
+      "status": "settled",
       "odds_decimal": 1.65,
       "odds_source": "MoviOdds",
       "odds_recorded_at": "2026-12-22T00:30:01.513666832Z",
@@ -974,9 +974,11 @@
         "draw": 5.75,
         "away": 1.65
       },
-      "actual_outcome": null,
-      "correct": null,
-      "profit_per_1_unit": null
+      "actual_outcome": "AWAY",
+      "correct": true,
+      "profit_per_1_unit": null,
+      "final_score": "1-2",
+      "finished_at": "2026-12-22T01:13:30.4365Z"
     },
     {
       "fixture_id": "206621694",
@@ -1106,7 +1108,10 @@
       },
       "actual_outcome": null,
       "correct": null,
-      "profit_per_1_unit": null
+      "profit_per_1_unit": null,
+      "expected_value": -0.0191,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206622618",
@@ -1132,7 +1137,10 @@
       },
       "actual_outcome": null,
       "correct": null,
-      "profit_per_1_unit": null
+      "profit_per_1_unit": null,
+      "expected_value": -0.046,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206617766",
@@ -1158,7 +1166,10 @@
       },
       "actual_outcome": null,
       "correct": null,
-      "profit_per_1_unit": null
+      "profit_per_1_unit": 0.5,
+      "expected_value": 0.1115,
+      "quarter_kelly_fraction": 0.05575,
+      "stake_eligible": true
     },
     {
       "fixture_id": "206647178",
@@ -1210,7 +1221,10 @@
       },
       "actual_outcome": null,
       "correct": null,
-      "profit_per_1_unit": null
+      "profit_per_1_unit": null,
+      "expected_value": -0.024308,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206622623",
@@ -1236,7 +1250,10 @@
       },
       "actual_outcome": null,
       "correct": null,
-      "profit_per_1_unit": null
+      "profit_per_1_unit": null,
+      "expected_value": -0.168889,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206622633",
@@ -1262,7 +1279,10 @@
       },
       "actual_outcome": null,
       "correct": null,
-      "profit_per_1_unit": null
+      "profit_per_1_unit": null,
+      "expected_value": -0.010917,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206621716",
@@ -1288,7 +1308,10 @@
       },
       "actual_outcome": null,
       "correct": null,
-      "profit_per_1_unit": null
+      "profit_per_1_unit": null,
+      "expected_value": -0.0823,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206621722",
@@ -1314,7 +1337,10 @@
       },
       "actual_outcome": null,
       "correct": null,
-      "profit_per_1_unit": null
+      "profit_per_1_unit": null,
+      "expected_value": -0.057571,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206621730",
@@ -1340,7 +1366,10 @@
       },
       "actual_outcome": null,
       "correct": null,
-      "profit_per_1_unit": null
+      "profit_per_1_unit": null,
+      "expected_value": -0.104111,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206621745",
@@ -1366,7 +1395,10 @@
       },
       "actual_outcome": null,
       "correct": null,
-      "profit_per_1_unit": null
+      "profit_per_1_unit": null,
+      "expected_value": -0.187222,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206617778",
@@ -1392,7 +1424,10 @@
       },
       "actual_outcome": null,
       "correct": null,
-      "profit_per_1_unit": null
+      "profit_per_1_unit": null,
+      "expected_value": -0.02875,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206617781",
@@ -1418,7 +1453,10 @@
       },
       "actual_outcome": null,
       "correct": null,
-      "profit_per_1_unit": null
+      "profit_per_1_unit": 0.8333,
+      "expected_value": 0.079833,
+      "quarter_kelly_fraction": 0.02395,
+      "stake_eligible": true
     },
     {
       "fixture_id": "206624460",
@@ -1444,7 +1482,10 @@
       },
       "actual_outcome": null,
       "correct": null,
-      "profit_per_1_unit": null
+      "profit_per_1_unit": null,
+      "expected_value": -0.0638,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206647185",
@@ -1470,7 +1511,10 @@
       },
       "actual_outcome": null,
       "correct": null,
-      "profit_per_1_unit": null
+      "profit_per_1_unit": 1.25,
+      "expected_value": 0.359,
+      "quarter_kelly_fraction": 0.0718,
+      "stake_eligible": true
     },
     {
       "fixture_id": "206621752",
@@ -1496,7 +1540,10 @@
       },
       "actual_outcome": null,
       "correct": null,
-      "profit_per_1_unit": null
+      "profit_per_1_unit": null,
+      "expected_value": -0.0484,
+      "quarter_kelly_fraction": 0.0,
+      "stake_eligible": false
     },
     {
       "fixture_id": "206621763",
@@ -1522,18 +1569,30 @@
       },
       "actual_outcome": null,
       "correct": null,
-      "profit_per_1_unit": null
+      "profit_per_1_unit": 0.7273,
+      "expected_value": 0.020818,
+      "quarter_kelly_fraction": 0.00715625,
+      "stake_eligible": true
     }
   ],
   "source_model": "FC EDGE AI Independent Performance Model",
-  "updated_at": "2026-12-22T01:11:50.774698+00:00",
+  "updated_at": "2026-12-22T01:19:39.527110+00:00",
   "total_recorded": 56,
-  "pending_count": 22,
-  "settled_count": 34,
-  "wins": 28,
+  "pending_count": 21,
+  "settled_count": 35,
+  "wins": 29,
   "losses": 6,
-  "accuracy_percent": 82.35,
-  "settled_with_odds_count": 34,
+  "accuracy_percent": 82.86,
+  "settled_with_odds_count": 35,
   "profit_per_1_unit_stake": 3.8841,
-  "roi_percent_on_priced_picks": 11.42
+  "roi_percent_on_priced_picks": 11.42,
+  "staking_method": "Quarter-Kelly",
+  "quarter_kelly_eligible_count": 0,
+  "quarter_kelly_eligible_wins": 0,
+  "quarter_kelly_eligible_losses": 0,
+  "quarter_kelly_accuracy_percent": null,
+  "excluded_no_odds": 0,
+  "excluded_no_positive_value": 35,
+  "quarter_kelly_profit_per_unit_bankroll": 0.0,
+  "quarter_kelly_total_fraction_staked": 0.0
 }
