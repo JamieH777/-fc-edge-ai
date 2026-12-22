@@ -1,6 +1,6 @@
 
 #!/usr/bin/env python3
-"""Track AI picks and simulate the same Quarter-Kelly staking strategy."""
+"""Track AI picks and simulate Quarter-Kelly staking."""
 
 import json
 import os
@@ -76,7 +76,6 @@ def norm(value):
 
 
 def quarter_kelly(probability_pct, odds):
-    """Return the fraction of bankroll suggested by Quarter-Kelly."""
     try:
         p = float(probability_pct) / 100
         o = float(odds)
@@ -86,20 +85,15 @@ def quarter_kelly(probability_pct, odds):
     if not (0 < p < 1 and o > 1):
         return None, None
 
-    expected_value = p * o - 1
+    ev = p * o - 1
+    if ev <= 0:
+        return ev, 0.0
 
-    if expected_value <= 0:
-        return expected_value, 0.0
-
-    full_kelly = expected_value / (o - 1)
-    fraction = full_kelly * 0.25
-
-    return expected_value, fraction
+    fraction = (ev / (o - 1)) * 0.25
+    return ev, fraction
 
 
-def moviodds_price(
-    fixture_id, home_player, away_player, feed_matches, now
-):
+def moviodds_price(fixture_id, home_player, away_player, feed_matches, now):
     match = next(
         (
             m for m in feed_matches
@@ -119,7 +113,8 @@ def moviodds_price(
         group = str(quote.get("group_name") or "")
 
         if not re.search(
-            r"full\s*time\s*result|fulltime\s*result", group, re.I
+            r"full\s*time\s*result|fulltime\s*result|match\s*result",
+            group, re.I
         ):
             continue
 
@@ -148,18 +143,13 @@ def moviodds_price(
             continue
 
         timestamp = fresh_timestamp(
-            quote.get("ts")
-            or match.get("polled_at"),
-            now
+            quote.get("ts") or match.get("polled_at"), now
         )
 
         if not timestamp:
             continue
 
-        if (
-            outcome not in prices
-            or timestamp > timestamps[outcome]
-        ):
+        if outcome not in prices or timestamp > timestamps[outcome]:
             prices[outcome] = price
             timestamps[outcome] = timestamp
 
@@ -171,6 +161,31 @@ def moviodds_price(
         "timestamps": timestamps,
         "source": "MoviOdds"
     }
+
+
+def recalculate_pick(pick):
+    """Recalculate old and new picks consistently."""
+    price = valid_price(pick.get("odds_decimal"))
+    probability = pick.get("selected_probability")
+
+    if probability is None:
+        selection = str(pick.get("selection") or "").lower()
+        probability = pick.get(selection + "_probability")
+
+    ev, fraction = quarter_kelly(probability, price) if price else (None, None)
+
+    pick["expected_value"] = round(ev, 6) if ev is not None else None
+    pick["quarter_kelly_fraction"] = (
+        round(fraction, 8) if fraction is not None else None
+    )
+    pick["stake_eligible"] = bool(
+        ev is not None and ev > 0 and fraction is not None and fraction > 0
+    )
+
+    pick["profit_per_1_unit"] = (
+        round(price - 1, 4)
+        if pick["stake_eligible"] else None
+    )
 
 
 def main():
@@ -259,10 +274,9 @@ def main():
             by_fixture[fixture_id] = pick
             added += 1
 
-        # Preserve the original prediction and captured price.
+        # Capture odds only once, when a fresh price is available.
         if pick.get("odds_decimal") is None:
             side = pick["selection"].lower()
-
             odds_record = odds_matches.get(fixture_id, {})
             prices = odds_record.get("prices", {})
 
@@ -274,11 +288,9 @@ def main():
                 now_dt
             )
 
-            # Reject missing or stale prices.
             if price is not None and not timestamp:
                 price = None
 
-            # Fall back to a fresh MoviOdds quote.
             if price is None:
                 fallback = moviodds_price(
                     fixture_id,
@@ -304,32 +316,6 @@ def main():
                 pick["odds_source"] = source
                 pick["odds_recorded_at"] = timestamp
                 odds_added += 1
-
-        # Calculate the same Quarter-Kelly fraction used by the website.
-        price = valid_price(pick.get("odds_decimal"))
-        probability = pick.get("selected_probability")
-
-        if price is not None:
-            ev, fraction = quarter_kelly(probability, price)
-
-            pick["expected_value"] = (
-                round(ev, 6) if ev is not None else None
-            )
-
-            pick["quarter_kelly_fraction"] = (
-                round(fraction, 8) if fraction is not None else None
-            )
-
-            pick["stake_eligible"] = bool(
-                ev is not None and ev > 0
-                and fraction is not None and fraction > 0
-            )
-
-            pick["profit_per_1_unit"] = (
-                round(price - 1, 4)
-                if fraction is not None and fraction > 0
-                else None
-            )
 
     # Settle picks against completed results.
     result_map = {
@@ -360,6 +346,10 @@ def main():
         pick["status"] = "settled"
         settled_now += 1
 
+    # Recalculate every pick, including older settled records.
+    for pick in picks:
+        recalculate_pick(pick)
+
     settled = [
         p for p in picks
         if p.get("status") == "settled"
@@ -378,8 +368,6 @@ def main():
     eligible_wins = sum(p.get("correct") is True for p in eligible)
     eligible_losses = sum(p.get("correct") is False for p in eligible)
 
-    # These are per-unit-bankroll returns. The website applies the
-    # bankroll entered by the user to calculate simulated euro amounts.
     profit_per_unit_bankroll = 0.0
     total_fraction_staked = 0.0
 
