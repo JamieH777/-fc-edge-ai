@@ -21,30 +21,53 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .brand{font-size:21px;font-weight:900;letter-spacing:1.5px}
 .brand span{color:var(--green)}
 h1{font-size:27px;margin:22px 0 4px}
-h2{font-size:17px;margin:24px 0 10px}
+h2{font-size:19px;margin:25px 0 10px}
 .muted,small{color:var(--muted)}
 .card,.match{
  background:var(--panel);border:1px solid var(--line);
  border-radius:13px;padding:14px;margin:10px 0
 }
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.metric small{display:block;font-size:11px}
-.metric strong{display:block;font-size:23px;margin-top:4px}
-.metric em{font-size:11px;color:var(--green);font-style:normal}
+.metric small{display:block;font-size:12px}
+.metric strong{display:block;font-size:25px;margin-top:4px}
+.metric em{font-size:12px;color:var(--green);font-style:normal}
 button{
  background:var(--panel2);color:white;border:1px solid var(--line);
- padding:9px 13px;border-radius:9px
+ padding:10px 15px;border-radius:9px;font-size:14px
 }
-.league{color:var(--green);font-size:11px;font-weight:bold;text-transform:uppercase}
-.teams{font-weight:750;margin:8px 0}
-.pick{font-size:20px;color:var(--green);font-weight:850}
+.league{color:var(--green);font-size:12px;font-weight:bold;text-transform:uppercase}
+.teams{font-weight:750;font-size:19px;margin:8px 0}
+.pick{font-size:20px;color:var(--green);font-weight:850;margin:7px 0}
 .details{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
-.detail{background:var(--panel2);padding:9px;border-radius:8px}
-.detail small{display:block;font-size:10px}
-.detail b{font-size:15px}
+.detail{background:var(--panel2);padding:10px;border-radius:8px}
+.detail small{display:block;font-size:11px}
+.detail b{font-size:16px}
+.odds-panel{
+ margin-top:14px;padding:13px;border:1px solid #285440;
+ background:#10251e;border-radius:12px
+}
+.odds-title{color:var(--muted);font-size:12px}
+.odds-price{font-size:28px;font-weight:850;color:var(--green);margin:2px 0 12px}
+.odds-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.odds-cell{background:#172a25;padding:10px;border-radius:9px;min-width:0}
+.odds-cell small{display:block;font-size:11px}
+.odds-cell b{font-size:18px}
+.value-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:9px}
+.value-cell{background:var(--panel2);padding:10px;border-radius:9px}
+.value-cell small{display:block;font-size:11px}
+.value-cell b{font-size:18px}
+.no-bet{
+ margin-top:12px;padding:10px;border-radius:9px;
+ background:#2b2113;border:1px solid #6b5425;color:var(--amber);
+ font-size:13px
+}
+.verified{
+ margin-top:10px;color:var(--green);font-size:12px
+}
 .notice,.empty{
- padding:13px;background:#211b10;border:1px solid #6b5425;
- color:var(--amber);border-radius:11px;font-size:12px;margin:12px 0
+ padding:14px;background:#211b10;border:1px solid #6b5425;
+ color:var(--amber);border-radius:11px;font-size:13px;margin:12px 0;
+ overflow-wrap:anywhere
 }
 table{width:100%;border-collapse:collapse;font-size:12px}
 th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
@@ -54,11 +77,14 @@ footer{font-size:11px;color:var(--muted);margin-top:24px}
 @media(max-width:600px){
  .grid{grid-template-columns:repeat(2,1fr)}
  h1{font-size:23px}
+ .odds-grid{grid-template-columns:repeat(3,1fr)}
+ .teams{font-size:17px}
 }
 </style>
 </head>
 <body>
 <main>
+
 <header>
  <div>
   <div class="brand">FC <span>EDGE</span> SKILL GAP</div>
@@ -68,19 +94,24 @@ footer{font-size:11px;color:var(--muted);margin-top:24px}
 </header>
 
 <h1>High skill-gap matches</h1>
+
 <div class="muted">
- Independent league-specific Elo ratings · Minimum 30 previous matches per player · Minimum 300 Elo gap
+ Independent league-specific Elo ratings · Minimum 30 previous matches
+ per player · Minimum 300 Elo gap
 </div>
 
 <div class="notice">
  This is a separate experimental model. An Elo gap is not a guaranteed
  win probability. Historical results are not a promise of future results.
- Check the actual prematch odds and draw risk before considering any bet.
+ Value and staking are disabled until probabilities are independently
+ validated. Always check actual prematch prices and draw risk.
 </div>
 
 <h2>Current qualifying matches</h2>
 <div class="grid" id="summary"></div>
-<div id="predictions"><div class="empty">Loading predictions…</div></div>
+<div id="predictions">
+ <div class="empty">Loading predictions…</div>
+</div>
 
 <h2>Historical chronological holdout test</h2>
 <div class="muted">
@@ -99,6 +130,7 @@ footer{font-size:11px;color:var(--muted);margin-top:24px}
 
 <script>
 const $=id=>document.getElementById(id);
+
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
@@ -107,78 +139,206 @@ function pct(v){
  return v===null||v===undefined?"—":Number(v).toFixed(2)+"%";
 }
 
+function money(v){
+ return "€"+Number(v||0).toFixed(2);
+}
+
+async function fetchSkillGapData(){
+ const cacheBuster=Date.now();
+
+ const urls=[
+  new URL("./data/skill-gap.json?t="+cacheBuster,window.location.href).href,
+  "https://raw.githubusercontent.com/JamieH777/-fc-edge-ai/main/data/skill-gap.json?t="+cacheBuster
+ ];
+
+ let errors=[];
+
+ for(const url of urls){
+  try{
+   const response=await fetch(url,{cache:"no-store"});
+
+   if(!response.ok){
+    errors.push("HTTP "+response.status);
+    continue;
+   }
+
+   const data=await response.json();
+
+   if(data && data.model==="FC EDGE Skill Gap Elo"){
+    return data;
+   }
+
+   errors.push("Unexpected JSON format");
+
+  }catch(error){
+   errors.push(error.message);
+  }
+ }
+
+ throw new Error("Could not load Skill Gap data: "+errors.join(" / "));
+}
+
+function renderOdds(p){
+ const favouriteOdds=p.favourite_odds;
+ const fresh=p.odds_fresh===true;
+ const complete=p.odds_complete===true;
+
+ const priceDisplay=(
+  fresh && favouriteOdds
+ )?Number(favouriteOdds).toFixed(2):"—";
+
+ const timestamp=p.odds_timestamp?
+  new Date(p.odds_timestamp).toLocaleString():"Unavailable";
+
+ const age=p.odds_age_seconds;
+
+ const ageDisplay=(
+  age===null||age===undefined
+ )?"Unavailable":Math.max(0,Math.round(age/60))+" minutes ago";
+
+ const status=esc(p.odds_status||"NO BET — ODDS UNAVAILABLE");
+
+ const source=esc(p.odds_source||"No verified source");
+
+ return `
+  <div class="odds-panel">
+   <div class="odds-title">
+    Verified prematch full-time favourite price
+   </div>
+
+   <div class="odds-price">${priceDisplay}</div>
+
+   <div class="odds-grid">
+    <div class="odds-cell">
+     <small>Home</small>
+     <b>${p.home_odds?Number(p.home_odds).toFixed(2):"—"}</b>
+    </div>
+    <div class="odds-cell">
+     <small>Draw</small>
+     <b>${p.draw_odds?Number(p.draw_odds).toFixed(2):"—"}</b>
+    </div>
+    <div class="odds-cell">
+     <small>Away</small>
+     <b>${p.away_odds?Number(p.away_odds).toFixed(2):"—"}</b>
+    </div>
+   </div>
+
+   <div class="value-grid">
+    <div class="value-cell">
+     <small>Estimated value</small>
+     <b>—</b>
+    </div>
+    <div class="value-cell">
+     <small>Stake per €10 bankroll</small>
+     <b>€0.00</b>
+    </div>
+   </div>
+
+   <div class="value-cell" style="margin-top:9px">
+    <small>Suggested stake from your bankroll</small>
+    <b style="color:var(--green);font-size:24px">€0.00</b>
+   </div>
+
+   <div class="no-bet">${status}</div>
+
+   <div class="verified">
+    ${complete&&fresh?"Fresh complete market detected. ":""}
+    Source: ${source}<br>
+    Odds timestamp: ${esc(timestamp)}<br>
+    Age: ${esc(ageDisplay)}
+   </div>
+  </div>
+ `;
+}
+
+function renderPrediction(p){
+ const rating=p.favourite==="HOME"?p.home_elo:p.away_elo;
+
+ return `
+  <article class="match">
+   <div class="league">${esc(p.league)}</div>
+
+   <div class="teams">
+    ${esc(p.home_player)} vs ${esc(p.away_player)}
+   </div>
+
+   <div class="pick">
+    Favourite: ${esc(p.favourite_player)}
+   </div>
+
+   <div class="details">
+    <div class="detail">
+     <small>Elo gap</small>
+     <b>${Number(p.elo_gap).toFixed(1)}</b>
+    </div>
+
+    <div class="detail">
+     <small>Favourite's rating</small>
+     <b>${Number(rating).toFixed(1)}</b>
+    </div>
+
+    <div class="detail">
+     <small>Home player matches</small>
+     <b>${Number(p.home_matches)}</b>
+    </div>
+
+    <div class="detail">
+     <small>Away player matches</small>
+     <b>${Number(p.away_matches)}</b>
+    </div>
+   </div>
+
+   <small>
+    Kick-off:
+    ${p.kickoff_utc?
+     new Date(p.kickoff_utc).toLocaleString():"Unavailable"}
+   </small>
+
+   ${renderOdds(p)}
+  </article>
+ `;
+}
+
 async function loadData(){
  $("updated").textContent="Refreshing…";
+
  try{
-  const response=await fetch("data/skill-gap.json?t="+Date.now(),{
-   cache:"no-store"
-  });
-  if(!response.ok)throw Error("Skill Gap data not available yet");
-  const data=await response.json();
+  const data=await fetchSkillGapData();
 
   $("updated").textContent=
    "Last updated: "+new Date(data.updated_at).toLocaleString();
 
   const settings=data.settings||{};
+  const summary=data.odds_summary||{};
+
   $("summary").innerHTML=`
    <div class="card metric">
     <small>Qualifying matches</small>
-    <strong>${data.prediction_count||0}</strong>
+    <strong>${Number(data.prediction_count||0)}</strong>
     <em>Upcoming only</em>
    </div>
+
    <div class="card metric">
     <small>Minimum Elo gap</small>
-    <strong>${settings.minimum_elo_gap||300}</strong>
+    <strong>${Number(settings.minimum_elo_gap||300)}</strong>
     <em>Rating points</em>
    </div>
+
    <div class="card metric">
-    <small>Player history</small>
-    <strong>${settings.minimum_player_matches||30}</strong>
-    <em>Matches each, in this league</em>
+    <small>Fresh complete odds</small>
+    <strong>${Number(summary.complete_fresh_markets||0)}</strong>
+    <em>Verified markets</em>
    </div>`;
 
   const picks=data.predictions||[];
-  if(!picks.length){
-   $("predictions").innerHTML=
-    '<div class="empty">No upcoming match currently meets the strict Skill Gap filters. This is expected when there are no large mismatches.</div>';
-  }else{
-   $("predictions").innerHTML=picks.map(p=>`
-    <article class="match">
-     <div class="league">${esc(p.league)}</div>
-     <div class="teams">
-      ${esc(p.home_player)} vs ${esc(p.away_player)}
-     </div>
-     <div class="pick">
-      Favourite: ${esc(p.favourite_player)}
-     </div>
-     <div class="details">
-      <div class="detail">
-       <small>Elo gap</small>
-       <b>${Number(p.elo_gap).toFixed(1)}</b>
-      </div>
-      <div class="detail">
-       <small>Favourite's rating</small>
-       <b>${Number(p.favourite==="HOME"?p.home_elo:p.away_elo).toFixed(1)}</b>
-      </div>
-      <div class="detail">
-       <small>Home player matches</small>
-       <b>${p.home_matches}</b>
-      </div>
-      <div class="detail">
-       <small>Away player matches</small>
-       <b>${p.away_matches}</b>
-      </div>
-     </div>
-     <small>
-      Kick-off: ${p.kickoff_utc?
-       new Date(p.kickoff_utc).toLocaleString():"Unavailable"}
-     </small>
-    </article>
-   `).join("");
-  }
 
-  const test=(data.historical_test||{});
+  $("predictions").innerHTML=picks.length?
+   picks.map(renderPrediction).join(""):
+   '<div class="empty">No upcoming match currently meets the strict Skill Gap filters.</div>';
+
+  const test=data.historical_test||{};
   const thresholds=test.thresholds||{};
+
   $("backtest").innerHTML=`
    <div class="muted">
     ${Number(test.historical_eligible_matches||0).toLocaleString()}
@@ -186,50 +346,74 @@ async function loadData(){
     ${Number(test.holdout_matches_before_threshold||0).toLocaleString()}
     matches in holdout
    </div>
+
    <table>
-    <thead><tr>
-     <th>Minimum gap</th><th>Matches</th>
-     <th>Favourite wins</th><th>Win rate</th>
-     <th>95% interval</th>
-    </tr></thead>
+    <thead>
+     <tr>
+      <th>Minimum gap</th>
+      <th>Matches</th>
+      <th>Favourite wins</th>
+      <th>Win rate</th>
+      <th>95% interval</th>
+     </tr>
+    </thead>
+
     <tbody>
      ${[150,200,250,300,350].map(n=>{
       const r=thresholds[String(n)]||{};
+
       return `<tr>
        <td>${n}+</td>
        <td>${r.matches??0}</td>
        <td>${r.outright_wins??0}</td>
        <td class="good">${pct(r.outright_win_rate)}</td>
-       <td>${r.wilson_95_low===null||r.wilson_95_low===undefined?
-        "—":r.wilson_95_low+"%–"+r.wilson_95_high+"%"}</td>
+       <td>${
+        r.wilson_95_low===null||r.wilson_95_low===undefined?
+        "—":r.wilson_95_low+"%–"+r.wilson_95_high+"%"
+       }</td>
       </tr>`;
      }).join("")}
     </tbody>
    </table>
+
    <small>${esc(test.method||"")}</small>`;
 
   const leagues=test.by_competition_at_300||{};
   const names=Object.keys(leagues);
+
   $("competitions").innerHTML=names.length?`
    <table>
-    <thead><tr><th>Competition</th><th>Matches</th>
-    <th>Favourite win rate</th><th>95% interval</th></tr></thead>
-    <tbody>${names.map(name=>{
-     const r=leagues[name];
-     return `<tr>
-      <td>${esc(name)}</td>
-      <td>${r.matches}</td>
-      <td class="good">${pct(r.outright_win_rate)}</td>
-      <td>${r.wilson_95_low}%–${r.wilson_95_high}%</td>
-     </tr>`;
-    }).join("")}</tbody>
-   </table>`:'<small>No qualifying holdout samples by competition.</small>';
+    <thead>
+     <tr>
+      <th>Competition</th>
+      <th>Matches</th>
+      <th>Favourite win rate</th>
+      <th>95% interval</th>
+     </tr>
+    </thead>
+
+    <tbody>
+     ${names.map(name=>{
+      const r=leagues[name];
+
+      return `<tr>
+       <td>${esc(name)}</td>
+       <td>${Number(r.matches||0)}</td>
+       <td class="good">${pct(r.outright_win_rate)}</td>
+       <td>${r.wilson_95_low}%–${r.wilson_95_high}%</td>
+      </tr>`;
+     }).join("")}
+    </tbody>
+   </table>`:
+   '<small>No qualifying holdout samples by competition.</small>';
 
  }catch(error){
   $("updated").textContent="Could not load data";
+  $("summary").innerHTML="";
   $("predictions").innerHTML=
-   '<div class="empty">'+esc(error.message)+
-   '. Check that the GitHub workflow has completed successfully.</div>';
+   '<div class="empty">'+esc(error.message)+'</div>';
+  $("backtest").textContent="Backtest unavailable until data loads.";
+  $("competitions").textContent="Competition data unavailable.";
  }
 }
 
