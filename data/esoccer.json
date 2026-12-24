@@ -1,7 +1,37 @@
 {
   "source": "MoviOdds",
-  "updated_at": "2026-12-24T10:32:15.332676+00:00",
-  "status": "no_matching_fixtures",
-  "match_count": 0,
-  "matches": []
+  "updated_at": "2026-12-24T11:24:36.471120+00:00",
+  "status": "live",
+  "match_count": 1,
+  "matches": [
+    {
+      "id": "206746119",
+      "home": "Netherlands (KraftVK)",
+      "away": "Germany (Jekunam)",
+      "league": "Esoccer Battle - 8 mins play",
+      "kickoff_estimated": true,
+      "in_play": true,
+      "inplay_nav_id": "151428634642C1",
+      "inplay_fi": "206774325",
+      "score": "2-2",
+      "clock": {
+        "min": 4,
+        "sec": 0,
+        "ticking": false,
+        "ref": "2026-12-24T11:07:47Z"
+      },
+      "last_live_seen": "2026-12-24T11:07:50.523272474Z",
+      "virtual": true,
+      "sport": "soccer",
+      "last_seen": "2026-12-24T11:04:23.035102366Z",
+      "discovery_source": "live-index",
+      "kickoff_utc": "2026-12-24T11:03:48Z",
+      "quotes": [],
+      "market_count": 1,
+      "polled_at": "2026-12-24T11:12:56.473115218Z",
+      "refresh_s": 300,
+      "stale": true,
+      "polled_age_s": 700
+    }
+  ]
 }
