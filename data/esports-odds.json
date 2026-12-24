@@ -1,12 +1,12 @@
 {
   "source": "Esports Odds",
-  "updated_at": "2026-12-24T09:34:38.283653+00:00",
+  "updated_at": "2026-12-24T10:32:19.983560+00:00",
   "status": "ok",
   "matched_fixture_count": 0,
   "requests_used": 1,
   "diagnostics": {
     "local_upcoming": 0,
-    "provider_fixtures": 373,
+    "provider_fixtures": 368,
     "team_matches": 0,
     "time_matches": 0,
     "fixtures_with_bookmakers": 0,
