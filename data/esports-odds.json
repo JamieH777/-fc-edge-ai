@@ -1,21 +1,21 @@
 {
   "source": "Esports Odds",
-  "updated_at": "2026-12-28T06:35:25.922237+00:00",
+  "updated_at": "2026-12-28T08:05:34.615587+00:00",
   "status": "ok",
   "matched_fixture_count": 0,
-  "requests_used": 23,
+  "requests_used": 25,
   "diagnostics": {
-    "local_upcoming": 40,
-    "provider_fixtures": 265,
-    "team_matches": 36,
-    "time_matches": 22,
-    "fixtures_with_bookmakers": 22,
+    "local_upcoming": 47,
+    "provider_fixtures": 330,
+    "team_matches": 79,
+    "time_matches": 28,
+    "fixtures_with_bookmakers": 28,
     "fixtures_with_independent_sources": 0,
-    "fixtures_without_independent_sources": 22,
-    "odds_requests": 22,
+    "fixtures_without_independent_sources": 28,
+    "odds_requests": 24,
     "complete_three_way": 0,
     "two_way_only": 0,
-    "no_winner_market": 22,
+    "no_winner_market": 24,
     "winner_market_without_prices": 0,
     "request_errors": 0,
     "skipped_without_bookmakers": 0,
@@ -24,8 +24,8 @@
   "matches": {},
   "raw_response_samples": [
     {
-      "provider_match_id": 119436,
-      "local_fixture_id": "206942188",
+      "provider_match_id": 120828,
+      "local_fixture_id": "206941923",
       "independent_sources": 0,
       "bookmakers": [
         "bcgame",
@@ -35,25 +35,24 @@
         "luckyblock",
         "megadice",
         "roobet",
-        "thunderpick",
         "trustdice"
       ],
       "response": {
-        "match_id": 119436,
-        "as_of": "2026-12-28T06:35:17.308607Z",
+        "match_id": 120828,
+        "as_of": "2026-12-28T08:05:27.429074Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": [],
         "status": "scheduled",
-        "scheduled_at": "2026-12-28T06:36:00Z",
+        "scheduled_at": "2026-12-28T08:07:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
       "result": "no_prematch_winner_market"
     },
     {
-      "provider_match_id": 119442,
-      "local_fixture_id": "206942191",
+      "provider_match_id": 120825,
+      "local_fixture_id": "206941928",
       "independent_sources": 0,
       "bookmakers": [
         "bcgame",
@@ -63,25 +62,24 @@
         "luckyblock",
         "megadice",
         "roobet",
-        "thunderpick",
         "trustdice"
       ],
       "response": {
-        "match_id": 119442,
-        "as_of": "2026-12-28T06:35:17.851572Z",
+        "match_id": 120825,
+        "as_of": "2026-12-28T08:05:27.826845Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": [],
         "status": "scheduled",
-        "scheduled_at": "2026-12-28T06:36:00Z",
+        "scheduled_at": "2026-12-28T08:07:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
       "result": "no_prematch_winner_market"
     },
     {
-      "provider_match_id": 119440,
-      "local_fixture_id": "206942193",
+      "provider_match_id": 120827,
+      "local_fixture_id": "206942244",
       "independent_sources": 0,
       "bookmakers": [
         "bcgame",
@@ -91,25 +89,24 @@
         "luckyblock",
         "megadice",
         "roobet",
-        "thunderpick",
         "trustdice"
       ],
       "response": {
-        "match_id": 119440,
-        "as_of": "2026-12-28T06:35:18.408201Z",
+        "match_id": 120827,
+        "as_of": "2026-12-28T08:05:28.187776Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": [],
         "status": "scheduled",
-        "scheduled_at": "2026-12-28T06:48:00Z",
+        "scheduled_at": "2026-12-28T08:10:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
       "result": "no_prematch_winner_market"
     },
     {
-      "provider_match_id": 119441,
-      "local_fixture_id": "206942201",
+      "provider_match_id": 120826,
+      "local_fixture_id": "206942248",
       "independent_sources": 0,
       "bookmakers": [
         "bcgame",
@@ -119,25 +116,24 @@
         "luckyblock",
         "megadice",
         "roobet",
-        "thunderpick",
         "trustdice"
       ],
       "response": {
-        "match_id": 119441,
-        "as_of": "2026-12-28T06:35:18.961185Z",
+        "match_id": 120826,
+        "as_of": "2026-12-28T08:05:28.547812Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": [],
         "status": "scheduled",
-        "scheduled_at": "2026-12-28T06:48:00Z",
+        "scheduled_at": "2026-12-28T08:10:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
       "result": "no_prematch_winner_market"
     },
     {
-      "provider_match_id": 120627,
-      "local_fixture_id": "206942210",
+      "provider_match_id": 120858,
+      "local_fixture_id": "206941930",
       "independent_sources": 0,
       "bookmakers": [
         "bcgame",
@@ -147,25 +143,24 @@
         "luckyblock",
         "megadice",
         "roobet",
-        "thunderpick",
         "trustdice"
       ],
       "response": {
-        "match_id": 120627,
-        "as_of": "2026-12-28T06:35:19.205093Z",
+        "match_id": 120858,
+        "as_of": "2026-12-28T08:05:28.897671Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": [],
         "status": "scheduled",
-        "scheduled_at": "2026-12-28T07:00:00Z",
+        "scheduled_at": "2026-12-28T08:19:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
       "result": "no_prematch_winner_market"
     },
     {
-      "provider_match_id": 120621,
-      "local_fixture_id": "206942223",
+      "provider_match_id": 120870,
+      "local_fixture_id": "206941932",
       "independent_sources": 0,
       "bookmakers": [
         "bcgame",
@@ -175,25 +170,24 @@
         "luckyblock",
         "megadice",
         "roobet",
-        "thunderpick",
         "trustdice"
       ],
       "response": {
-        "match_id": 120621,
-        "as_of": "2026-12-28T06:35:19.754710Z",
+        "match_id": 120870,
+        "as_of": "2026-12-28T08:05:29.067440Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": [],
         "status": "scheduled",
-        "scheduled_at": "2026-12-28T07:00:00Z",
+        "scheduled_at": "2026-12-28T08:19:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
       "result": "no_prematch_winner_market"
     },
     {
-      "provider_match_id": 120665,
-      "local_fixture_id": "206942226",
+      "provider_match_id": 120871,
+      "local_fixture_id": "206942252",
       "independent_sources": 0,
       "bookmakers": [
         "bcgame",
@@ -203,25 +197,24 @@
         "luckyblock",
         "megadice",
         "roobet",
-        "thunderpick",
         "trustdice"
       ],
       "response": {
-        "match_id": 120665,
-        "as_of": "2026-12-28T06:35:19.993074Z",
+        "match_id": 120871,
+        "as_of": "2026-12-28T08:05:29.464389Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": [],
         "status": "scheduled",
-        "scheduled_at": "2026-12-28T07:12:00Z",
+        "scheduled_at": "2026-12-28T08:22:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
       "result": "no_prematch_winner_market"
     },
     {
-      "provider_match_id": 120664,
-      "local_fixture_id": "206942228",
+      "provider_match_id": 120872,
+      "local_fixture_id": "206942263",
       "independent_sources": 0,
       "bookmakers": [
         "bcgame",
@@ -231,17 +224,16 @@
         "luckyblock",
         "megadice",
         "roobet",
-        "thunderpick",
         "trustdice"
       ],
       "response": {
-        "match_id": 120664,
-        "as_of": "2026-12-28T06:35:20.219935Z",
+        "match_id": 120872,
+        "as_of": "2026-12-28T08:05:29.838853Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": [],
         "status": "scheduled",
-        "scheduled_at": "2026-12-28T07:12:00Z",
+        "scheduled_at": "2026-12-28T08:22:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
