@@ -1,21 +1,21 @@
 {
   "source": "Esports Odds",
-  "updated_at": "2027-01-01T12:11:35.468358+00:00",
+  "updated_at": "2027-01-01T13:14:02.904461+00:00",
   "status": "ok",
   "matched_fixture_count": 0,
-  "requests_used": 24,
+  "requests_used": 21,
   "diagnostics": {
-    "local_upcoming": 63,
-    "provider_fixtures": 354,
-    "team_matches": 132,
-    "time_matches": 24,
-    "fixtures_with_bookmakers": 23,
-    "fixtures_with_independent_sources": 0,
-    "fixtures_without_independent_sources": 23,
-    "odds_requests": 23,
+    "local_upcoming": 36,
+    "provider_fixtures": 380,
+    "team_matches": 66,
+    "time_matches": 20,
+    "fixtures_with_bookmakers": 20,
+    "fixtures_with_independent_sources": 4,
+    "fixtures_without_independent_sources": 16,
+    "odds_requests": 20,
     "complete_three_way": 0,
     "two_way_only": 0,
-    "no_winner_market": 23,
+    "no_winner_market": 20,
     "winner_market_without_prices": 0,
     "request_errors": 0,
     "skipped_without_bookmakers": 0,
@@ -24,120 +24,292 @@
   "matches": {},
   "raw_response_samples": [
     {
-      "provider_match_id": 138797,
-      "local_fixture_id": "207144902",
-      "independent_sources": 0,
+      "provider_match_id": 137159,
+      "local_fixture_id": "207178891",
+      "independent_sources": 1,
       "bookmakers": [
-        "bcgame",
-        "betfury",
-        "duel",
-        "flush",
-        "luckyblock",
-        "megadice",
-        "roobet",
-        "thunderpick",
-        "trustdice"
+        "thunderpick"
       ],
       "response": {
-        "match_id": 138797,
-        "as_of": "2027-01-01T12:11:28.457795Z",
+        "match_id": 137159,
+        "as_of": "2027-01-01T13:13:54.986142Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
-        "markets": [],
+        "markets": [
+          {
+            "market_type": "handicap_goals",
+            "period": "match",
+            "phase": "prematch",
+            "line": 1.0,
+            "best": {
+              "team1": {
+                "price": 1.64,
+                "bookmaker": "thunderpick"
+              },
+              "team2": {
+                "price": 2.09,
+                "bookmaker": "thunderpick"
+              }
+            },
+            "bookmakers": [
+              {
+                "bookmaker": "thunderpick",
+                "outcomes": {
+                  "team1": {
+                    "price": 1.64,
+                    "is_suspended": false,
+                    "changed_at": "2027-01-01T01:39:42.952846Z",
+                    "last_seen_at": "2027-01-01T13:10:37.443998Z",
+                    "stale": false,
+                    "stale_after_seconds": 2700
+                  },
+                  "team2": {
+                    "price": 2.09,
+                    "is_suspended": false,
+                    "changed_at": "2027-01-01T01:39:42.952846Z",
+                    "last_seen_at": "2027-01-01T13:10:37.443998Z",
+                    "stale": false,
+                    "stale_after_seconds": 2700
+                  }
+                },
+                "balanced_line": null
+              }
+            ],
+            "market_key": "market:137159|handicap_goals|match|1|prematch",
+            "line_family_key": "family:137159|handicap_goals|match",
+            "selection_keys": {
+              "team1": "selection:137159|handicap_goals|match|1|prematch|team1",
+              "team2": "selection:137159|handicap_goals|match|1|prematch|team2"
+            },
+            "bet_keys": {
+              "team1": "bet:137159|handicap_goals|match|1|team1",
+              "team2": "bet:137159|handicap_goals|match|1|team2"
+            }
+          }
+        ],
         "status": "scheduled",
-        "scheduled_at": "2027-01-01T12:25:00Z",
+        "scheduled_at": "2027-01-01T13:40:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
       "result": "no_prematch_winner_market"
     },
     {
-      "provider_match_id": 138800,
-      "local_fixture_id": "207144904",
-      "independent_sources": 0,
+      "provider_match_id": 137250,
+      "local_fixture_id": "207178893",
+      "independent_sources": 1,
       "bookmakers": [
-        "bcgame",
-        "betfury",
-        "duel",
-        "flush",
-        "luckyblock",
-        "megadice",
-        "roobet",
-        "thunderpick",
-        "trustdice"
+        "thunderpick"
       ],
       "response": {
-        "match_id": 138800,
-        "as_of": "2027-01-01T12:11:28.698141Z",
+        "match_id": 137250,
+        "as_of": "2027-01-01T13:13:55.518900Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
-        "markets": [],
+        "markets": [
+          {
+            "market_type": "handicap_goals",
+            "period": "match",
+            "phase": "prematch",
+            "line": 1.0,
+            "best": {
+              "team1": {
+                "price": 1.66,
+                "bookmaker": "thunderpick"
+              },
+              "team2": {
+                "price": 2.06,
+                "bookmaker": "thunderpick"
+              }
+            },
+            "bookmakers": [
+              {
+                "bookmaker": "thunderpick",
+                "outcomes": {
+                  "team1": {
+                    "price": 1.66,
+                    "is_suspended": false,
+                    "changed_at": "2027-01-01T02:09:46.152540Z",
+                    "last_seen_at": "2027-01-01T13:10:37.443998Z",
+                    "stale": false,
+                    "stale_after_seconds": 2700
+                  },
+                  "team2": {
+                    "price": 2.06,
+                    "is_suspended": false,
+                    "changed_at": "2027-01-01T02:09:46.152540Z",
+                    "last_seen_at": "2027-01-01T13:10:37.443998Z",
+                    "stale": false,
+                    "stale_after_seconds": 2700
+                  }
+                },
+                "balanced_line": null
+              }
+            ],
+            "market_key": "market:137250|handicap_goals|match|1|prematch",
+            "line_family_key": "family:137250|handicap_goals|match",
+            "selection_keys": {
+              "team1": "selection:137250|handicap_goals|match|1|prematch|team1",
+              "team2": "selection:137250|handicap_goals|match|1|prematch|team2"
+            },
+            "bet_keys": {
+              "team1": "bet:137250|handicap_goals|match|1|team1",
+              "team2": "bet:137250|handicap_goals|match|1|team2"
+            }
+          }
+        ],
         "status": "scheduled",
-        "scheduled_at": "2027-01-01T12:25:00Z",
+        "scheduled_at": "2027-01-01T13:40:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
       "result": "no_prematch_winner_market"
     },
     {
-      "provider_match_id": 138850,
-      "local_fixture_id": "207144906",
-      "independent_sources": 0,
+      "provider_match_id": 137165,
+      "local_fixture_id": "207178895",
+      "independent_sources": 1,
       "bookmakers": [
-        "bcgame",
-        "betfury",
-        "duel",
-        "flush",
-        "luckyblock",
-        "megadice",
-        "roobet",
-        "thunderpick",
-        "trustdice"
+        "thunderpick"
       ],
       "response": {
-        "match_id": 138850,
-        "as_of": "2027-01-01T12:11:29.249175Z",
+        "match_id": 137165,
+        "as_of": "2027-01-01T13:13:56.053177Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
-        "markets": [],
+        "markets": [
+          {
+            "market_type": "handicap_goals",
+            "period": "match",
+            "phase": "prematch",
+            "line": 0.0,
+            "best": {
+              "team1": {
+                "price": 2.03,
+                "bookmaker": "thunderpick"
+              },
+              "team2": {
+                "price": 1.68,
+                "bookmaker": "thunderpick"
+              }
+            },
+            "bookmakers": [
+              {
+                "bookmaker": "thunderpick",
+                "outcomes": {
+                  "team1": {
+                    "price": 2.03,
+                    "is_suspended": false,
+                    "changed_at": "2027-01-01T01:39:42.952846Z",
+                    "last_seen_at": "2027-01-01T13:10:37.443998Z",
+                    "stale": false,
+                    "stale_after_seconds": 2700
+                  },
+                  "team2": {
+                    "price": 1.68,
+                    "is_suspended": false,
+                    "changed_at": "2027-01-01T01:39:42.952846Z",
+                    "last_seen_at": "2027-01-01T13:10:37.443998Z",
+                    "stale": false,
+                    "stale_after_seconds": 2700
+                  }
+                },
+                "balanced_line": null
+              }
+            ],
+            "market_key": "market:137165|handicap_goals|match|0|prematch",
+            "line_family_key": "family:137165|handicap_goals|match",
+            "selection_keys": {
+              "team1": "selection:137165|handicap_goals|match|0|prematch|team1",
+              "team2": "selection:137165|handicap_goals|match|0|prematch|team2"
+            },
+            "bet_keys": {
+              "team1": "bet:137165|handicap_goals|match|0|team1",
+              "team2": "bet:137165|handicap_goals|match|0|team2"
+            }
+          }
+        ],
         "status": "scheduled",
-        "scheduled_at": "2027-01-01T12:37:00Z",
+        "scheduled_at": "2027-01-01T13:49:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
       "result": "no_prematch_winner_market"
     },
     {
-      "provider_match_id": 138839,
-      "local_fixture_id": "207145222",
-      "independent_sources": 0,
+      "provider_match_id": 137253,
+      "local_fixture_id": "207178897",
+      "independent_sources": 1,
       "bookmakers": [
-        "bcgame",
-        "betfury",
-        "duel",
-        "flush",
-        "luckyblock",
-        "megadice",
-        "roobet",
-        "thunderpick",
-        "trustdice"
+        "thunderpick"
       ],
       "response": {
-        "match_id": 138839,
-        "as_of": "2027-01-01T12:11:29.814262Z",
+        "match_id": 137253,
+        "as_of": "2027-01-01T13:13:56.554562Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
-        "markets": [],
+        "markets": [
+          {
+            "market_type": "handicap_goals",
+            "period": "match",
+            "phase": "prematch",
+            "line": -1.5,
+            "best": {
+              "team1": {
+                "price": 1.81,
+                "bookmaker": "thunderpick"
+              },
+              "team2": {
+                "price": 1.87,
+                "bookmaker": "thunderpick"
+              }
+            },
+            "bookmakers": [
+              {
+                "bookmaker": "thunderpick",
+                "outcomes": {
+                  "team1": {
+                    "price": 1.81,
+                    "is_suspended": false,
+                    "changed_at": "2027-01-01T02:09:46.152540Z",
+                    "last_seen_at": "2027-01-01T13:10:37.443998Z",
+                    "stale": false,
+                    "stale_after_seconds": 2700
+                  },
+                  "team2": {
+                    "price": 1.87,
+                    "is_suspended": false,
+                    "changed_at": "2027-01-01T02:09:46.152540Z",
+                    "last_seen_at": "2027-01-01T13:10:37.443998Z",
+                    "stale": false,
+                    "stale_after_seconds": 2700
+                  }
+                },
+                "balanced_line": null
+              }
+            ],
+            "market_key": "market:137253|handicap_goals|match|-1.5|prematch",
+            "line_family_key": "family:137253|handicap_goals|match",
+            "selection_keys": {
+              "team1": "selection:137253|handicap_goals|match|-1.5|prematch|team1",
+              "team2": "selection:137253|handicap_goals|match|-1.5|prematch|team2"
+            },
+            "bet_keys": {
+              "team1": "bet:137253|handicap_goals|match|-1.5|team1",
+              "team2": "bet:137253|handicap_goals|match|-1.5|team2"
+            }
+          }
+        ],
         "status": "scheduled",
-        "scheduled_at": "2027-01-01T12:40:00Z",
+        "scheduled_at": "2027-01-01T13:49:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
       "result": "no_prematch_winner_market"
     },
     {
-      "provider_match_id": 138840,
-      "local_fixture_id": "207145237",
+      "provider_match_id": 138939,
+      "local_fixture_id": "207145249",
       "independent_sources": 0,
       "bookmakers": [
         "bcgame",
@@ -151,21 +323,21 @@
         "trustdice"
       ],
       "response": {
-        "match_id": 138840,
-        "as_of": "2027-01-01T12:11:30.035580Z",
+        "match_id": 138939,
+        "as_of": "2027-01-01T13:13:57.084892Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": [],
         "status": "scheduled",
-        "scheduled_at": "2027-01-01T12:40:00Z",
+        "scheduled_at": "2027-01-01T13:16:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
       "result": "no_prematch_winner_market"
     },
     {
-      "provider_match_id": 138869,
-      "local_fixture_id": "207144912",
+      "provider_match_id": 138948,
+      "local_fixture_id": "207145251",
       "independent_sources": 0,
       "bookmakers": [
         "bcgame",
@@ -179,21 +351,21 @@
         "trustdice"
       ],
       "response": {
-        "match_id": 138869,
-        "as_of": "2027-01-01T12:11:30.271858Z",
+        "match_id": 138948,
+        "as_of": "2027-01-01T13:13:57.624744Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": [],
         "status": "scheduled",
-        "scheduled_at": "2027-01-01T12:49:00Z",
+        "scheduled_at": "2027-01-01T13:16:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
       "result": "no_prematch_winner_market"
     },
     {
-      "provider_match_id": 138870,
-      "local_fixture_id": "207144918",
+      "provider_match_id": 138991,
+      "local_fixture_id": "207144943",
       "independent_sources": 0,
       "bookmakers": [
         "bcgame",
@@ -207,21 +379,21 @@
         "trustdice"
       ],
       "response": {
-        "match_id": 138870,
-        "as_of": "2027-01-01T12:11:30.831424Z",
+        "match_id": 138991,
+        "as_of": "2027-01-01T13:13:58.171064Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": [],
         "status": "scheduled",
-        "scheduled_at": "2027-01-01T12:49:00Z",
+        "scheduled_at": "2027-01-01T13:25:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
       "result": "no_prematch_winner_market"
     },
     {
-      "provider_match_id": 138871,
-      "local_fixture_id": "207145240",
+      "provider_match_id": 138989,
+      "local_fixture_id": "207144945",
       "independent_sources": 0,
       "bookmakers": [
         "bcgame",
@@ -235,13 +407,13 @@
         "trustdice"
       ],
       "response": {
-        "match_id": 138871,
-        "as_of": "2027-01-01T12:11:31.068820Z",
+        "match_id": 138989,
+        "as_of": "2027-01-01T13:13:58.396726Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": [],
         "status": "scheduled",
-        "scheduled_at": "2027-01-01T12:52:00Z",
+        "scheduled_at": "2027-01-01T13:25:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
