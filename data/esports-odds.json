@@ -1,21 +1,21 @@
 {
   "source": "Esports Odds",
-  "updated_at": "2027-01-02T11:15:13.358462+00:00",
+  "updated_at": "2027-01-02T11:52:00.162554+00:00",
   "status": "ok",
   "matched_fixture_count": 0,
-  "requests_used": 21,
+  "requests_used": 18,
   "diagnostics": {
-    "local_upcoming": 37,
-    "provider_fixtures": 394,
-    "team_matches": 104,
-    "time_matches": 21,
-    "fixtures_with_bookmakers": 20,
+    "local_upcoming": 34,
+    "provider_fixtures": 392,
+    "team_matches": 109,
+    "time_matches": 17,
+    "fixtures_with_bookmakers": 17,
     "fixtures_with_independent_sources": 0,
-    "fixtures_without_independent_sources": 20,
-    "odds_requests": 20,
+    "fixtures_without_independent_sources": 17,
+    "odds_requests": 17,
     "complete_three_way": 0,
     "two_way_only": 0,
-    "no_winner_market": 20,
+    "no_winner_market": 17,
     "winner_market_without_prices": 0,
     "request_errors": 0,
     "skipped_without_bookmakers": 0,
@@ -24,8 +24,8 @@
   "matches": {},
   "raw_response_samples": [
     {
-      "provider_match_id": 142809,
-      "local_fixture_id": "207203075",
+      "provider_match_id": 143004,
+      "local_fixture_id": "207203128",
       "independent_sources": 0,
       "bookmakers": [
         "bcgame",
@@ -35,24 +35,25 @@
         "luckyblock",
         "megadice",
         "roobet",
+        "thunderpick",
         "trustdice"
       ],
       "response": {
-        "match_id": 142809,
-        "as_of": "2027-01-02T11:15:07.801776Z",
+        "match_id": 143004,
+        "as_of": "2027-01-02T11:51:53.996293Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": [],
         "status": "scheduled",
-        "scheduled_at": "2027-01-02T11:15:00Z",
+        "scheduled_at": "2027-01-02T12:25:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
       "result": "no_prematch_winner_market"
     },
     {
-      "provider_match_id": 142799,
-      "local_fixture_id": "207203077",
+      "provider_match_id": 143009,
+      "local_fixture_id": "207203130",
       "independent_sources": 0,
       "bookmakers": [
         "bcgame",
@@ -62,24 +63,25 @@
         "luckyblock",
         "megadice",
         "roobet",
+        "thunderpick",
         "trustdice"
       ],
       "response": {
-        "match_id": 142799,
-        "as_of": "2027-01-02T11:15:08.136734Z",
+        "match_id": 143009,
+        "as_of": "2027-01-02T11:51:54.494979Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": [],
         "status": "scheduled",
-        "scheduled_at": "2027-01-02T11:15:00Z",
+        "scheduled_at": "2027-01-02T12:25:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
       "result": "no_prematch_winner_market"
     },
     {
-      "provider_match_id": 142865,
-      "local_fixture_id": "207203079",
+      "provider_match_id": 142980,
+      "local_fixture_id": "207203120",
       "independent_sources": 0,
       "bookmakers": [
         "bcgame",
@@ -92,21 +94,21 @@
         "trustdice"
       ],
       "response": {
-        "match_id": 142865,
-        "as_of": "2027-01-02T11:15:08.536634Z",
+        "match_id": 142980,
+        "as_of": "2027-01-02T11:51:55.017819Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": [],
         "status": "scheduled",
-        "scheduled_at": "2027-01-02T11:27:00Z",
+        "scheduled_at": "2027-01-02T12:03:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
       "result": "no_prematch_winner_market"
     },
     {
-      "provider_match_id": 142867,
-      "local_fixture_id": "207203081",
+      "provider_match_id": 142979,
+      "local_fixture_id": "207203124",
       "independent_sources": 0,
       "bookmakers": [
         "bcgame",
@@ -119,26 +121,25 @@
         "trustdice"
       ],
       "response": {
-        "match_id": 142867,
-        "as_of": "2027-01-02T11:15:08.889298Z",
+        "match_id": 142979,
+        "as_of": "2027-01-02T11:51:55.249922Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": [],
         "status": "scheduled",
-        "scheduled_at": "2027-01-02T11:27:00Z",
+        "scheduled_at": "2027-01-02T12:03:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
       "result": "no_prematch_winner_market"
     },
     {
-      "provider_match_id": 142891,
-      "local_fixture_id": "207203083",
+      "provider_match_id": 142863,
+      "local_fixture_id": "207200397",
       "independent_sources": 0,
       "bookmakers": [
         "bcgame",
         "betfury",
-        "duel",
         "flush",
         "luckyblock",
         "megadice",
@@ -146,26 +147,25 @@
         "trustdice"
       ],
       "response": {
-        "match_id": 142891,
-        "as_of": "2027-01-02T11:15:09.062560Z",
+        "match_id": 142863,
+        "as_of": "2027-01-02T11:51:55.893577Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": [],
         "status": "scheduled",
-        "scheduled_at": "2027-01-02T11:39:00Z",
+        "scheduled_at": "2027-01-02T11:53:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
       "result": "no_prematch_winner_market"
     },
     {
-      "provider_match_id": 142889,
-      "local_fixture_id": "207203089",
+      "provider_match_id": 142878,
+      "local_fixture_id": "207223231",
       "independent_sources": 0,
       "bookmakers": [
         "bcgame",
         "betfury",
-        "duel",
         "flush",
         "luckyblock",
         "megadice",
@@ -173,26 +173,25 @@
         "trustdice"
       ],
       "response": {
-        "match_id": 142889,
-        "as_of": "2027-01-02T11:15:09.399128Z",
+        "match_id": 142878,
+        "as_of": "2027-01-02T11:51:56.396027Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": [],
         "status": "scheduled",
-        "scheduled_at": "2027-01-02T11:39:00Z",
+        "scheduled_at": "2027-01-02T11:57:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
       "result": "no_prematch_winner_market"
     },
     {
-      "provider_match_id": 142949,
-      "local_fixture_id": "207203094",
+      "provider_match_id": 142879,
+      "local_fixture_id": "207200405",
       "independent_sources": 0,
       "bookmakers": [
         "bcgame",
         "betfury",
-        "duel",
         "flush",
         "luckyblock",
         "megadice",
@@ -200,26 +199,25 @@
         "trustdice"
       ],
       "response": {
-        "match_id": 142949,
-        "as_of": "2027-01-02T11:15:09.725298Z",
+        "match_id": 142879,
+        "as_of": "2027-01-02T11:51:56.914172Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": [],
         "status": "scheduled",
-        "scheduled_at": "2027-01-02T11:51:00Z",
+        "scheduled_at": "2027-01-02T12:01:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
       "result": "no_prematch_winner_market"
     },
     {
-      "provider_match_id": 142931,
-      "local_fixture_id": "207203116",
+      "provider_match_id": 142908,
+      "local_fixture_id": "207200410",
       "independent_sources": 0,
       "bookmakers": [
         "bcgame",
         "betfury",
-        "duel",
         "flush",
         "luckyblock",
         "megadice",
@@ -227,13 +225,13 @@
         "trustdice"
       ],
       "response": {
-        "match_id": 142931,
-        "as_of": "2027-01-02T11:15:10.051725Z",
+        "match_id": 142908,
+        "as_of": "2027-01-02T11:51:57.137977Z",
         "delay_minutes": 0,
         "delay_seconds": 0,
         "markets": [],
         "status": "scheduled",
-        "scheduled_at": "2027-01-02T11:51:00Z",
+        "scheduled_at": "2027-01-02T12:08:00Z",
         "rescheduled_from": null,
         "last_live_at": null
       },
